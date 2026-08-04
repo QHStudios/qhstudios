@@ -84,6 +84,17 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    /**
+     * Pinned deliberately. Nitro auto-detects the host from the environment,
+     * and Cloudflare's builder sets WORKERS_CI, which flips the preset to
+     * `cloudflare-module`. That preset rewrites wrangler.jsonc to add
+     * `"main": "index.mjs"` — a server entry point that a prerendered site
+     * never produces, so the deploy fails looking for it.
+     *
+     * This site is fully static. Say so, and let nothing infer otherwise.
+     */
+    preset: 'static',
+
     prerender: {
       crawlLinks: true,
       routes: ['/', '/sitemap.xml', ...personSlugs().map((slug) => `/cv/${slug}`)],

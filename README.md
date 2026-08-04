@@ -41,6 +41,31 @@ fails with `The entry-point file at "index.mjs" was not found.`
 > named anything else, change it — otherwise the deploy silently creates a
 > second Worker and the domain keeps serving the old one.
 
+### Do not remove `nitro.preset: 'static'`
+
+Nitro auto-detects its host from the environment. Cloudflare's builder sets
+`WORKERS_CI`, which flips the preset to `cloudflare-module` — and that preset
+rewrites `wrangler.jsonc` into `.output/server/wrangler.json`, adding
+`"main": "index.mjs"`. A prerendered site never produces that file, so the
+deploy fails with:
+
+```
+Using redirected Wrangler configuration.
+✘ [ERROR] The entry-point file at "index.mjs" was not found.
+```
+
+Pinning the preset in [`nuxt.config.ts`](nuxt.config.ts) stops the inference.
+To reproduce a Cloudflare build locally:
+
+```bash
+WORKERS_CI=1 npm run generate
+# Should print "Nitro preset: static" and create no .output/server/
+```
+
+If you ever *do* want server-side rendering, delete `wrangler.jsonc` and the
+preset pin, and let Nitro's Cloudflare preset own the config — but then the site
+is a Worker with per-request cost, not free static assets.
+
 ### If the repo is connected via Workers Builds (git-push deploys)
 
 | Setting        | Value                                  |
