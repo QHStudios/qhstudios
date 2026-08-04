@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    :root { --ink: #4f46e5; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #a79bff; } }
+  </style>
+  <g fill="none" stroke="var(--ink)" stroke-width="2.5">
+    <circle cx="15" cy="15" r="12.25" />
+    <path d="M22.5 22.5 L29.5 29.5" stroke-linecap="square" />
+    <path d="M9.5 8 V22 M20.5 8 V22 M9.5 15 H20.5" stroke-width="2" stroke-linecap="square" />
+  </g>
+</svg>
