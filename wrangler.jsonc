@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // Static-assets-only Worker. There is deliberately no `main` entry point:
+  // the site is fully prerendered, so there is no server-side code to run and
+  // nothing to bill. Without this file `wrangler deploy` assumes a Worker and
+  // fails looking for an entry point (`index.mjs`).
+  //
+  // `name` must match the Worker/Pages project already connected to this repo.
+  "name": "qhstudios",
+  "compatibility_date": "2026-08-04",
+
+  "assets": {
+    // The real build output. Nuxt also symlinks this to ./dist, but a symlink
+    // is a poor thing to hand a deploy tool.
+    "directory": "./.output/public",
+
+    // Serve the prerendered 404.html with a real 404 status for unknown paths.
+    // Do NOT use "single-page-application" here — that would return 200 with
+    // index.html for every miss, which is wrong for a prerendered site and
+    // would let search engines index soft 404s.
+    "not_found_handling": "404-page"
+  }
+}

@@ -24,19 +24,53 @@ npm run dev          # http://localhost:3000
 | `npm run generate`  | Static build → `.output/public` (this is the deploy)   |
 | `npm run preview`   | Serve the built output locally                         |
 | `npm run typecheck` | `vue-tsc` over the whole project                       |
+| `npm run deploy`    | Build, then `wrangler deploy` from your machine        |
+| `npm run deploy:check` | Validate the Cloudflare config without deploying    |
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-The repo is already connected. Set the build configuration to:
+The site is fully prerendered, so it deploys as **static assets with no Worker
+code** — no SSR runtime, nothing to bill for requests.
+
+[`wrangler.jsonc`](wrangler.jsonc) declares that. It has no `main` entry point
+on purpose. Without it, `wrangler deploy` assumes there is a Worker to run and
+fails with `The entry-point file at "index.mjs" was not found.`
+
+> ⚠️ **`name` in `wrangler.jsonc` must match the Cloudflare project already
+> connected to this repo.** It is currently `qhstudios`. If your project is
+> named anything else, change it — otherwise the deploy silently creates a
+> second Worker and the domain keeps serving the old one.
+
+### If the repo is connected via Workers Builds (git-push deploys)
+
+| Setting        | Value                                  |
+| -------------- | -------------------------------------- |
+| Build command  | `npm run generate`                     |
+| Deploy command | `npx wrangler deploy`                  |
+| Node version   | `20` or newer (`NODE_VERSION` env var) |
+
+Leave the output directory blank — `wrangler.jsonc` points at `.output/public`.
+
+### If it is an older Cloudflare Pages project
 
 | Setting                | Value              |
 | ---------------------- | ------------------ |
 | Build command          | `npm run generate` |
 | Build output directory | `.output/public`   |
-| Node version           | `20` or newer (`NODE_VERSION` env var) |
 
-Every route is prerendered to real HTML, so there is no SSR runtime and nothing
-to pay for. `public/_headers` adds security and cache headers at the edge.
+Use `.output/public`, **not** `dist`. Nuxt symlinks `dist` to it, and handing a
+symlink to a deploy tool is asking for trouble.
+
+### Deploying by hand
+
+```bash
+npx wrangler login
+npm run deploy
+```
+
+`public/_headers` supplies security and cache headers at the edge under both
+Workers static assets and Pages. Unknown paths serve the prerendered `404.html`
+with a real 404 status (`not_found_handling: "404-page"`).
 
 When you point the domain at the project, confirm `site.url` in
 [`nuxt.config.ts`](nuxt.config.ts) still reads `https://qhstudios.dk` — it drives
