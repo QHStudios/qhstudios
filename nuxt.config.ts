@@ -108,9 +108,30 @@ export default defineNuxtConfig({
   },
 
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
+
     head: {
       htmlAttrs: { lang: 'en' },
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      script: [
+        {
+          // Marks the document as scripted BEFORE first paint. Scroll-reveal
+          // hides content, and that hidden state is scoped to `.js` — without
+          // this class the site stays fully visible for crawlers and anyone
+          // with JS disabled. Inline and synchronous on purpose.
+          //
+          // The timer is a failsafe for the nastier case: JS *enabled* but the
+          // app bundle never arrives. Then `.js` would have hidden content with
+          // nothing left to reveal it. The reveal plugin sets data-reveal-ready
+          // when it installs; if that never happens, drop `.js` and show
+          // everything.
+          innerHTML:
+            "document.documentElement.classList.add('js');" +
+            'setTimeout(function(){var d=document.documentElement;' +
+            "if(!d.hasAttribute('data-reveal-ready'))d.classList.remove('js')},2500)",
+          tagPosition: 'head',
+        },
+      ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'theme-color', content: '#0B0B0F', media: '(prefers-color-scheme: dark)' },

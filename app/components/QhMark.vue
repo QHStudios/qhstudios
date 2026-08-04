@@ -19,8 +19,9 @@ withDefaults(defineProps<{ size?: number | string }>(), { size: 28 })
   >
     <!-- Q — bowl -->
     <circle cx="15" cy="15" r="12.25" stroke="currentColor" stroke-width="2.5" />
-    <!-- Q — tail -->
+    <!-- Q — tail. Swings out on hover of the enclosing link; see .qh-mark-tail. -->
     <path
+      class="qh-mark-tail"
       d="M22.5 22.5 L29.5 29.5"
       stroke="currentColor"
       stroke-width="2.5"

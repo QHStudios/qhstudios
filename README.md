@@ -140,15 +140,23 @@ Two palettes, one contract. Tokens live in `:root` and `.dark` in
 through `@theme inline`, so every utility (`bg-bg`, `text-muted`, `border-line`,
 `text-accent`) re-resolves when the theme flips.
 
-| Token     | Light     | Dark      | Used for                      |
-| --------- | --------- | --------- | ----------------------------- |
-| `bg`      | `#ffffff` | `#0b0b0f` | Page background               |
-| `surface` | `#fafafa` | `#121217` | Code blocks, insets           |
-| `text`    | `#0b0b0f` | `#f2f2f5` | Primary ink                   |
-| `muted`   | `#62626e` | `#9b9ba7` | Body copy                     |
-| `faint`   | `#9a9aa6` | `#6c6c7a` | Metadata labels               |
-| `line`    | `#e5e5ea` | `#24242c` | Hairlines — load-bearing here |
-| `accent`  | `#4f46e5` | `#a79bff` | The single highlight colour   |
+Contrast ratios are noted against each theme's own background. Every ink role
+clears WCAG AA (4.5:1); body copy clears 7:1.
+
+| Token     | Light             | Dark              | Used for                      |
+| --------- | ----------------- | ----------------- | ----------------------------- |
+| `bg`      | `#ffffff`         | `#0a0a10`         | Page background               |
+| `surface` | `#f8f8fb`         | `#14141c`         | Code blocks, insets           |
+| `text`    | `#0a0a12` 19.7:1  | `#f5f5f9` 18.2:1  | Primary ink                   |
+| `muted`   | `#4b4b5a`  8.6:1  | `#b6b6c6`  9.9:1  | Body copy                     |
+| `faint`   | `#5f5f70`  6.3:1  | `#9494a6`  6.6:1  | Metadata labels               |
+| `line`    | `#e4e4ec`         | `#2b2b37`         | Hairlines — load-bearing here |
+| `accent`  | `#5326f0`  7.2:1  | `#b6a6ff`  9.3:1  | The single highlight colour   |
+
+> **If you change a colour, re-check the ratio.** The previous palette failed
+> badly on small text — light `faint` sat at **2.78:1** against white, which is
+> what made the uppercase metadata labels hard to read. `faint` is the tightest
+> constraint because it carries the smallest type on the site.
 
 **To rebrand, edit those two blocks.** Nothing else hardcodes a colour, with one
 deliberate exception: `app/components/OgImage/Studio.takumi.vue` uses literal hex
@@ -168,6 +176,48 @@ Component classes worth knowing, all defined in `main.css`:
 
 Theme preference follows the OS by default and persists in `localStorage` under
 `qh-color-mode` once toggled.
+
+## Motion
+
+One easing curve (`--qh-ease`, an easeOutQuint) and three durations drive
+everything, so the whole site accelerates and settles the same way. Tokens sit
+alongside the colour tokens in `main.css`.
+
+**Scroll reveal** is the `v-reveal` directive
+([`app/plugins/reveal.ts`](app/plugins/reveal.ts)), one shared
+`IntersectionObserver` for the page:
+
+```vue
+<p v-reveal>…</p>                              <!-- plain rise -->
+<ProjectRow v-for="(p, i) in list" v-reveal="i" />   <!-- staggered 65ms apart -->
+<div v-reveal="'fade'">…</div>                 <!-- no translate -->
+<a v-reveal="{ index: 2, variant: 'scale' }">…</a>
+```
+
+Also in the system: page transitions, a header that tightens and gains a shadow
+on scroll, an accent rule that wipes across index rows on hover, a rotating
+theme-toggle swap, count-up statistics on the home page, and the Q-tail on the
+monogram swinging out when you hover the wordmark.
+
+### Three ways reveal-on-scroll can hide content permanently
+
+All three are handled. Know about them before editing the motion layer:
+
+1. **No JavaScript.** The hidden state is scoped to `.js [data-reveal]`, and
+   `.js` is added only by an inline script in `<head>`. No script → nothing
+   hidden → crawlers and no-JS visitors get the full document.
+2. **`prefers-reduced-motion`.** The override resets elements to **visible**.
+   Merely disabling the transition would strand them at `opacity: 0` forever.
+3. **Printing.** A CV printed while its lower half has never been scrolled into
+   view would come out blank. The print stylesheet forces every `[data-reveal]`
+   back to `opacity: 1`.
+
+There is also a failsafe for JS-enabled-but-bundle-failed: the inline script
+drops `.js` after 2.5s unless the reveal plugin has set `data-reveal-ready`.
+
+The directive ships `data-reveal` via `getSSRProps` as well as on mount. Without
+that, above-the-fold elements paint visible, snap to hidden on hydration, then
+fade in — a flash on every page load.
 
 ## CVs and printing
 

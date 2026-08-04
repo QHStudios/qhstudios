@@ -48,11 +48,12 @@ defineOgImageComponent('Studio', {
     <!-- Hero ------------------------------------------------------------- -->
     <section class="border-b border-line">
       <div class="qh-container pt-20 pb-16 md:pt-32 md:pb-24">
-        <p class="qh-label text-accent">
+        <p v-reveal="0" class="qh-label text-accent">
           {{ studio.location }} · Est. {{ studio.founded }}
         </p>
 
         <h1
+          v-reveal="1"
           class="mt-8 max-w-5xl text-[clamp(2.75rem,8vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-balance"
         >
           Software, research<br class="hidden sm:block" />
@@ -60,29 +61,32 @@ defineOgImageComponent('Studio', {
         </h1>
 
         <div class="mt-12 grid gap-10 md:grid-cols-12 md:gap-8">
-          <p class="max-w-xl text-lg leading-relaxed text-muted text-pretty md:col-span-7">
+          <p
+            v-reveal="2"
+            class="max-w-xl text-lg leading-relaxed text-muted text-pretty md:col-span-7"
+          >
             {{ studio.name }} is a two-person studio building considered software and publishing
             the research behind it. We work across systems engineering, applied machine learning
             and interface design — from first principles through to production.
           </p>
 
           <dl class="grid grid-cols-2 gap-6 self-end md:col-span-4 md:col-start-9">
-            <div class="border-t border-line pt-4">
+            <div v-reveal="3" class="border-t border-line pt-4">
               <dt class="qh-label">Projects</dt>
-              <dd class="mt-2 font-mono text-3xl tracking-tight tabular-nums">
-                {{ String(counts?.projects ?? 0).padStart(2, '0') }}
+              <dd class="mt-2 font-mono text-3xl tracking-tight">
+                <CountUp :value="counts?.projects ?? 0" />
               </dd>
             </div>
-            <div class="border-t border-line pt-4">
+            <div v-reveal="4" class="border-t border-line pt-4">
               <dt class="qh-label">Papers</dt>
-              <dd class="mt-2 font-mono text-3xl tracking-tight tabular-nums">
-                {{ String(counts?.papers ?? 0).padStart(2, '0') }}
+              <dd class="mt-2 font-mono text-3xl tracking-tight">
+                <CountUp :value="counts?.papers ?? 0" />
               </dd>
             </div>
           </dl>
         </div>
 
-        <div class="mt-14 flex flex-wrap gap-3">
+        <div v-reveal="5" class="mt-14 flex flex-wrap gap-3">
           <NuxtLink to="/work" class="qh-btn qh-btn-accent">
             Selected work
             <span aria-hidden="true">→</span>
@@ -103,6 +107,7 @@ defineOgImageComponent('Studio', {
         <ProjectRow
           v-for="(project, i) in featured"
           :key="project.id"
+          v-reveal="i"
           :project="project"
           :index="i"
         />
@@ -126,6 +131,7 @@ defineOgImageComponent('Studio', {
       <PaperEntry
         v-for="(paper, i) in papers"
         :key="paper.id"
+        v-reveal="i"
         :paper="paper"
         :index="i"
         :highlight-authors="founderNames"
@@ -137,13 +143,18 @@ defineOgImageComponent('Studio', {
     <section v-if="people?.length" class="qh-container py-16 md:py-24">
       <h2 class="qh-label pb-8">Founders</h2>
       <div class="grid gap-10 md:grid-cols-2 md:gap-12">
-        <PersonCard v-for="person in people" :key="person.id" :person="person" />
+        <PersonCard
+          v-for="(person, i) in people"
+          :key="person.id"
+          v-reveal="i"
+          :person="person"
+        />
       </div>
     </section>
 
     <!-- Contact ---------------------------------------------------------- -->
     <section class="qh-container py-16 md:py-24">
-      <div class="border-t border-line pt-12">
+      <div v-reveal class="border-t border-line pt-12">
         <p class="qh-label">Get in touch</p>
         <p
           class="mt-6 max-w-3xl text-[clamp(1.75rem,4.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance"

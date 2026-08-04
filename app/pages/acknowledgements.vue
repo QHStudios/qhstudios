@@ -56,8 +56,9 @@ defineOgImageComponent('Studio', {
 
         <ul>
           <li
-            v-for="entry in group"
+            v-for="(entry, i) in group"
             :key="entry.id"
+            v-reveal="i"
             class="grid gap-x-8 gap-y-1 border-t border-line py-5 md:grid-cols-12"
           >
             <div class="md:col-span-4">

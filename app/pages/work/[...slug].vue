@@ -115,11 +115,11 @@ defineOgImageComponent('Studio', {
     <!-- Body + sidebar --------------------------------------------------- -->
     <div class="qh-container py-14 md:py-20">
       <div class="grid gap-12 md:grid-cols-12 md:gap-16">
-        <div class="md:col-span-7 lg:col-span-8">
+        <div v-reveal class="md:col-span-7 lg:col-span-8">
           <ContentRenderer :value="project" class="qh-prose" />
         </div>
 
-        <aside class="md:col-span-4 md:col-start-9">
+        <aside v-reveal="1" class="md:col-span-4 md:col-start-9">
           <div class="sticky top-24 space-y-9">
             <dl class="space-y-5">
               <div

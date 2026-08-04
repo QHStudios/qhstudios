@@ -86,6 +86,7 @@ defineOgImageComponent('Studio', {
             <PaperEntry
               v-for="(paper, i) in group"
               :key="paper.id"
+              v-reveal="i"
               :paper="paper"
               :index="i"
               :highlight-authors="founderNames"

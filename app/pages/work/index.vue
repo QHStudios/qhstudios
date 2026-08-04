@@ -74,6 +74,7 @@ defineOgImageComponent('Studio', {
             <ProjectRow
               v-for="(project, i) in group"
               :key="project.id"
+              v-reveal="i"
               :project="project"
               :index="i"
             />

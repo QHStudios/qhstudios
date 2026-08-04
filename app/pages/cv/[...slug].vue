@@ -170,6 +170,7 @@ defineOgImageComponent('Studio', {
         <CvSection
           v-for="(section, i) in cv.sections ?? []"
           :key="`${section.title}-${i}`"
+          v-reveal="i"
           :title="section.title"
           :kind="section.kind ?? 'timeline'"
           :entries="section.entries"

@@ -10,53 +10,59 @@
    downstream has to know which theme is active.
 --------------------------------------------------------------------------- */
 
+/*
+ * Contrast ratios against their own background are noted per token. Every ink
+ * role clears WCAG AA (4.5:1) and body copy clears 7:1 — the small uppercase
+ * labels are the constraint here, not the headlines, so `faint` is held well
+ * above the minimum rather than at it.
+ */
 :root {
   /* Surfaces */
   --qh-bg: #ffffff;
-  --qh-surface: #fafafa;
-  --qh-surface-2: #f4f4f5;
+  --qh-surface: #f8f8fb;
+  --qh-surface-2: #f0f0f5;
 
   /* Ink */
-  --qh-text: #0b0b0f;
-  --qh-muted: #62626e;
-  --qh-faint: #9a9aa6;
+  --qh-text: #0a0a12; /* 19.7:1 */
+  --qh-muted: #4b4b5a; /*  8.6:1 */
+  --qh-faint: #5f5f70; /*  6.3:1 */
 
   /* Structure — hairlines are load-bearing in this design */
-  --qh-line: #e5e5ea;
-  --qh-line-strong: #d0d0d8;
+  --qh-line: #e4e4ec;
+  --qh-line-strong: #c9c9d6;
 
-  /* Accent — indigo/violet */
-  --qh-accent: #4f46e5;
-  --qh-accent-hover: #4338ca;
-  --qh-accent-contrast: #ffffff;
-  --qh-accent-tint: color-mix(in oklab, #4f46e5 8%, transparent);
-  --qh-accent-ring: color-mix(in oklab, #4f46e5 35%, transparent);
+  /* Accent — vivid violet */
+  --qh-accent: #5326f0; /*  7.2:1 */
+  --qh-accent-hover: #4318d4;
+  --qh-accent-contrast: #ffffff; /* 7.2:1 on accent */
+  --qh-accent-tint: color-mix(in oklab, #5326f0 9%, transparent);
+  --qh-accent-ring: color-mix(in oklab, #5326f0 35%, transparent);
 
   /* Selection */
-  --qh-selection: color-mix(in oklab, #4f46e5 18%, transparent);
+  --qh-selection: color-mix(in oklab, #5326f0 20%, transparent);
 
   color-scheme: light;
 }
 
 .dark {
-  --qh-bg: #0b0b0f;
-  --qh-surface: #121217;
-  --qh-surface-2: #17171e;
+  --qh-bg: #0a0a10;
+  --qh-surface: #14141c;
+  --qh-surface-2: #1d1d27;
 
-  --qh-text: #f2f2f5;
-  --qh-muted: #9b9ba7;
-  --qh-faint: #6c6c7a;
+  --qh-text: #f5f5f9; /* 18.2:1 */
+  --qh-muted: #b6b6c6; /*  9.9:1 */
+  --qh-faint: #9494a6; /*  6.6:1 */
 
-  --qh-line: #24242c;
-  --qh-line-strong: #33333d;
+  --qh-line: #2b2b37;
+  --qh-line-strong: #3d3d4d;
 
-  --qh-accent: #a79bff;
-  --qh-accent-hover: #bcb2ff;
-  --qh-accent-contrast: #0b0b0f;
-  --qh-accent-tint: color-mix(in oklab, #a79bff 12%, transparent);
-  --qh-accent-ring: color-mix(in oklab, #a79bff 40%, transparent);
+  --qh-accent: #b6a6ff; /*  9.3:1 */
+  --qh-accent-hover: #cabfff;
+  --qh-accent-contrast: #0a0a10; /* 9.3:1 on accent */
+  --qh-accent-tint: color-mix(in oklab, #b6a6ff 14%, transparent);
+  --qh-accent-ring: color-mix(in oklab, #b6a6ff 40%, transparent);
 
-  --qh-selection: color-mix(in oklab, #a79bff 26%, transparent);
+  --qh-selection: color-mix(in oklab, #b6a6ff 28%, transparent);
 
   color-scheme: dark;
 }
@@ -96,12 +102,28 @@
   --text-heading--line-height: 1.2;
   --text-heading--letter-spacing: -0.015em;
 
-  --text-label: 0.6875rem;
+  /* Was 0.6875rem/0.12em. At that size the tracking was doing more harm than
+     the small-caps effect was worth — letters drifted apart faster than the
+     eye could group them. */
+  --text-label: 0.75rem;
   --text-label--line-height: 1;
-  --text-label--letter-spacing: 0.12em;
+  --text-label--letter-spacing: 0.1em;
 
   --spacing-gutter: 1.5rem;
   --radius-none: 0;
+
+  /* Motion. One easing curve for almost everything, so the whole site
+     accelerates and settles the same way. */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+}
+
+:root {
+  --qh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --qh-ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --qh-dur-fast: 150ms;
+  --qh-dur: 260ms;
+  --qh-dur-slow: 560ms;
 }
 
 /* ---------------------------------------------------------------------------
@@ -188,12 +210,14 @@
     }
   }
 
-  /* Small caps metadata label — the workhorse of the editorial voice. */
+  /* Small caps metadata label — the workhorse of the editorial voice.
+     Medium weight because mono at 12px uppercase goes spindly at 400. */
   .qh-label {
     font-family: var(--font-mono);
     font-size: var(--text-label);
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--qh-faint);
   }
@@ -206,7 +230,7 @@
     background-position: 0 100%;
     background-repeat: no-repeat;
     background-size: 0 1px;
-    transition: background-size 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-size var(--qh-dur) var(--qh-ease);
     padding-bottom: 1px;
   }
 
@@ -228,29 +252,30 @@
   }
 
   /* Row that reveals a rule and nudges right on hover — used by index lists. */
+  /* The hover accent is drawn by the ::after wipe in the motion layer, not by
+     recolouring this border — a wipe reads as direction, a colour swap doesn't. */
   .qh-row {
     position: relative;
     display: grid;
     align-items: baseline;
     border-top: 1px solid var(--qh-line);
-    transition: border-color 200ms ease;
-  }
-
-  .qh-row:hover {
-    border-color: var(--qh-accent);
   }
 
   .qh-tag {
     display: inline-flex;
     align-items: center;
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
     line-height: 1;
-    padding: 0.3125rem 0.5rem;
+    padding: 0.375rem 0.5625rem;
     border: 1px solid var(--qh-line);
     color: var(--qh-muted);
     white-space: nowrap;
+    transition:
+      border-color var(--qh-dur-fast) var(--qh-ease),
+      color var(--qh-dur-fast) var(--qh-ease),
+      transform var(--qh-dur-fast) var(--qh-ease);
   }
 
   .qh-btn {
@@ -297,15 +322,215 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Motion
+
+   Two hard rules, both load-bearing:
+
+   1. Reveal-on-scroll hides content. If JavaScript never runs, that content
+      must still be readable — so the hidden state is scoped to `.js`, a class
+      added by a synchronous inline script in <head>. Crawlers and no-JS
+      visitors get the fully visible document.
+
+   2. `prefers-reduced-motion` must reset elements to VISIBLE, not merely
+      disable the transition. Killing the transition alone would strand
+      revealed elements at opacity 0 forever.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    will-change: opacity, transform;
+  }
+
+  .js [data-reveal='fade'] {
+    transform: none;
+  }
+
+  .js [data-reveal='scale'] {
+    transform: translateY(14px) scale(0.985);
+  }
+
+  .js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--qh-dur-slow) var(--qh-ease),
+      transform var(--qh-dur-slow) var(--qh-ease);
+    /* Set per-element by the v-reveal directive to stagger a list. */
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Once it has played, stop promoting the layer. */
+  .js [data-reveal].is-revealed.reveal-done {
+    will-change: auto;
+  }
+
+  /* Accent bar that wipes in across an index row on hover. */
+  .qh-row::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--qh-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--qh-dur) var(--qh-ease);
+  }
+
+  .qh-row:hover::after,
+  .qh-row:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Buttons get a press. Small, but it makes the control feel physical. */
+  .qh-btn {
+    transform: translateY(0);
+    transition:
+      background-color var(--qh-dur-fast) var(--qh-ease),
+      color var(--qh-dur-fast) var(--qh-ease),
+      border-color var(--qh-dur-fast) var(--qh-ease),
+      transform var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  .qh-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .qh-btn:active {
+    transform: translateY(0.5px);
+    transition-duration: 60ms;
+  }
+
+  .qh-tag:hover {
+    transform: translateY(-1px);
+  }
+
+  /* The mark's Q-tail swings out a touch when you hover the wordmark. */
+  .qh-mark-tail {
+    transition: transform var(--qh-dur) var(--qh-ease-spring);
+    transform-origin: 22px 22px;
+  }
+
+  a:hover .qh-mark-tail,
+  button:hover .qh-mark-tail {
+    transform: rotate(-12deg) translate(1px, 1px);
+  }
+
+  /* Underline sweep for nav items, drawn from the left. */
+  .qh-nav-link {
+    position: relative;
+  }
+
+  .qh-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--qh-dur) var(--qh-ease);
+  }
+
+  .qh-nav-link:hover::after,
+  .qh-nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .qh-nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+    background: var(--qh-accent);
+  }
+}
+
+@keyframes qh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes qh-draw {
+  from {
+    stroke-dashoffset: var(--dash, 100);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Nuxt page transitions. `out-in` runs these back to back, so leave is kept
+   short — the total is what the user feels, not either half. */
+.page-enter-active {
+  transition:
+    opacity 260ms var(--qh-ease),
+    transform 260ms var(--qh-ease);
+}
+
+.page-leave-active {
+  transition:
+    opacity 120ms var(--qh-ease),
+    transform 120ms var(--qh-ease);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Rule 2: reset to the finished state rather than freezing mid-transition. */
+  .js [data-reveal],
+  .js [data-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .qh-btn:hover,
+  .qh-btn:active,
+  .qh-tag:hover {
+    transform: none !important;
+  }
+
+  .qh-row::after,
+  .qh-nav-link::after {
+    transition: none !important;
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Long-form prose (markdown bodies)
 --------------------------------------------------------------------------- */
 
 @layer components {
   .qh-prose {
-    font-size: 1rem;
-    line-height: 1.75;
+    font-size: 1.0625rem;
+    line-height: 1.7;
     color: var(--qh-text);
-    max-width: 68ch;
+    /* 66ch lands around 75 characters at this size — the upper end of the
+       comfortable measure, below which long paragraphs start to fatigue. */
+    max-width: 66ch;
   }
 
   .qh-prose > * + * {
@@ -517,6 +742,20 @@
   .print\:hidden,
   [data-print='hide'] {
     display: none !important;
+  }
+
+  /*
+   * Scroll-reveal must never reach paper. Anything below the fold at print
+   * time was never observed, so it is still at opacity 0 — without this the
+   * back half of a CV prints blank.
+   */
+  [data-reveal],
+  .js [data-reveal],
+  .js [data-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
   }
 
   .qh-container {

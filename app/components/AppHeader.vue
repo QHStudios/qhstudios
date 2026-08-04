@@ -4,6 +4,22 @@ const route = useRoute()
 
 const menuOpen = ref(false)
 
+/** Drives the header's hairline → shadow shift once the page moves. */
+const scrolled = ref(false)
+
+function onScroll() {
+  scrolled.value = window.scrollY > 8
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  if (import.meta.client) window.removeEventListener('scroll', onScroll)
+})
+
 // Close the sheet on navigation rather than watching for outside clicks.
 watch(() => route.fullPath, () => (menuOpen.value = false))
 
@@ -24,12 +40,20 @@ function isActive(to: string) {
 
 <template>
   <header
-    class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md print:hidden"
+    class="sticky top-0 z-50 border-b bg-bg/85 backdrop-blur-md transition-[border-color,box-shadow,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] print:hidden"
+    :class="scrolled ? 'border-line-strong shadow-[0_1px_20px_-12px_rgb(0_0_0/0.5)]' : 'border-line'"
     data-print="hide"
   >
     <div class="qh-container">
-      <div class="flex h-16 items-center justify-between gap-6">
-        <NuxtLink to="/" class="transition-opacity hover:opacity-70" aria-label="QH Studios — home">
+      <div
+        class="flex items-center justify-between gap-6 transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        :class="scrolled ? 'h-14' : 'h-16'"
+      >
+        <NuxtLink
+          to="/"
+          class="transition-opacity duration-150 hover:opacity-70"
+          aria-label="QH Studios — home"
+        >
           <QhWordmark />
         </NuxtLink>
 
@@ -39,7 +63,7 @@ function isActive(to: string) {
             v-for="item in nav"
             :key="item.to"
             :to="item.to"
-            class="qh-link font-mono text-[0.75rem] tracking-[0.08em] uppercase transition-colors"
+            class="qh-nav-link font-mono text-[0.8125rem] font-medium tracking-[0.08em] uppercase transition-colors duration-150"
             :class="isActive(item.to) ? 'text-text' : 'text-muted hover:text-text'"
             :aria-current="isActive(item.to) ? 'page' : undefined"
           >
@@ -102,7 +126,7 @@ function isActive(to: string) {
             :aria-current="isActive(item.to) ? 'page' : undefined"
           >
             <span
-              class="text-lg tracking-tight"
+              class="text-lg tracking-tight transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1"
               :class="isActive(item.to) ? 'text-text' : 'text-muted'"
             >
               {{ item.label }}

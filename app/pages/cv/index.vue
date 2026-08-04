@@ -65,10 +65,11 @@ defineOgImageComponent('Studio', {
           <div class="md:col-span-8">
             <div v-if="variants.length" class="grid gap-px sm:grid-cols-2">
               <NuxtLink
-                v-for="cv in variants"
+                v-for="(cv, vi) in variants"
                 :key="cv.id"
+                v-reveal="{ index: vi, variant: 'scale' }"
                 :to="cv.path"
-                class="group border border-line p-6 transition-colors hover:border-accent"
+                class="group border border-line p-6 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-accent"
               >
                 <div class="flex items-start justify-between gap-4">
                   <p class="qh-label text-accent">{{ cv.label }}</p>

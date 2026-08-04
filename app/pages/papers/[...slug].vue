@@ -110,7 +110,7 @@ useHead({
 
     <div class="qh-container py-14 md:py-20">
       <div class="grid gap-12 md:grid-cols-12 md:gap-16">
-        <div class="md:col-span-7 lg:col-span-8">
+        <div v-reveal class="md:col-span-7 lg:col-span-8">
           <section v-if="paper.abstract">
             <h2 class="qh-label">Abstract</h2>
             <p class="mt-4 max-w-[68ch] leading-relaxed text-muted text-pretty">

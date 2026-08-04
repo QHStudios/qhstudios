@@ -69,7 +69,12 @@ defineOgImageComponent('Studio', {
     <section v-if="people?.length" class="qh-container pb-24">
       <h2 class="qh-label pb-8">Founders</h2>
       <div class="grid gap-10 md:grid-cols-2 md:gap-12">
-        <PersonCard v-for="person in people" :key="person.id" :person="person" />
+        <PersonCard
+          v-for="(person, i) in people"
+          :key="person.id"
+          v-reveal="i"
+          :person="person"
+        />
       </div>
     </section>
   </div>
