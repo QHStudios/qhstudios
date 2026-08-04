@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
+    "pregenerate": "node -e \"import('node:fs').then(fs=>{for(const p of ['.wrangler/deploy','.output/server'])fs.rmSync(p,{recursive:true,force:true})})\"",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
