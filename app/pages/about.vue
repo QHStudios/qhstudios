@@ -33,7 +33,6 @@ defineOgImageComponent('Studio', {
           :key="person.id"
           v-reveal="i"
           :person="person"
-          :index="i"
         />
       </div>
     </section>
@@ -46,7 +45,7 @@ defineOgImageComponent('Studio', {
         </div>
 
         <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
-          <div class="qh-card qh-card-sage sticky top-24 gap-5">
+          <div class="qh-card qh-card-tint sticky top-24 gap-5">
             <dl class="grid gap-4">
               <div class="flex items-baseline justify-between gap-4">
                 <dt class="qh-card-sub font-semibold">Founded</dt>

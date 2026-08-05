@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { Accent } from '~/composables/useAccent'
-
 /**
  * One page per founder: bio on top, CV below, both from the same markdown file.
  * Lives at the site root (/magnus). Explicit routes like /about and /work are
@@ -8,7 +6,6 @@ import type { Accent } from '~/composables/useAccent'
  */
 const route = useRoute()
 const { longDate } = useFormat()
-const { resolve, cardClass } = useAccent()
 
 const { data: person } = await useAsyncData(`person-${route.path}`, () =>
   queryCollection('people').path(route.path).first(),
@@ -20,7 +17,6 @@ if (!person.value) {
 
 const slug = computed(() => person.value!.slug)
 const cv = computed(() => person.value?.cv)
-const tint = computed(() => cardClass(resolve(person.value?.accent as Accent | undefined, 0)))
 
 const { data: related } = await useAsyncData(`person-related-${route.path}`, async () => {
   const [projects, papers] = await Promise.all([
@@ -72,7 +68,7 @@ defineOgImageComponent('Studio', {
 
     <!-- Bio -->
     <header class="qh-container">
-      <div v-reveal class="qh-card gap-6 p-8 md:p-12" :class="tint">
+      <div v-reveal class="qh-card qh-card-tint gap-6 p-8 md:p-12">
         <p class="qh-pill">{{ person.role }}</p>
 
         <h1 class="text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.03] font-extrabold tracking-[-0.03em]">

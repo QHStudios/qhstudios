@@ -100,7 +100,7 @@ app/
   assets/css/main.css      Design tokens, base, prose, motion, print
   components/              Shared UI (auto-imported)
     OgImage/               Social card template, rendered to PNG at build
-  composables/             useFormat (dates), useAccent (pastel assignment)
+  composables/             useFormat (dates), usePaper (status labels)
   layouts/default.vue
   pages/                   File-based routing
   plugins/reveal.ts        The v-reveal scroll directive
@@ -115,37 +115,52 @@ nuxt.config.ts             Modules, site metadata, prerender config
 ## Design system
 
 **Light only.** The site previously shipped two palettes and a toggle; it now
-commits to one warm, paper-like ground. Tokens live in `:root` in
+commits to one paper-like ground. Tokens live in `:root` in
 [`app/assets/css/main.css`](app/assets/css/main.css) and reach Tailwind through
 `@theme inline`.
 
+The palette is deliberately narrow: **one hue and a set of neutrals.** Everything
+that carries colour carries the same blue. The rule of thumb when reaching for a
+new one is that it should look plausible printed on uncoated paper in a journal,
+and that you should not need it, because the answer is almost always the accent
+or a neutral.
+
 Contrast ratios are measured against the surface each token actually sits on.
 
-| Token    | Value     | On canvas | Used for                  |
-| -------- | --------- | --------- | ------------------------- |
-| `canvas` | `#faf9f6` |           | Page ground, warm off-white |
-| `card`   | `#ffffff` |           | Cards, lifting off canvas |
-| `sunken` | `#f3f1ea` |           | Code blocks, pills        |
-| `ink`    | `#14141f` | 17.4:1    | Primary text              |
-| `muted`  | `#474757` | 8.7:1     | Body copy                 |
-| `faint`  | `#5f5f72` | 5.9:1     | Metadata labels           |
-| `accent` | `#5b32f0` | 6.3:1     | Links, primary buttons    |
+| Token    | Value     | On canvas | Used for                      |
+| -------- | --------- | --------- | ----------------------------- |
+| `canvas` | `#f7f6f3` |           | Page ground, paper off-white  |
+| `card`   | `#ffffff` |           | Cards, lifting off canvas     |
+| `sunken` | `#edebe5` |           | Code blocks, pills            |
+| `ink`    | `#15181c` | 16.5:1    | Primary text                  |
+| `muted`  | `#454b53` | 8.2:1     | Body copy                     |
+| `faint`  | `#5d646c` | 5.5:1     | Metadata labels               |
+| `accent` | `#14509a` | 7.4:1     | Links, primary buttons        |
 
-### The pastel set
+The accent is dark enough to behave like a **second ink**, which is what keeps a
+primary button reading as a considered instruction rather than a call to action.
+The dial to reach for is **saturation, not brightness**: an earlier pass used a
+greyer navy at 10:1 and the whole page went lifeless, while lightening it toward
+a standard UI blue would make the site look like it is selling something.
 
-Four tints, each a `{surface, ink}` pair so a card can be tinted without a
-second decision about text colour. All four clear 4.5:1 with their own ink.
+### The tinted card
 
-| Name      | Surface   | Ink       | Ratio  |
-| --------- | --------- | --------- | ------ |
-| `violet`  | `#ece7fe` | `#3b1e8f` | 9.9:1  |
-| `apricot` | `#fdeacf` | `#7a4405` | 6.7:1  |
-| `sage`    | `#dcf0e3` | `#14532d` | 7.6:1  |
-| `sky`     | `#dcebfa` | `#0b4a6e` | 7.8:1  |
+There is exactly one tinted surface, `.qh-card-tint`, and it is the accent's own:
+`#e6ecf5` with `#14509a` ink, at 6.7:1.
 
-Set `accent: violet` in a project, paper or person's frontmatter to pick one.
-Leave it out and `useAccent` cycles through the set by position, so a list never
-repeats a colour until it has used all four.
+| Token             | Value     |
+| ----------------- | --------- |
+| `--qh-tint-surface` | `#e6ecf5` |
+| `--qh-tint-ink`     | `#14509a` |
+
+There used to be four rotating earth pigments, assigned to cards by position
+through a `useAccent` composable and an `accent` frontmatter field. Both are
+gone. Colour that tracks a card's index in a list marks nothing, and one of the
+four was warm enough to read as a warning label wherever it landed.
+
+**Use the tint to mark one card as the point of a page**, never to decorate a
+grid of them. A grid of project cards is white; the contact call to action is
+tinted.
 
 Inside a tinted card, use `.qh-card-sub` for secondary text. It reduces the
 card's own ink rather than switching to grey, which keeps the text on-hue.
@@ -156,8 +171,9 @@ card's own ink rather than switching to grey, which keeps the text on-hue.
 ### Shape and shadow
 
 Radius is `0.875rem` for most things, `1.25rem` for cards, and full pills for
-buttons and tags. Shadows are **tinted with the brand hue**, never neutral grey:
-a grey shadow over a warm canvas reads as dirt.
+buttons and tags. Shadows carry **no hue at all**: a tinted shadow reads as a
+glow, and a glow reads as a product launch. Depth here should only ever look
+like paper resting on paper.
 
 ### Typography
 
@@ -169,9 +185,9 @@ styling was the main source of the old design's stiffness.
 Classes worth knowing, all in `main.css`:
 
 - `.qh-container` page gutter
-- `.qh-card` plus `.qh-card-violet` / `-apricot` / `-sage` / `-sky`
+- `.qh-card` plus `.qh-card-tint`
 - `.qh-card-sub` secondary text inside a tinted card
-- `.qh-pill`, `.qh-pill-accent`
+- `.qh-pill`, `.qh-pill-accent`, `.qh-pill-status` (outlined, for caveats)
 - `.qh-btn`, `.qh-btn-primary`, `.qh-btn-quiet`
 - `.qh-link` underline that draws in
 - `.qh-prose` long-form markdown body
@@ -195,8 +211,16 @@ single shared `IntersectionObserver`:
 ```
 
 Also present: page transitions, a header that gains a blur and shadow on scroll,
-cards that lift on hover, count-up statistics, and the monogram's Q-tail swinging
-out on wordmark hover.
+and cards that lift on hover.
+
+### The logo is text
+
+`QhWordmark` is the whole identity: the name set in the body typeface, with an
+accent full stop. There was a QH monogram beside it; it was retired because it
+competed with the "QH" it sat next to, and because a two-person studio reads as
+more credible with a name set well than with a mark it has not earned. The
+favicon is the same letterforms on a filled tile, since a tab icon has to survive
+light and dark browser chrome.
 
 ### Three ways reveal can hide content permanently
 

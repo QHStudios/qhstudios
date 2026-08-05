@@ -3,7 +3,6 @@ name: Magnus Quist
 slug: magnus
 role: Co-founder, Full-stack Software Engineer
 location: Odense, Denmark
-accent: violet
 summary: >-
   Full-stack software engineer working across frontend and backend, currently
   building payment and transaction infrastructure for a marketplace with over
@@ -140,6 +139,6 @@ largely an attempt to measure that for one specific case.
 ## How I like to work
 
 - Write the interface before the implementation.
-- Prefer boring technology unless the problem genuinely demands otherwise.
+- Justify a dependency by what it would cost to remove, not by what it saves today.
 - Measure before optimising, and keep the measurement afterwards.
 - Leave the codebase legible to whoever reads it next.

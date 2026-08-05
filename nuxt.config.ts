@@ -125,7 +125,7 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#faf9f6' },
+        { name: 'theme-color', content: '#f7f6f3' },
       ],
     },
   },

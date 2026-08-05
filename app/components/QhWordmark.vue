@@ -1,26 +1,35 @@
 <script setup lang="ts">
-/** Mark plus name. One typeface, no letterspaced mono. */
+/**
+ * Text-only wordmark. There used to be a QH monogram beside it; a two-person
+ * studio reads more credible with a name set well than with a logo mark it has
+ * not earned yet, and the mark competed with the "QH" it sat next to.
+ *
+ * The accent full stop is the only ornament, and it is the same device the page
+ * headlines use.
+ */
 withDefaults(
   defineProps<{
     variant?: 'full' | 'compact'
-    withMark?: boolean
   }>(),
-  { variant: 'full', withMark: true },
+  { variant: 'full' },
 )
 
 const { studio } = useAppConfig()
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-2.5 leading-none">
-    <QhMark v-if="withMark" :size="variant === 'compact' ? 24 : 28" class="text-accent" />
-
-    <span
-      class="font-extrabold tracking-[-0.03em]"
-      :class="variant === 'compact' ? 'text-lg' : 'text-xl'"
-    >
-      {{ studio.shortName }}
-      <span class="font-semibold text-muted">{{ variant === 'full' ? 'Studios' : '' }}</span>
+  <!--
+    The full stop hangs off the last word, never off the lockup, so it reads as
+    punctuation rather than as a stray dot.
+  -->
+  <span
+    class="font-extrabold tracking-[-0.03em] whitespace-nowrap"
+    :class="variant === 'compact' ? 'text-lg' : 'text-xl'"
+  >
+    <span>{{ studio.shortName }}</span>
+    <span v-if="variant === 'full'" class="ml-1.5 font-semibold text-muted">
+      Studios<span class="text-accent" aria-hidden="true">.</span>
     </span>
+    <span v-else class="text-accent" aria-hidden="true">.</span>
   </span>
 </template>

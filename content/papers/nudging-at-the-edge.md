@@ -15,7 +15,6 @@ type: conference
 status: under-review
 statusNote: Round 1, submission 8586
 project: federated-recommendation
-accent: violet
 featured: true
 weight: 1
 tags:
@@ -28,7 +27,9 @@ abstract: >-
   everyday consumption toward positive impact. Still, effective personalization
   has historically required centralizing sensitive interaction data, and most
   evidence on technology-mediated nudging comes from single-session studies that
-  cannot reveal how nudges behave under repeated, routine use. This paper
+  cannot reveal how nudges behave under repeated, routine use.
+
+  This paper
   presents the engineering and empirical evaluation of an adaptive sustainable
   food-nudging system that keeps personalization state and raw behavioral data
   local to the client, a data-local design in the sense of the GDPR's
@@ -40,7 +41,9 @@ abstract: >-
   mechanisms. Personalization runs entirely on-device in two deployable
   configurations: federated, with asynchronous FedBuff aggregation of backbone
   updates, and centralized, with server-side training on raw interaction tuples,
-  plus a no-recommendation control. We evaluate the system through three
+  plus a no-recommendation control.
+
+  We evaluate the system through three
   controlled experiments at the edge and a seven-day between-subjects field
   deployment, run on isolated per-participant hosted client instances with full
   system semantics, whose 68 active participants produced 1,981 logged nudge
@@ -55,7 +58,9 @@ abstract: >-
   centralized model bundle grows with accumulated personalization state from 43kB
   to a 1.91MB median within one week while the federated payload holds constant,
   a 43 times end-of-week asymmetry, across 675 synchronizations without a single
-  failure. While comprehensive, the field cohort with 68 users requires even
+  failure.
+
+  While comprehensive, the field cohort with 68 users requires even
   further scaling to compare the three configurations head-to-head. Thus, we add
   a population-scale simulation whose simulated users are calibrated to reproduce
   the field study's acceptance statistics, and evaluate all three deployable
@@ -69,14 +74,18 @@ abstract: >-
   backbone-training locus moves acceptance by less than one point, while with the
   locus held fixed, per-user versus pooled personalization accounts for 7.0
   points; backbone federation without personalization performs exactly at the
-  frozen baseline. The performance-critical component is per-user personalization
+  frozen baseline.
+
+  The performance-critical component is per-user personalization
   state, which the data-local design keeps on the client; the advantage grows
   with population heterogeneity, reverses only for near-homogeneous populations,
   survives 60% participation with dropout, and is insensitive to the FedBuff
   buffer size. A digital-twin experiment replays the exact field protocol and
   reproduces the held-out aggregate signatures the calibration never targeted,
   the round-by-round trajectory and the policy-shaped exposure mix, within a few
-  points, while not resolving the small-cohort between-arm contrast. In the field
+  points, while not resolving the small-cohort between-arm contrast.
+
+  In the field
   itself, nudge framing significantly shifted acceptance (chi^2(5)=18.1,
   p=.0028), with loss framing most effective behaviorally (45.0%) yet not
   consciously endorsed, a dual-process dissociation, while acceptance rose with

@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import type { Accent } from '~/composables/useAccent'
-
 const route = useRoute()
 const { longDate } = useFormat()
-const { resolve, cardClass } = useAccent()
 
 const { data: project } = await useAsyncData(`project-${route.path}`, () =>
   queryCollection('projects').path(route.path).first(),
@@ -28,8 +25,6 @@ const { data: related } = await useAsyncData(`project-related-${route.path}`, as
     papers: papers.filter((paper) => paper.project === slug),
   }
 })
-
-const tint = computed(() => cardClass(resolve(project.value?.accent as Accent | undefined, 0)))
 
 const statusLabel: Record<string, string> = {
   'live': 'Live',
@@ -72,7 +67,7 @@ defineOgImageComponent('Studio', {
 
     <!-- Masthead -->
     <header class="qh-container">
-      <div v-reveal class="qh-card gap-6 p-8 md:p-12" :class="tint">
+      <div v-reveal class="qh-card qh-card-tint gap-6 p-8 md:p-12">
         <div class="flex flex-wrap items-center gap-2">
           <span v-if="project.kind" class="qh-pill">{{ project.kind }}</span>
           <span class="qh-pill">{{ project.year }}</span>
@@ -172,7 +167,7 @@ defineOgImageComponent('Studio', {
             </div>
 
             <!-- Papers that came out of this project -->
-            <div v-if="related?.papers.length" class="qh-card qh-card-violet gap-4">
+            <div v-if="related?.papers.length" class="qh-card qh-card-tint gap-4">
               <p class="font-bold">
                 {{ related.papers.length === 1 ? 'Publication' : 'Publications' }}
               </p>

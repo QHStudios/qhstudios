@@ -1,17 +1,9 @@
 <script setup lang="ts">
 import type { PeopleCollectionItem } from '@nuxt/content'
-import type { Accent } from '~/composables/useAccent'
 
 const props = defineProps<{
   person: PeopleCollectionItem
-  index?: number
 }>()
-
-const { resolve, cardClass } = useAccent()
-
-const tint = computed(() =>
-  cardClass(resolve(props.person.accent as Accent | undefined, props.index ?? 0)),
-)
 
 /** Initials for the avatar placeholder when no image is set. */
 const initials = computed(() =>
@@ -25,7 +17,7 @@ const initials = computed(() =>
 </script>
 
 <template>
-  <NuxtLink :to="`/${person.slug}`" class="qh-card group gap-6" :class="tint">
+  <NuxtLink :to="`/${person.slug}`" class="qh-card group gap-6">
     <div class="flex items-center gap-4">
       <NuxtImg
         v-if="person.avatar"

@@ -3,7 +3,6 @@ name: Rasmus Helleberg Eriksen
 slug: rasmus
 role: Co-founder, Software Engineer
 location: Denmark
-accent: apricot
 summary: >-
   Software engineer working across connected devices and applied machine
   learning, with a particular interest in how systems behave once real people

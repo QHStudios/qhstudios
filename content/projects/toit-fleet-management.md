@@ -32,7 +32,6 @@ collaborators:
     role: Co-supervisor
   - name: Ashkan Zare
     role: Co-supervisor
-accent: sky
 featured: true
 weight: 2
 ---

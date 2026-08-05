@@ -18,11 +18,12 @@ together: a bachelor project on IoT fleet management, then a master's thesis on
 federated recommendation. By the end of the thesis the working relationship was
 the most useful thing either of us had built, so we kept it.
 
-## What we do
+## What we keep working on
 
 **Systems engineering.** Backend services, data models and the infrastructure
-underneath them. We are most useful where correctness matters more than
-velocity, and where somebody will still be operating the result in a few years.
+underneath them. The work we keep coming back to is where correctness matters
+more than velocity, and where somebody will still be operating the result in a
+few years.
 
 **Connected devices.** Fleets of small hardware that need to be updated,
 grouped and secured without a vendor cloud in the middle. Our bachelor project
@@ -34,13 +35,14 @@ and what happens when it meets a real person.
 
 ## How we work
 
-We take on a small number of projects a year, because two people cannot
-credibly do otherwise. Work usually starts with a written problem statement
-rather than a proposal. If we cannot describe the problem in prose you agree
-with, we are not ready to quote on solving it.
+Everything here is our own, built on our own time. That is a constraint and a
+luxury at once: nothing ships to a date somebody else picked, and nothing counts
+as finished until we can explain why it works. A project starts as a written
+problem statement rather than a plan, and if we cannot describe the problem in
+prose we both agree with, we are not ready to build anything.
 
 - Small scope, fully owned.
-- Documentation is a deliverable, not an afterthought.
+- Documentation is part of the work, not an afterthought.
 - We say when something is a bad idea, including our own.
 - We report the limitation alongside the result.
 

@@ -43,7 +43,6 @@ defineOgImageComponent('Studio', {
           :key="project.id"
           v-reveal="i"
           :project="project"
-          :index="i"
         />
       </div>
 

@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import type { Accent } from '~/composables/useAccent'
-
 const route = useRoute()
-const { resolve, cardClass } = useAccent()
 const { typeLabel, statusLabel, isPublished, needsStatusBadge } = usePaper()
 
 const { data: paper } = await useAsyncData(`paper-${route.path}`, () =>
@@ -21,8 +18,6 @@ const { data: project } = await useAsyncData(`paper-project-${route.path}`, () =
     : Promise.resolve(null),
 )
 
-const tint = computed(() => cardClass(resolve(paper.value?.accent as Accent | undefined, 0)))
-
 const resources = computed(() => {
   const p = paper.value
   if (!p) return []
@@ -38,9 +33,26 @@ const resources = computed(() => {
   ].filter(Boolean) as { label: string; href: string }[]
 })
 
+/**
+ * A conference abstract is one paragraph by convention, and at 800 words that
+ * is an unreadable slab on screen. Blank lines in the frontmatter mark the
+ * rhetorical seams (problem, system, evaluation, findings) and become paragraph
+ * breaks here. The wording is never altered: the abstract has to stay quotable
+ * against the submitted version, so this is whitespace only.
+ */
+const abstractParagraphs = computed(() =>
+  (paper.value?.abstract ?? '')
+    .split(/\n\s*\n|\n/)
+    .map((para) => para.trim())
+    .filter(Boolean),
+)
+
+/** Meta descriptions cannot hold line breaks, so flatten before truncating. */
+const abstractOneLine = computed(() => abstractParagraphs.value.join(' '))
+
 useSeoMeta({
   title: () => paper.value?.title,
-  description: () => paper.value?.abstract?.slice(0, 300) ?? paper.value?.venue,
+  description: () => abstractOneLine.value.slice(0, 300) || paper.value?.venue,
   ogType: 'article',
 })
 
@@ -82,7 +94,7 @@ useHead({
     </div>
 
     <header class="qh-container">
-      <div v-reveal class="qh-card gap-6 p-8 md:p-12" :class="tint">
+      <div v-reveal class="qh-card qh-card-tint gap-6 p-8 md:p-12">
         <div class="flex flex-wrap items-center gap-2">
           <span class="qh-pill">{{ typeLabel[paper.type ?? 'thesis'] }}</span>
           <span class="qh-pill">{{ paper.year }}</span>
@@ -129,11 +141,18 @@ useHead({
     <div class="qh-container py-14 md:py-20">
       <div class="grid gap-12 md:grid-cols-12 md:gap-14">
         <div v-reveal class="md:col-span-7 lg:col-span-8">
-          <section v-if="paper.abstract">
+          <section v-if="abstractParagraphs.length">
             <h2 class="text-2xl font-extrabold tracking-[-0.02em]">Abstract</h2>
-            <p class="mt-4 max-w-[66ch] text-[1.0625rem] leading-[1.75] text-muted text-pretty">
-              {{ paper.abstract }}
-            </p>
+            <div class="mt-4 max-w-[66ch]">
+              <p
+                v-for="(para, i) in abstractParagraphs"
+                :key="i"
+                class="text-[1.0625rem] leading-[1.75] text-muted text-pretty"
+                :class="i > 0 ? 'mt-5' : ''"
+              >
+                {{ para }}
+              </p>
+            </div>
           </section>
 
           <ContentRenderer :value="paper" class="qh-prose mt-14" />
@@ -141,7 +160,7 @@ useHead({
 
         <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
           <div class="sticky top-24 flex flex-col gap-5">
-            <div v-if="needsStatusBadge(paper.status)" class="qh-card qh-card-apricot gap-2">
+            <div v-if="needsStatusBadge(paper.status)" class="qh-card gap-2">
               <p class="font-bold">{{ statusLabel[paper.status ?? 'published'] }}</p>
               <p class="qh-card-sub text-sm leading-relaxed">
                 This paper has been submitted and is not yet published. Details may change before
@@ -149,7 +168,7 @@ useHead({
               </p>
             </div>
 
-            <div v-if="project" class="qh-card qh-card-sage gap-3">
+            <div v-if="project" class="qh-card qh-card-tint gap-3">
               <p class="font-bold">From the project</p>
               <NuxtLink :to="project.path" class="group">
                 <span class="qh-link font-semibold">{{ project.title }}</span>

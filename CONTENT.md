@@ -15,10 +15,6 @@ npm run generate # what Cloudflare runs
 
 **House style: no em-dashes.** Use commas, colons or full stops.
 
-**Card colours.** Projects, papers and people accept an optional `accent` of
-`violet`, `apricot`, `sage` or `sky`. Omit it and the site cycles through the
-four automatically by position.
-
 ---
 
 ## Adding a project
@@ -46,7 +42,6 @@ collaborators:                     # everyone else, credited by name only
 links:
   - label: Read the thesis
     href: https://example.com
-accent: violet            # optional
 cover: /images/thesis.png # optional, file goes in public/images/
 coverAlt: Description of the image
 featured: true
@@ -96,13 +91,15 @@ statusNote: Round 1, submission 8586   # optional, shown beside the venue
 project: federated-recommendation      # optional, slug of a project
 abstract: >-
   Pasted verbatim. Rendered on the page and used as the meta description.
+
+  A blank line becomes a paragraph break on the page. Add them at the
+  seams, problem, system, evaluation, findings, and never reword.
 doi: 10.0000/example      # bare DOI or full URL, both work
 arxiv: 2501.00000         # bare id or full URL
 pdf: https://example.com/thesis.pdf
 code: https://github.com/…
 dataset: https://example.com/data
 tags: [Federated learning, Edge computing]
-accent: violet
 bibtex: |                 # note the pipe, it keeps line breaks
   @mastersthesis{quist2025federated,
     title  = {…},
@@ -113,6 +110,16 @@ bibtex: |                 # note the pipe, it keeps line breaks
 
 Optional body: why you ran it this way, what you would do differently.
 ```
+
+### Breaking up an abstract
+
+A conference abstract is one paragraph by convention, and at several hundred
+words that is a slab nobody reads on a screen. Put **blank lines** in the folded
+`abstract:` block at the natural seams and the paper page renders them as
+paragraphs. The meta description flattens them back to one line automatically.
+
+Only whitespace may change. The abstract has to stay quotable against the
+submitted version, so never reword it to make the breaks land better.
 
 ### Publication status matters
 
@@ -166,7 +173,6 @@ summary: >-
   Two sentences for cards and listings. The body below is the long version.
 avatar: /images/magnus.jpg  # optional, falls back to initials
 focus: [Distributed systems, Backend engineering]
-accent: violet
 socials:
   github: https://github.com/…
   linkedin: …

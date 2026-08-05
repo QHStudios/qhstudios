@@ -28,7 +28,7 @@ useSeoMeta({
 
 defineOgImageComponent('Studio', {
   eyebrow: 'Contact',
-  title: page.value?.title ?? 'Tell us what you are building.',
+  title: page.value?.title ?? 'Ask us about the work.',
   description: studio.email,
 })
 </script>
@@ -37,8 +37,8 @@ defineOgImageComponent('Studio', {
   <div>
     <PageHeader
       eyebrow="Contact"
-      :title="page?.title ?? 'Tell us what you are building.'"
-      :lead="page?.subtitle ?? 'We answer every message that is not a mailing list.'"
+      :title="page?.title ?? 'Ask us about the work.'"
+      :lead="page?.subtitle ?? 'Not taking client projects, but always happy to talk about what is here.'"
     />
 
     <div class="qh-container pb-24">
@@ -49,7 +49,7 @@ defineOgImageComponent('Studio', {
 
         <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
           <div class="sticky top-24 flex flex-col gap-5">
-            <div class="qh-card qh-card-violet gap-3">
+            <div class="qh-card qh-card-tint gap-3">
               <p class="qh-card-sub font-semibold">Email</p>
               <a :href="`mailto:${studio.email}`" class="qh-link text-xl font-extrabold break-all">
                 {{ studio.email }}

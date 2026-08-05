@@ -38,9 +38,6 @@ const cvEntry = z.object({
   href: z.string().optional(),
 })
 
-/** Pastel assigned to a card. Four options, each a surface + ink pair. */
-const accent = z.enum(['violet', 'apricot', 'sage', 'sky'])
-
 /* ---------------------------------------------------------------------------
    Collections
 --------------------------------------------------------------------------- */
@@ -73,8 +70,6 @@ export default defineContentConfig({
           .array(z.object({ name: z.string(), role: z.string().optional() }))
           .default([]),
         links: z.array(link).default([]),
-        /** Card colour. Cycles through the pastel set if unset. */
-        accent: accent.optional(),
         cover: z.string().optional(),
         coverAlt: z.string().optional(),
         featured: z.boolean().default(false),
@@ -120,7 +115,6 @@ export default defineContentConfig({
         dataset: z.string().optional(),
         bibtex: z.string().optional(),
         tags: z.array(z.string()).default([]),
-        accent: accent.optional(),
         /** Slug of a project in the `projects` collection, if this came from one. */
         project: z.string().optional(),
         featured: z.boolean().default(false),
@@ -149,7 +143,6 @@ export default defineContentConfig({
         avatar: z.string().optional(),
         focus: z.array(z.string()).default([]),
         socials: socials.default({}),
-        accent: accent.optional(),
         weight: z.number().default(100),
 
         /* --- CV ---------------------------------------------------------- */

@@ -33,52 +33,54 @@ defineOgImageComponent('Studio', {
 
 <template>
   <div>
-    <!-- Hero -->
-    <section class="qh-container pt-8 pb-16 md:pt-14 md:pb-24">
-      <div class="grid items-end gap-10 md:grid-cols-12">
-        <div class="md:col-span-8">
-          <p v-reveal="0" class="qh-pill qh-pill-accent">
-            {{ studio.location }}, since {{ studio.founded }}
-          </p>
+    <!--
+      One column and a lot of air. The hero has held a stat card and a diagram
+      at various points; both made it look busier than a two-person studio needs
+      to. Type and whitespace carry it now.
+    -->
+    <section class="qh-container pt-12 pb-20 md:pt-20 md:pb-28">
+      <div class="max-w-4xl">
+        <p v-reveal="0" class="qh-pill qh-pill-accent">
+          {{ studio.location }}, since {{ studio.founded }}
+        </p>
 
-          <h1
-            v-reveal="1"
-            class="mt-7 text-[clamp(2.5rem,7.5vw,4.75rem)] leading-[1.02] font-extrabold tracking-[-0.035em]"
-          >
-            We build software,<br class="hidden sm:block" />
-            then write up
-            <span class="text-accent">what we learned.</span>
-          </h1>
+        <h1
+          v-reveal="1"
+          class="mt-8 text-[clamp(2.75rem,8vw,5.25rem)] leading-[1.04] font-extrabold tracking-[-0.035em]"
+        >
+          We build software,<br class="hidden sm:block" />
+          and we <span class="text-accent">show our work.</span>
+        </h1>
 
-          <p v-reveal="2" class="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-            QH Studios is Magnus Quist and Rasmus Helleberg Eriksen, two software engineers working
-            across distributed systems, machine learning and connected devices.
-          </p>
+        <p v-reveal="2" class="mt-8 max-w-2xl text-xl leading-relaxed text-muted text-pretty">
+          Magnus and Rasmus, two engineers in Denmark. This is what we have been building on our own
+          time, and what we found out doing it.
+        </p>
 
-          <div v-reveal="3" class="mt-9 flex flex-wrap gap-3">
-            <NuxtLink to="/work" class="qh-btn qh-btn-primary">
-              See our work
-              <span aria-hidden="true">&rarr;</span>
-            </NuxtLink>
-            <NuxtLink to="/about" class="qh-btn">About the studio</NuxtLink>
-          </div>
+        <div v-reveal="3" class="mt-10 flex flex-wrap gap-3">
+          <NuxtLink to="/work" class="qh-btn qh-btn-primary">
+            See our work
+            <span aria-hidden="true">&rarr;</span>
+          </NuxtLink>
+          <NuxtLink to="/about" class="qh-btn">About the studio</NuxtLink>
         </div>
+      </div>
+    </section>
 
-        <div v-reveal="4" class="md:col-span-4">
-          <div class="qh-card qh-card-sky gap-5">
-            <div>
-              <p class="text-5xl font-extrabold tracking-tight">
-                <CountUp :value="projects?.length ?? 0" />
-              </p>
-              <p class="qh-card-sub mt-1 font-semibold">Projects shipped</p>
-            </div>
-            <div class="border-t border-current/15 pt-5">
-              <p class="text-5xl font-extrabold tracking-tight">
-                <CountUp :value="papers?.length ?? 0" />
-              </p>
-              <p class="qh-card-sub mt-1 font-semibold">Papers published</p>
-            </div>
-          </div>
+    <!--
+      Positions, not a service list. Set as an index, so the design does the
+      work that a row of statistics used to do badly.
+    -->
+    <section class="qh-container pb-16 md:pb-24">
+      <div v-reveal class="grid gap-x-10 gap-y-9 border-t border-line pt-9 sm:grid-cols-3">
+        <div v-for="(area, i) in studio.practice" :key="area.title">
+          <p class="font-mono text-sm font-medium tabular-nums text-accent">
+            {{ String(i + 1).padStart(2, '0') }}
+          </p>
+          <h2 class="mt-3 text-xl font-extrabold tracking-[-0.02em] text-pretty">
+            {{ area.title }}
+          </h2>
+          <p class="mt-2 leading-relaxed text-muted text-pretty">{{ area.body }}</p>
         </div>
       </div>
     </section>
@@ -98,7 +100,6 @@ defineOgImageComponent('Studio', {
           :key="project.id"
           v-reveal="i"
           :project="project"
-          :index="i"
         />
       </div>
 
@@ -111,7 +112,10 @@ defineOgImageComponent('Studio', {
 
     <!-- Papers -->
     <section v-if="papers?.length" class="qh-container py-8 md:py-12">
-      <h2 v-reveal class="text-3xl font-extrabold tracking-[-0.025em]">Publications</h2>
+      <h2 v-reveal class="text-3xl font-extrabold tracking-[-0.025em]">Research</h2>
+      <p v-reveal="1" class="mt-3 max-w-2xl leading-relaxed text-muted text-pretty">
+        Everything we finish gets written up, including the parts that did not work.
+      </p>
 
       <div class="mt-8 grid gap-5">
         <PaperCard
@@ -134,19 +138,22 @@ defineOgImageComponent('Studio', {
           :key="person.id"
           v-reveal="i"
           :person="person"
-          :index="i + 1"
         />
       </div>
     </section>
 
-    <!-- Contact -->
+    <!--
+      An invitation to ask, not a pitch. The studio is not taking client work,
+      so this card exists to answer curiosity about what is above it.
+    -->
     <section class="qh-container py-12 md:py-16">
-      <div v-reveal class="qh-card qh-card-apricot items-start gap-6 p-10 md:p-14">
+      <div v-reveal class="qh-card qh-card-tint items-start gap-6 p-10 md:p-14">
         <h2 class="max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.1] font-extrabold tracking-[-0.03em]">
-          Got something worth building?
+          Ask us how any of it works.
         </h2>
         <p class="qh-card-sub max-w-lg text-lg leading-relaxed">
-          We take on a small number of projects a year. Tell us what you are working on.
+          We are not taking on client work, but we are always happy to talk about what we built,
+          why we built it that way, and what we would do differently.
         </p>
         <a :href="`mailto:${studio.email}`" class="qh-btn qh-btn-primary">
           {{ studio.email }}

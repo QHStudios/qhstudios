@@ -4,49 +4,53 @@
    Design tokens
 
    Light only. The site used to ship two palettes and a toggle; it now commits
-   to one warm, paper-like ground so nothing can read as "too dark".
+   to one paper-like ground so nothing can read as "too dark".
+
+   The palette is deliberately low-chroma: an ink-blue accent and four earth
+   pigments (slate, clay, moss, plum) rather than saturated pastels. Hue
+   identifies a card; it never decorates one. Anything that reads as candy
+   belongs to a different studio.
 
    Contrast ratios are noted per token, measured against the surface the token
    actually sits on. Every ink role clears WCAG AA, body copy clears 7:1, and
-   each pastel carries its own paired dark text tone rather than borrowing the
+   each tint carries its own paired dark text tone rather than borrowing the
    global ink (which would fail on the darker surfaces).
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Ground. Cards are pure white so they lift off the warm canvas without
+  /* Ground. Cards are pure white so they lift off the paper canvas without
      needing a border to explain themselves. */
-  --qh-canvas: #faf9f6;
+  --qh-canvas: #f7f6f3;
   --qh-card: #ffffff;
-  --qh-sunken: #f3f1ea;
+  --qh-sunken: #edebe5;
 
-  /* Ink. Deep indigo-black rather than true black: warmer next to the canvas,
-     and it keeps a trace of the brand hue in the type. */
-  --qh-ink: #14141f; /* 17.4:1 on canvas */
-  --qh-muted: #474757; /*  8.7:1 */
-  --qh-faint: #5f5f72; /*  5.9:1 */
+  /* Ink. Near-black with a cool cast, so it sits with the blue accent instead
+     of drifting warm against it. */
+  --qh-ink: #15181c; /* 16.5:1 on canvas */
+  --qh-muted: #454b53; /*  8.2:1 */
+  --qh-faint: #5d646c; /*  5.5:1 */
 
-  --qh-line: #e8e5dd;
-  --qh-line-strong: #d6d2c6;
+  --qh-line: #e3e1da;
+  --qh-line-strong: #c9c5bb;
 
-  /* Accent */
-  --qh-accent: #5b32f0; /*  6.3:1 on canvas */
-  --qh-accent-hover: #4a24d6;
-  --qh-accent-ink: #ffffff; /*  6.7:1 on accent */
-  --qh-accent-soft: #ece7fe;
-  --qh-accent-ring: color-mix(in oklab, #5b32f0 32%, transparent);
+  /* Accent. Cobalt-navy: deep enough to behave like a second ink, but carrying
+     real chroma so it reads as a considered blue rather than as washed-out
+     grey. The dial here is saturation, not brightness. Going lighter would make
+     it promotional; going greyer is what made the first attempt lifeless. */
+  --qh-accent: #14509a; /* 7.4:1 on canvas */
+  --qh-accent-hover: #0f3f7d;
+  --qh-accent-ink: #ffffff; /* 7.9:1 on accent */
+  --qh-accent-soft: #e5ecf6;
+  --qh-accent-ring: color-mix(in oklab, #14509a 32%, transparent);
 
-  --qh-selection: color-mix(in oklab, #5b32f0 18%, transparent);
+  --qh-selection: color-mix(in oklab, #14509a 16%, transparent);
 
-  /* Pastel set. Four, not five, and each one is a {surface, ink} pair so it
-     can be applied to a card without a second decision. */
-  --qh-violet-surface: #ece7fe;
-  --qh-violet-ink: #3b1e8f; /* 9.9:1 */
-  --qh-apricot-surface: #fdeacf;
-  --qh-apricot-ink: #7a4405; /* 6.7:1 */
-  --qh-sage-surface: #dcf0e3;
-  --qh-sage-ink: #14532d; /* 7.6:1 */
-  --qh-sky-surface: #dcebfa;
-  --qh-sky-ink: #0b4a6e; /* 7.8:1 */
+  /* One tinted surface, and it is the accent's own. There used to be four
+     rotating earth pigments; cards cycled through them by position, which meant
+     colour marked nothing but a card's place in a list. A studio with one idea
+     should look like it has one colour. */
+  --qh-tint-surface: #e6ecf5;
+  --qh-tint-ink: #14509a; /* 6.7:1 */
 
   /* Shape. Rounded and soft, where the old design was hairline and hard. */
   --qh-radius-sm: 0.5rem;
@@ -54,11 +58,11 @@
   --qh-radius-lg: 1.25rem;
   --qh-radius-pill: 999px;
 
-  /* Shadows are tinted with the brand hue, never neutral grey. A grey shadow
-     on a warm canvas reads as dirt. */
-  --qh-shadow-sm: 0 1px 2px rgb(20 20 31 / 0.04), 0 2px 8px -4px rgb(91 50 240 / 0.08);
-  --qh-shadow: 0 1px 2px rgb(20 20 31 / 0.04), 0 10px 26px -12px rgb(91 50 240 / 0.16);
-  --qh-shadow-lg: 0 2px 4px rgb(20 20 31 / 0.04), 0 22px 48px -20px rgb(91 50 240 / 0.24);
+  /* Shadows carry no hue. A tinted shadow reads as a glow, and a glow reads as
+     a product launch; depth here should only ever look like paper on paper. */
+  --qh-shadow-sm: 0 1px 2px rgb(21 24 28 / 0.05), 0 2px 8px -5px rgb(21 24 28 / 0.08);
+  --qh-shadow: 0 1px 2px rgb(21 24 28 / 0.05), 0 10px 26px -14px rgb(21 24 28 / 0.18);
+  --qh-shadow-lg: 0 2px 4px rgb(21 24 28 / 0.05), 0 22px 48px -24px rgb(21 24 28 / 0.26);
 
   /* Motion */
   --qh-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -215,31 +219,17 @@
     transform: translateY(-3px);
   }
 
-  /* Tinted variants. Each sets both surface and ink, so text placed inside is
-     legible without the caller thinking about it. */
-  .qh-card-violet {
-    background-color: var(--qh-violet-surface);
-    color: var(--qh-violet-ink);
-  }
-  .qh-card-apricot {
-    background-color: var(--qh-apricot-surface);
-    color: var(--qh-apricot-ink);
-  }
-  .qh-card-sage {
-    background-color: var(--qh-sage-surface);
-    color: var(--qh-sage-ink);
-  }
-  .qh-card-sky {
-    background-color: var(--qh-sky-surface);
-    color: var(--qh-sky-ink);
+  /* The tinted variant. Sets both surface and ink, so text placed inside is
+     legible without the caller thinking about it. Use it to mark one card as
+     the point of a page, never to decorate a grid of them. */
+  .qh-card-tint {
+    background-color: var(--qh-tint-surface);
+    color: var(--qh-tint-ink);
   }
 
   /* Inside a tinted card, secondary text is the same ink at reduced opacity so
      it stays on-hue instead of turning grey. */
-  .qh-card-violet .qh-card-sub,
-  .qh-card-apricot .qh-card-sub,
-  .qh-card-sage .qh-card-sub,
-  .qh-card-sky .qh-card-sub {
+  .qh-card-tint .qh-card-sub {
     color: currentColor;
     opacity: 0.78;
   }
@@ -264,22 +254,22 @@
 
   .qh-pill-accent {
     background-color: var(--qh-accent-soft);
-    color: var(--qh-violet-ink);
+    color: var(--qh-accent);
   }
 
-  /* Status pill, e.g. "Under review". Apricot so it reads as a caveat rather
-     than as decoration, without shouting like a red error state. */
+  /* Status pill, e.g. "Under review". Outlined rather than filled: a caveat
+     should read as a caveat through weight, not through a second colour. The
+     warm tone this used to carry was the one thing on the site that looked
+     like a warning label. */
   .qh-pill-status {
-    background-color: var(--qh-apricot-surface);
-    color: var(--qh-apricot-ink);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--qh-line-strong);
+    color: var(--qh-muted);
   }
 
   /* Inside a tinted card the pill borrows the card's ink. */
-  .qh-card-violet .qh-pill,
-  .qh-card-apricot .qh-pill,
-  .qh-card-sage .qh-pill,
-  .qh-card-sky .qh-pill {
-    background-color: rgb(255 255 255 / 0.55);
+  .qh-card-tint .qh-pill {
+    background-color: rgb(255 255 255 / 0.6);
     color: currentColor;
   }
 
@@ -369,7 +359,7 @@
 
   .qh-nav-link[aria-current='page'] {
     background-color: var(--qh-accent-soft);
-    color: var(--qh-violet-ink);
+    color: var(--qh-accent);
   }
 }
 
@@ -455,7 +445,7 @@
   }
 
   .qh-prose blockquote p {
-    color: var(--qh-violet-ink);
+    color: var(--qh-accent);
   }
 
   .qh-prose code {
@@ -555,16 +545,6 @@
 
   .js [data-reveal].is-revealed.reveal-done {
     will-change: auto;
-  }
-
-  .qh-mark-tail {
-    transition: transform var(--qh-dur) var(--qh-ease-spring);
-    transform-origin: 22px 22px;
-  }
-
-  a:hover .qh-mark-tail,
-  button:hover .qh-mark-tail {
-    transform: rotate(-12deg) translate(1px, 1px);
   }
 
   .qh-pill:hover {

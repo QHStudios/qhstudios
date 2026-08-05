@@ -1,21 +1,13 @@
 <script setup lang="ts">
 import type { ProjectsCollectionItem } from '@nuxt/content'
-import type { Accent } from '~/composables/useAccent'
 
-const props = defineProps<{
+defineProps<{
   project: ProjectsCollectionItem
-  index?: number
 }>()
-
-const { resolve, cardClass } = useAccent()
-
-const tint = computed(() =>
-  cardClass(resolve(props.project.accent as Accent | undefined, props.index ?? 0)),
-)
 </script>
 
 <template>
-  <NuxtLink :to="project.path" class="qh-card group justify-between gap-6" :class="tint">
+  <NuxtLink :to="project.path" class="qh-card group justify-between gap-6">
     <div>
       <div class="flex flex-wrap items-center gap-2">
         <span v-if="project.kind" class="qh-pill">{{ project.kind }}</span>

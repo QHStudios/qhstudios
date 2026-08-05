@@ -34,7 +34,6 @@ links:
     href: https://github.com/Helleberg/FedRL-Recommendation-Client
   - label: Server repository
     href: https://github.com/MagnusQuist/FedRL-Recommendation-Server
-accent: violet
 featured: true
 weight: 1
 ---

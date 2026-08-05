@@ -31,8 +31,8 @@ withDefaults(
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-color: #faf9f6;
-      color: #14141f;
+      background-color: #f7f6f3;
+      color: #15181c;
       padding: 68px;
       font-family: 'Plus Jakarta Sans', sans-serif;
     "
@@ -42,8 +42,8 @@ withDefaults(
         style="
           display: flex;
           align-self: flex-start;
-          background-color: #ece7fe;
-          color: #3b1e8f;
+          background-color: #e5ecf6;
+          color: #14509a;
           font-size: 22px;
           font-weight: 600;
           padding: 12px 22px;
@@ -61,7 +61,7 @@ withDefaults(
           font-weight: 800;
           letter-spacing: -2.5px;
           line-height: 1.06;
-          color: #14141f;
+          color: #15181c;
           max-width: 980px;
         "
       >
@@ -75,7 +75,7 @@ withDefaults(
           margin-top: 26px;
           font-size: 27px;
           line-height: 1.45;
-          color: #474757;
+          color: #454b53;
           max-width: 880px;
         "
       >
@@ -88,34 +88,27 @@ withDefaults(
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-top: 1px solid #e8e5dd;
+        border-top: 1px solid #e3e1da;
         padding-top: 30px;
       "
     >
-      <div style="display: flex; align-items: center">
-        <svg width="42" height="42" viewBox="0 0 32 32" fill="none">
-          <circle cx="15" cy="15" r="12.25" stroke="#5b32f0" stroke-width="2.5" />
-          <path d="M22.5 22.5 L29.5 29.5" stroke="#5b32f0" stroke-width="2.5" />
-          <path
-            d="M9.5 8 V22 M20.5 8 V22 M9.5 15 H20.5"
-            stroke="#5b32f0"
-            stroke-width="2"
-          />
-        </svg>
-        <div
-          style="
-            display: flex;
-            margin-left: 16px;
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: -0.8px;
-          "
-        >
-          QH Studios
+      <div
+        style="
+          display: flex;
+          align-items: baseline;
+          font-size: 30px;
+          font-weight: 800;
+          letter-spacing: -0.8px;
+        "
+      >
+        <div style="display: flex">QH</div>
+        <div style="display: flex; margin-left: 9px; font-weight: 600; color: #454b53">
+          Studios
         </div>
+        <div style="display: flex; color: #14509a">.</div>
       </div>
 
-      <div style="display: flex; font-size: 22px; font-weight: 600; color: #5f5f72">
+      <div style="display: flex; font-size: 22px; font-weight: 600; color: #5d646c">
         {{ meta }}
       </div>
     </div>
