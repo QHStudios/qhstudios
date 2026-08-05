@@ -2,7 +2,7 @@
 const { studio } = useAppConfig()
 
 useHead({
-  titleTemplate: (title?: string) => (title ? `${title} — ${studio.name}` : studio.name),
+  titleTemplate: (title?: string) => (title ? `${title} · ${studio.name}` : studio.name),
 })
 
 useSeoMeta({

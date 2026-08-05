@@ -1,80 +1,81 @@
 @import 'tailwindcss';
 
-/* @nuxtjs/color-mode writes `.light` / `.dark` onto <html>. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ---------------------------------------------------------------------------
    Design tokens
-   Two palettes, one contract. Every surface, rule and text tone is named by
-   role rather than by colour, so the dark theme is a value swap and nothing
-   downstream has to know which theme is active.
+
+   Light only. The site used to ship two palettes and a toggle; it now commits
+   to one warm, paper-like ground so nothing can read as "too dark".
+
+   Contrast ratios are noted per token, measured against the surface the token
+   actually sits on. Every ink role clears WCAG AA, body copy clears 7:1, and
+   each pastel carries its own paired dark text tone rather than borrowing the
+   global ink (which would fail on the darker surfaces).
 --------------------------------------------------------------------------- */
 
-/*
- * Contrast ratios against their own background are noted per token. Every ink
- * role clears WCAG AA (4.5:1) and body copy clears 7:1 — the small uppercase
- * labels are the constraint here, not the headlines, so `faint` is held well
- * above the minimum rather than at it.
- */
 :root {
-  /* Surfaces */
-  --qh-bg: #ffffff;
-  --qh-surface: #f8f8fb;
-  --qh-surface-2: #f0f0f5;
+  /* Ground. Cards are pure white so they lift off the warm canvas without
+     needing a border to explain themselves. */
+  --qh-canvas: #faf9f6;
+  --qh-card: #ffffff;
+  --qh-sunken: #f3f1ea;
 
-  /* Ink */
-  --qh-text: #0a0a12; /* 19.7:1 */
-  --qh-muted: #4b4b5a; /*  8.6:1 */
-  --qh-faint: #5f5f70; /*  6.3:1 */
+  /* Ink. Deep indigo-black rather than true black: warmer next to the canvas,
+     and it keeps a trace of the brand hue in the type. */
+  --qh-ink: #14141f; /* 17.4:1 on canvas */
+  --qh-muted: #474757; /*  8.7:1 */
+  --qh-faint: #5f5f72; /*  5.9:1 */
 
-  /* Structure — hairlines are load-bearing in this design */
-  --qh-line: #e4e4ec;
-  --qh-line-strong: #c9c9d6;
+  --qh-line: #e8e5dd;
+  --qh-line-strong: #d6d2c6;
 
-  /* Accent — vivid violet */
-  --qh-accent: #5326f0; /*  7.2:1 */
-  --qh-accent-hover: #4318d4;
-  --qh-accent-contrast: #ffffff; /* 7.2:1 on accent */
-  --qh-accent-tint: color-mix(in oklab, #5326f0 9%, transparent);
-  --qh-accent-ring: color-mix(in oklab, #5326f0 35%, transparent);
+  /* Accent */
+  --qh-accent: #5b32f0; /*  6.3:1 on canvas */
+  --qh-accent-hover: #4a24d6;
+  --qh-accent-ink: #ffffff; /*  6.7:1 on accent */
+  --qh-accent-soft: #ece7fe;
+  --qh-accent-ring: color-mix(in oklab, #5b32f0 32%, transparent);
 
-  /* Selection */
-  --qh-selection: color-mix(in oklab, #5326f0 20%, transparent);
+  --qh-selection: color-mix(in oklab, #5b32f0 18%, transparent);
+
+  /* Pastel set. Four, not five, and each one is a {surface, ink} pair so it
+     can be applied to a card without a second decision. */
+  --qh-violet-surface: #ece7fe;
+  --qh-violet-ink: #3b1e8f; /* 9.9:1 */
+  --qh-apricot-surface: #fdeacf;
+  --qh-apricot-ink: #7a4405; /* 6.7:1 */
+  --qh-sage-surface: #dcf0e3;
+  --qh-sage-ink: #14532d; /* 7.6:1 */
+  --qh-sky-surface: #dcebfa;
+  --qh-sky-ink: #0b4a6e; /* 7.8:1 */
+
+  /* Shape. Rounded and soft, where the old design was hairline and hard. */
+  --qh-radius-sm: 0.5rem;
+  --qh-radius: 0.875rem;
+  --qh-radius-lg: 1.25rem;
+  --qh-radius-pill: 999px;
+
+  /* Shadows are tinted with the brand hue, never neutral grey. A grey shadow
+     on a warm canvas reads as dirt. */
+  --qh-shadow-sm: 0 1px 2px rgb(20 20 31 / 0.04), 0 2px 8px -4px rgb(91 50 240 / 0.08);
+  --qh-shadow: 0 1px 2px rgb(20 20 31 / 0.04), 0 10px 26px -12px rgb(91 50 240 / 0.16);
+  --qh-shadow-lg: 0 2px 4px rgb(20 20 31 / 0.04), 0 22px 48px -20px rgb(91 50 240 / 0.24);
+
+  /* Motion */
+  --qh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --qh-ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --qh-dur-fast: 150ms;
+  --qh-dur: 260ms;
+  --qh-dur-slow: 560ms;
 
   color-scheme: light;
 }
 
-.dark {
-  --qh-bg: #0a0a10;
-  --qh-surface: #14141c;
-  --qh-surface-2: #1d1d27;
-
-  --qh-text: #f5f5f9; /* 18.2:1 */
-  --qh-muted: #b6b6c6; /*  9.9:1 */
-  --qh-faint: #9494a6; /*  6.6:1 */
-
-  --qh-line: #2b2b37;
-  --qh-line-strong: #3d3d4d;
-
-  --qh-accent: #b6a6ff; /*  9.3:1 */
-  --qh-accent-hover: #cabfff;
-  --qh-accent-contrast: #0a0a10; /* 9.3:1 on accent */
-  --qh-accent-tint: color-mix(in oklab, #b6a6ff 14%, transparent);
-  --qh-accent-ring: color-mix(in oklab, #b6a6ff 40%, transparent);
-
-  --qh-selection: color-mix(in oklab, #b6a6ff 28%, transparent);
-
-  color-scheme: dark;
-}
-
-/* `inline` keeps the utilities pointing at the custom properties, so they
-   re-resolve through the cascade when `.dark` flips. */
 @theme inline {
-  --color-bg: var(--qh-bg);
-  --color-surface: var(--qh-surface);
-  --color-surface-2: var(--qh-surface-2);
+  --color-canvas: var(--qh-canvas);
+  --color-card: var(--qh-card);
+  --color-sunken: var(--qh-sunken);
 
-  --color-text: var(--qh-text);
+  --color-ink: var(--qh-ink);
   --color-muted: var(--qh-muted);
   --color-faint: var(--qh-faint);
 
@@ -83,47 +84,24 @@
 
   --color-accent: var(--qh-accent);
   --color-accent-hover: var(--qh-accent-hover);
-  --color-accent-contrast: var(--qh-accent-contrast);
-  --color-accent-tint: var(--qh-accent-tint);
+  --color-accent-ink: var(--qh-accent-ink);
+  --color-accent-soft: var(--qh-accent-soft);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  /* One friendly sans throughout. Mono survives only inside code and BibTeX,
+     where character disambiguation actually matters. */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Editorial scale — deliberately few steps, wide jumps. */
-  --text-display: 4.5rem;
-  --text-display--line-height: 0.96;
-  --text-display--letter-spacing: -0.035em;
+  --radius-sm: var(--qh-radius-sm);
+  --radius-DEFAULT: var(--qh-radius);
+  --radius-lg: var(--qh-radius-lg);
 
-  --text-title: 2.5rem;
-  --text-title--line-height: 1.06;
-  --text-title--letter-spacing: -0.025em;
+  --shadow-soft: var(--qh-shadow-sm);
+  --shadow-card: var(--qh-shadow);
+  --shadow-float: var(--qh-shadow-lg);
 
-  --text-heading: 1.5rem;
-  --text-heading--line-height: 1.2;
-  --text-heading--letter-spacing: -0.015em;
-
-  /* Was 0.6875rem/0.12em. At that size the tracking was doing more harm than
-     the small-caps effect was worth — letters drifted apart faster than the
-     eye could group them. */
-  --text-label: 0.75rem;
-  --text-label--line-height: 1;
-  --text-label--letter-spacing: 0.1em;
-
-  --spacing-gutter: 1.5rem;
-  --radius-none: 0;
-
-  /* Motion. One easing curve for almost everything, so the whole site
-     accelerates and settles the same way. */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
-}
-
-:root {
-  --qh-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --qh-ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
-  --qh-dur-fast: 150ms;
-  --qh-dur: 260ms;
-  --qh-dur-slow: 560ms;
 }
 
 /* ---------------------------------------------------------------------------
@@ -131,10 +109,6 @@
 --------------------------------------------------------------------------- */
 
 @layer base {
-  * {
-    border-color: var(--qh-line);
-  }
-
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -154,10 +128,11 @@
   }
 
   body {
-    background-color: var(--qh-bg);
-    color: var(--qh-text);
+    background-color: var(--qh-canvas);
+    color: var(--qh-ink);
     font-family: var(--font-sans);
-    font-feature-settings: 'cv05' 1, 'ss03' 1, 'tnum' 0;
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -169,19 +144,17 @@
 
   :focus-visible {
     outline: 2px solid var(--qh-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: var(--qh-radius-sm);
   }
 
-  /* The theme swap should feel like a light switch, not a crossfade. */
-  html.qh-theme-transition,
-  html.qh-theme-transition *,
-  html.qh-theme-transition *::before,
-  html.qh-theme-transition *::after {
-    transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease !important;
-    transition-delay: 0 !important;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 }
 
@@ -190,150 +163,370 @@
 --------------------------------------------------------------------------- */
 
 @layer components {
-  /* Page gutter. One rule, used everywhere, so the grid never drifts. */
   .qh-container {
     width: 100%;
-    max-width: 78rem;
+    max-width: 74rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
 
   @media (min-width: 768px) {
     .qh-container {
-      padding-inline: 2.5rem;
+      padding-inline: 2rem;
     }
   }
 
   @media (min-width: 1280px) {
     .qh-container {
-      padding-inline: 3.5rem;
+      padding-inline: 2.5rem;
     }
   }
 
-  /* Small caps metadata label — the workhorse of the editorial voice.
-     Medium weight because mono at 12px uppercase goes spindly at 400. */
+  /*
+   * Metadata label. Sentence case, medium weight, ordinary sans. The old
+   * letterspaced uppercase mono version was the main source of the site's
+   * stiffness.
+   */
   .qh-label {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
     color: var(--qh-faint);
   }
 
-  /* Underline that draws in on hover, rather than a colour change. */
-  .qh-link {
+  /* Card. The workhorse of the new layout. */
+  .qh-card {
     position: relative;
-    display: inline;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--qh-card);
+    border-radius: var(--qh-radius-lg);
+    box-shadow: var(--qh-shadow-sm);
+    padding: 1.75rem;
+    transition:
+      box-shadow var(--qh-dur) var(--qh-ease),
+      transform var(--qh-dur) var(--qh-ease);
+  }
+
+  a.qh-card:hover,
+  a.qh-card:focus-visible {
+    box-shadow: var(--qh-shadow);
+    transform: translateY(-3px);
+  }
+
+  /* Tinted variants. Each sets both surface and ink, so text placed inside is
+     legible without the caller thinking about it. */
+  .qh-card-violet {
+    background-color: var(--qh-violet-surface);
+    color: var(--qh-violet-ink);
+  }
+  .qh-card-apricot {
+    background-color: var(--qh-apricot-surface);
+    color: var(--qh-apricot-ink);
+  }
+  .qh-card-sage {
+    background-color: var(--qh-sage-surface);
+    color: var(--qh-sage-ink);
+  }
+  .qh-card-sky {
+    background-color: var(--qh-sky-surface);
+    color: var(--qh-sky-ink);
+  }
+
+  /* Inside a tinted card, secondary text is the same ink at reduced opacity so
+     it stays on-hue instead of turning grey. */
+  .qh-card-violet .qh-card-sub,
+  .qh-card-apricot .qh-card-sub,
+  .qh-card-sage .qh-card-sub,
+  .qh-card-sky .qh-card-sub {
+    color: currentColor;
+    opacity: 0.78;
+  }
+
+  .qh-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.4375rem 0.75rem;
+    border-radius: var(--qh-radius-pill);
+    background-color: var(--qh-sunken);
+    color: var(--qh-muted);
+    white-space: nowrap;
+    transition:
+      background-color var(--qh-dur-fast) var(--qh-ease),
+      color var(--qh-dur-fast) var(--qh-ease),
+      transform var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  .qh-pill-accent {
+    background-color: var(--qh-accent-soft);
+    color: var(--qh-violet-ink);
+  }
+
+  /* Status pill, e.g. "Under review". Apricot so it reads as a caveat rather
+     than as decoration, without shouting like a red error state. */
+  .qh-pill-status {
+    background-color: var(--qh-apricot-surface);
+    color: var(--qh-apricot-ink);
+  }
+
+  /* Inside a tinted card the pill borrows the card's ink. */
+  .qh-card-violet .qh-pill,
+  .qh-card-apricot .qh-pill,
+  .qh-card-sage .qh-pill,
+  .qh-card-sky .qh-pill {
+    background-color: rgb(255 255 255 / 0.55);
+    color: currentColor;
+  }
+
+  .qh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.8125rem 1.25rem;
+    border-radius: var(--qh-radius-pill);
+    background-color: var(--qh-card);
+    color: var(--qh-ink);
+    box-shadow: var(--qh-shadow-sm);
+    cursor: pointer;
+    transition:
+      background-color var(--qh-dur-fast) var(--qh-ease),
+      color var(--qh-dur-fast) var(--qh-ease),
+      box-shadow var(--qh-dur-fast) var(--qh-ease),
+      transform var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  .qh-btn:hover {
+    box-shadow: var(--qh-shadow);
+    transform: translateY(-2px);
+  }
+
+  .qh-btn:active {
+    transform: translateY(0);
+    transition-duration: 60ms;
+  }
+
+  .qh-btn-primary {
+    background-color: var(--qh-accent);
+    color: var(--qh-accent-ink);
+  }
+
+  .qh-btn-primary:hover {
+    background-color: var(--qh-accent-hover);
+  }
+
+  .qh-btn-quiet {
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--qh-muted);
+  }
+
+  .qh-btn-quiet:hover {
+    background-color: var(--qh-sunken);
+    box-shadow: none;
+    color: var(--qh-ink);
+    transform: none;
+  }
+
+  /* Link with an underline that draws in. Kept from the old design: it was one
+     of the few interactions that already felt good. */
+  .qh-link {
     background-image: linear-gradient(currentColor, currentColor);
     background-position: 0 100%;
     background-repeat: no-repeat;
-    background-size: 0 1px;
+    background-size: 0 1.5px;
     transition: background-size var(--qh-dur) var(--qh-ease);
     padding-bottom: 1px;
   }
 
   .qh-link:hover,
   .qh-link:focus-visible {
-    background-size: 100% 1px;
+    background-size: 100% 1.5px;
   }
 
-  .qh-link-static {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--qh-line-strong);
-    transition: text-decoration-color 160ms ease;
-  }
-
-  .qh-link-static:hover {
-    text-decoration-color: var(--qh-accent);
-  }
-
-  /* Row that reveals a rule and nudges right on hover — used by index lists. */
-  /* The hover accent is drawn by the ::after wipe in the motion layer, not by
-     recolouring this border — a wipe reads as direction, a colour swap doesn't. */
-  .qh-row {
+  .qh-nav-link {
     position: relative;
-    display: grid;
-    align-items: baseline;
-    border-top: 1px solid var(--qh-line);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--qh-radius-pill);
+    transition:
+      background-color var(--qh-dur-fast) var(--qh-ease),
+      color var(--qh-dur-fast) var(--qh-ease);
   }
 
-  .qh-tag {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.03em;
-    line-height: 1;
-    padding: 0.375rem 0.5625rem;
-    border: 1px solid var(--qh-line);
+  .qh-nav-link:hover {
+    background-color: var(--qh-sunken);
+  }
+
+  .qh-nav-link[aria-current='page'] {
+    background-color: var(--qh-accent-soft);
+    color: var(--qh-violet-ink);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Long-form prose
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .qh-prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--qh-ink);
+    max-width: 66ch;
+  }
+
+  .qh-prose > * + * {
+    margin-top: 1.25em;
+  }
+
+  .qh-prose h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-top: 2.25em;
+  }
+
+  .qh-prose h3 {
+    font-size: 1.125rem;
+    margin-top: 1.85em;
+  }
+
+  .qh-prose p,
+  .qh-prose li {
     color: var(--qh-muted);
-    white-space: nowrap;
-    transition:
-      border-color var(--qh-dur-fast) var(--qh-ease),
-      color var(--qh-dur-fast) var(--qh-ease),
-      transform var(--qh-dur-fast) var(--qh-ease);
   }
 
-  .qh-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.6875rem 1.125rem;
-    border: 1px solid var(--qh-text);
-    color: var(--qh-text);
-    background: transparent;
-    cursor: pointer;
-    transition:
-      background-color 160ms ease,
-      color 160ms ease,
-      border-color 160ms ease;
+  .qh-prose strong {
+    color: var(--qh-ink);
+    font-weight: 700;
   }
 
-  .qh-btn:hover {
-    background-color: var(--qh-text);
-    color: var(--qh-bg);
+  .qh-prose a {
+    color: var(--qh-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
 
-  .qh-btn-accent {
-    border-color: var(--qh-accent);
+  .qh-prose ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .qh-prose ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .qh-prose ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.7em;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 999px;
     background-color: var(--qh-accent);
-    color: var(--qh-accent-contrast);
   }
 
-  .qh-btn-accent:hover {
-    background-color: var(--qh-accent-hover);
-    border-color: var(--qh-accent-hover);
-    color: var(--qh-accent-contrast);
+  .qh-prose ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
   }
 
-  /* Hairline grid overlay — a whisper of the underlying Swiss grid. */
-  .qh-grid-lines {
-    background-image: linear-gradient(to right, var(--qh-line) 1px, transparent 1px);
-    background-size: calc(100% / 12) 100%;
+  .qh-prose li + li {
+    margin-top: 0.5em;
+  }
+
+  .qh-prose blockquote {
+    border-left: 3px solid var(--qh-accent);
+    border-radius: 0 var(--qh-radius-sm) var(--qh-radius-sm) 0;
+    background-color: var(--qh-accent-soft);
+    padding: 1rem 1.25rem;
+  }
+
+  .qh-prose blockquote p {
+    color: var(--qh-violet-ink);
+  }
+
+  .qh-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background-color: var(--qh-sunken);
+    border-radius: var(--qh-radius-sm);
+    padding: 0.15em 0.4em;
+    color: var(--qh-ink);
+  }
+
+  .qh-prose pre {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    background-color: var(--qh-sunken) !important;
+    border-radius: var(--qh-radius);
+    padding: 1.25rem;
+    overflow-x: auto;
+  }
+
+  .qh-prose pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .qh-prose img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--qh-radius);
+  }
+
+  .qh-prose hr {
+    border: 0;
+    border-top: 1px solid var(--qh-line);
+    margin-block: 2.5em;
+  }
+
+  .qh-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .qh-prose th {
+    text-align: left;
+    font-weight: 700;
+    color: var(--qh-ink);
+    padding: 0.625rem 0.75rem 0.625rem 0;
+    border-bottom: 1px solid var(--qh-line-strong);
+  }
+
+  .qh-prose td {
+    padding: 0.625rem 0.75rem 0.625rem 0;
+    border-bottom: 1px solid var(--qh-line);
+    color: var(--qh-muted);
   }
 }
 
 /* ---------------------------------------------------------------------------
    Motion
 
-   Two hard rules, both load-bearing:
+   Two rules that must survive any edit here:
 
-   1. Reveal-on-scroll hides content. If JavaScript never runs, that content
-      must still be readable — so the hidden state is scoped to `.js`, a class
-      added by a synchronous inline script in <head>. Crawlers and no-JS
-      visitors get the fully visible document.
-
-   2. `prefers-reduced-motion` must reset elements to VISIBLE, not merely
-      disable the transition. Killing the transition alone would strand
-      revealed elements at opacity 0 forever.
+   1. Reveal hides content, so the hidden state is scoped to `.js`, added by a
+      synchronous inline script. No script means nothing is ever hidden.
+   2. Reduced motion and print both reset elements to VISIBLE. Merely disabling
+      the transition would strand them at opacity 0 permanently.
 --------------------------------------------------------------------------- */
 
 @layer components {
@@ -357,57 +550,13 @@
     transition:
       opacity var(--qh-dur-slow) var(--qh-ease),
       transform var(--qh-dur-slow) var(--qh-ease);
-    /* Set per-element by the v-reveal directive to stagger a list. */
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  /* Once it has played, stop promoting the layer. */
   .js [data-reveal].is-revealed.reveal-done {
     will-change: auto;
   }
 
-  /* Accent bar that wipes in across an index row on hover. */
-  .qh-row::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: -1px;
-    height: 1px;
-    background: var(--qh-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--qh-dur) var(--qh-ease);
-  }
-
-  .qh-row:hover::after,
-  .qh-row:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  /* Buttons get a press. Small, but it makes the control feel physical. */
-  .qh-btn {
-    transform: translateY(0);
-    transition:
-      background-color var(--qh-dur-fast) var(--qh-ease),
-      color var(--qh-dur-fast) var(--qh-ease),
-      border-color var(--qh-dur-fast) var(--qh-ease),
-      transform var(--qh-dur-fast) var(--qh-ease);
-  }
-
-  .qh-btn:hover {
-    transform: translateY(-1px);
-  }
-
-  .qh-btn:active {
-    transform: translateY(0.5px);
-    transition-duration: 60ms;
-  }
-
-  .qh-tag:hover {
-    transform: translateY(-1px);
-  }
-
-  /* The mark's Q-tail swings out a touch when you hover the wordmark. */
   .qh-mark-tail {
     transition: transform var(--qh-dur) var(--qh-ease-spring);
     transform-origin: 22px 22px;
@@ -418,58 +567,20 @@
     transform: rotate(-12deg) translate(1px, 1px);
   }
 
-  /* Underline sweep for nav items, drawn from the left. */
-  .qh-nav-link {
-    position: relative;
+  .qh-pill:hover {
+    transform: translateY(-1px);
   }
 
-  .qh-nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 100%;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
+  /* Arrow that slides on card hover. */
+  .qh-arrow {
     transition: transform var(--qh-dur) var(--qh-ease);
   }
 
-  .qh-nav-link:hover::after,
-  .qh-nav-link:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  .qh-nav-link[aria-current='page']::after {
-    transform: scaleX(1);
-    background: var(--qh-accent);
+  .group:hover .qh-arrow {
+    transform: translateX(4px);
   }
 }
 
-@keyframes qh-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes qh-draw {
-  from {
-    stroke-dashoffset: var(--dash, 100);
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Nuxt page transitions. `out-in` runs these back to back, so leave is kept
-   short — the total is what the user feels, not either half. */
 .page-enter-active {
   transition:
     opacity 260ms var(--qh-ease),
@@ -493,7 +604,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Rule 2: reset to the finished state rather than freezing mid-transition. */
   .js [data-reveal],
   .js [data-reveal].is-revealed {
     opacity: 1 !important;
@@ -503,13 +613,9 @@
 
   .qh-btn:hover,
   .qh-btn:active,
-  .qh-tag:hover {
+  .qh-pill:hover,
+  a.qh-card:hover {
     transform: none !important;
-  }
-
-  .qh-row::after,
-  .qh-nav-link::after {
-    transition: none !important;
   }
 
   .page-enter-from,
@@ -520,195 +626,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Long-form prose (markdown bodies)
---------------------------------------------------------------------------- */
-
-@layer components {
-  .qh-prose {
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    color: var(--qh-text);
-    /* 66ch lands around 75 characters at this size — the upper end of the
-       comfortable measure, below which long paragraphs start to fatigue. */
-    max-width: 66ch;
-  }
-
-  .qh-prose > * + * {
-    margin-top: 1.25em;
-  }
-
-  .qh-prose h2 {
-    font-size: 1.375rem;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    font-weight: 600;
-    margin-top: 2.75em;
-    padding-top: 0.75em;
-    border-top: 1px solid var(--qh-line);
-  }
-
-  .qh-prose h3 {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    margin-top: 2em;
-  }
-
-  .qh-prose h4 {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    margin-top: 1.75em;
-  }
-
-  .qh-prose p,
-  .qh-prose li {
-    color: var(--qh-muted);
-  }
-
-  .qh-prose strong {
-    color: var(--qh-text);
-    font-weight: 600;
-  }
-
-  .qh-prose a {
-    color: var(--qh-text);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--qh-accent);
-  }
-
-  .qh-prose a:hover {
-    color: var(--qh-accent);
-  }
-
-  .qh-prose ul,
-  .qh-prose ol {
-    padding-left: 1.25rem;
-  }
-
-  .qh-prose ul {
-    list-style: none;
-    padding-left: 0;
-  }
-
-  .qh-prose ul > li {
-    position: relative;
-    padding-left: 1.25rem;
-  }
-
-  .qh-prose ul > li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.75em;
-    width: 0.5rem;
-    height: 1px;
-    background-color: var(--qh-accent);
-  }
-
-  .qh-prose ol {
-    list-style: decimal;
-  }
-
-  .qh-prose ol > li::marker {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--qh-faint);
-  }
-
-  .qh-prose li + li {
-    margin-top: 0.5em;
-  }
-
-  .qh-prose blockquote {
-    border-left: 2px solid var(--qh-accent);
-    padding-left: 1.25rem;
-    font-size: 1.0625rem;
-    color: var(--qh-text);
-  }
-
-  .qh-prose blockquote p {
-    color: var(--qh-text);
-  }
-
-  .qh-prose code {
-    font-family: var(--font-mono);
-    font-size: 0.8125em;
-    background-color: var(--qh-surface-2);
-    border: 1px solid var(--qh-line);
-    padding: 0.1em 0.35em;
-    color: var(--qh-text);
-  }
-
-  .qh-prose pre {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    background-color: var(--qh-surface) !important;
-    border: 1px solid var(--qh-line);
-    padding: 1.125rem 1.25rem;
-    overflow-x: auto;
-  }
-
-  .qh-prose pre code {
-    background: transparent;
-    border: 0;
-    padding: 0;
-    font-size: inherit;
-  }
-
-  .qh-prose img {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--qh-line);
-  }
-
-  .qh-prose hr {
-    border: 0;
-    border-top: 1px solid var(--qh-line);
-    margin-block: 2.5em;
-  }
-
-  .qh-prose table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-    display: block;
-    overflow-x: auto;
-  }
-
-  .qh-prose th {
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--qh-faint);
-    font-weight: 500;
-    padding: 0.625rem 0.75rem 0.625rem 0;
-    border-bottom: 1px solid var(--qh-line-strong);
-  }
-
-  .qh-prose td {
-    padding: 0.625rem 0.75rem 0.625rem 0;
-    border-bottom: 1px solid var(--qh-line);
-    color: var(--qh-muted);
-  }
-}
-
-/* Shiki emits both themes; show the one matching the active mode. */
-.dark .shiki,
-.dark .shiki span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
-}
-
-/* ---------------------------------------------------------------------------
-   Print — CV pages render to clean A4 straight from the browser
+   Print. CV pages render to A4 straight from the browser.
 --------------------------------------------------------------------------- */
 
 @media print {
@@ -717,18 +635,18 @@
     margin: 14mm 15mm;
   }
 
-  :root,
-  .dark {
-    --qh-bg: #ffffff;
-    --qh-surface: #ffffff;
-    --qh-surface-2: #ffffff;
-    --qh-text: #000000;
+  :root {
+    --qh-canvas: #ffffff;
+    --qh-card: #ffffff;
+    --qh-sunken: #ffffff;
+    --qh-ink: #000000;
     --qh-muted: #2a2a2a;
     --qh-faint: #555555;
     --qh-line: #cccccc;
-    --qh-line-strong: #999999;
     --qh-accent: #000000;
-    color-scheme: light;
+    --qh-shadow-sm: none;
+    --qh-shadow: none;
+    --qh-shadow-lg: none;
   }
 
   html,
@@ -744,18 +662,21 @@
     display: none !important;
   }
 
-  /*
-   * Scroll-reveal must never reach paper. Anything below the fold at print
-   * time was never observed, so it is still at opacity 0 — without this the
-   * back half of a CV prints blank.
-   */
+  /* Anything below the fold was never observed by the reveal observer, so it
+     is still at opacity 0. Without this the back half of a CV prints blank. */
   [data-reveal],
   .js [data-reveal],
   .js [data-reveal].is-revealed {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-    animation: none !important;
+  }
+
+  .qh-card {
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
   }
 
   .qh-container {
@@ -768,7 +689,6 @@
     color: #000 !important;
   }
 
-  /* Surface link targets that would otherwise be lost on paper. */
   .qh-print-url a[href^='http']::after {
     content: ' (' attr(href) ')';
     font-size: 0.8em;
@@ -789,10 +709,5 @@
   .qh-print-keep {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .qh-print-break {
-    break-before: page;
-    page-break-before: always;
   }
 }

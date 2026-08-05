@@ -38,51 +38,47 @@ defineOgImageComponent('Studio', {
     <PageHeader
       eyebrow="Contact"
       :title="page?.title ?? 'Tell us what you are building.'"
-      :lead="
-        page?.subtitle ??
-        'We take on a small number of engagements a year, and we answer every message that is not a mailing list.'
-      "
+      :lead="page?.subtitle ?? 'We answer every message that is not a mailing list.'"
     />
 
-    <div class="qh-container py-14 md:py-20">
-      <div class="grid gap-12 md:grid-cols-12 md:gap-16">
-        <div class="md:col-span-7 lg:col-span-6">
+    <div class="qh-container pb-24">
+      <div class="grid gap-12 md:grid-cols-12 md:gap-14">
+        <div v-reveal class="md:col-span-7 lg:col-span-8">
           <ContentRenderer v-if="page" :value="page" class="qh-prose" />
-
-          <a
-            :href="`mailto:${studio.email}`"
-            class="qh-link mt-10 inline-block text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold tracking-[-0.03em] text-accent"
-          >
-            {{ studio.email }}
-          </a>
         </div>
 
-        <div class="md:col-span-4 md:col-start-9">
-          <dl class="space-y-5">
-            <div
-              v-for="channel in channels"
-              :key="channel.label"
-              class="border-t border-line pt-3"
-            >
-              <dt class="qh-label">{{ channel.label }}</dt>
-              <dd class="mt-2">
-                <a
-                  :href="channel.href"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="qh-link font-mono text-sm break-all"
-                >
-                  {{ channel.value }}
-                </a>
-              </dd>
+        <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
+          <div class="sticky top-24 flex flex-col gap-5">
+            <div class="qh-card qh-card-violet gap-3">
+              <p class="qh-card-sub font-semibold">Email</p>
+              <a :href="`mailto:${studio.email}`" class="qh-link text-xl font-extrabold break-all">
+                {{ studio.email }}
+              </a>
             </div>
 
-            <div class="border-t border-line pt-3">
-              <dt class="qh-label">Location</dt>
-              <dd class="mt-2 font-mono text-sm">{{ studio.location }}</dd>
+            <div class="qh-card gap-4 shadow-soft">
+              <dl class="grid gap-4">
+                <div v-for="channel in channels.slice(1)" :key="channel.label">
+                  <dt class="qh-label">{{ channel.label }}</dt>
+                  <dd class="mt-1">
+                    <a
+                      :href="channel.href"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="qh-link font-semibold break-all"
+                    >
+                      {{ channel.value }}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="qh-label">Location</dt>
+                  <dd class="mt-1 font-semibold">{{ studio.location }}</dd>
+                </div>
+              </dl>
             </div>
-          </dl>
-        </div>
+          </div>
+        </aside>
       </div>
     </div>
   </div>

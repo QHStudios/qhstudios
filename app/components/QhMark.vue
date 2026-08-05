@@ -17,9 +17,9 @@ withDefaults(defineProps<{ size?: number | string }>(), { size: 28 })
     focusable="false"
     class="shrink-0"
   >
-    <!-- Q — bowl -->
+    <!-- Q, the bowl -->
     <circle cx="15" cy="15" r="12.25" stroke="currentColor" stroke-width="2.5" />
-    <!-- Q — tail. Swings out on hover of the enclosing link; see .qh-mark-tail. -->
+    <!-- Q, the tail. Swings out on hover of the enclosing link; see .qh-mark-tail. -->
     <path
       class="qh-mark-tail"
       d="M22.5 22.5 L29.5 29.5"
@@ -27,7 +27,7 @@ withDefaults(defineProps<{ size?: number | string }>(), { size: 28 })
       stroke-width="2.5"
       stroke-linecap="square"
     />
-    <!-- H — counters -->
+    <!-- H, the counters -->
     <path
       d="M9.5 8 V22 M20.5 8 V22 M9.5 15 H20.5"
       stroke="currentColor"

@@ -3,9 +3,9 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
 /**
- * People are one markdown file each, and the filename is the slug. Nothing
- * links to the short CV URL (/cv/magnus), so the crawler would never reach it —
- * enumerate the slugs here and hand them to the prerenderer explicitly.
+ * People are one markdown file each, and the filename is the slug. Each founder
+ * page lives at the root (/magnus), so enumerate the slugs at build time and
+ * hand them to the prerenderer explicitly.
  */
 function personSlugs(): string[] {
   try {
@@ -25,7 +25,6 @@ export default defineNuxtConfig({
     '@nuxt/content',
     '@nuxt/fonts',
     '@nuxt/image',
-    '@nuxtjs/color-mode',
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     'nuxt-og-image',
@@ -53,17 +52,11 @@ export default defineNuxtConfig({
     defaultLocale: 'en',
   },
 
-  colorMode: {
-    preference: 'system',
-    fallback: 'light',
-    classSuffix: '',
-    storageKey: 'qh-color-mode',
-  },
-
   fonts: {
-    // Self-hosted at build time — no runtime request to Google.
+    // Self-hosted at build time, so no runtime request to Google.
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
+      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 500, 600, 700, 800] },
+      // Mono is confined to code blocks and BibTeX.
       { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
     ],
   },
@@ -73,10 +66,8 @@ export default defineNuxtConfig({
       markdown: {
         toc: { depth: 3, searchDepth: 3 },
         highlight: {
-          theme: {
-            default: 'github-light',
-            dark: 'github-dark-dimmed',
-          },
+          // Light only now, so a single theme rather than a light/dark pair.
+          theme: 'github-light',
           langs: ['ts', 'js', 'vue', 'bash', 'json', 'python', 'rust', 'go', 'sql', 'bibtex'],
         },
       },
@@ -88,7 +79,7 @@ export default defineNuxtConfig({
      * Pinned deliberately. Nitro auto-detects the host from the environment,
      * and Cloudflare's builder sets WORKERS_CI, which flips the preset to
      * `cloudflare-module`. That preset rewrites wrangler.jsonc to add
-     * `"main": "index.mjs"` — a server entry point that a prerendered site
+     * `"main": "index.mjs"`, a server entry point that a prerendered site
      * never produces, so the deploy fails looking for it.
      *
      * This site is fully static. Say so, and let nothing infer otherwise.
@@ -97,7 +88,7 @@ export default defineNuxtConfig({
 
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sitemap.xml', ...personSlugs().map((slug) => `/cv/${slug}`)],
+      routes: ['/', '/sitemap.xml', ...personSlugs().map((slug) => `/${slug}`)],
       failOnError: false,
     },
   },
@@ -116,7 +107,7 @@ export default defineNuxtConfig({
       script: [
         {
           // Marks the document as scripted BEFORE first paint. Scroll-reveal
-          // hides content, and that hidden state is scoped to `.js` — without
+          // hides content, and that hidden state is scoped to `.js`. Without
           // this class the site stays fully visible for crawlers and anyone
           // with JS disabled. Inline and synchronous on purpose.
           //
@@ -134,8 +125,7 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#0B0B0F', media: '(prefers-color-scheme: dark)' },
-        { name: 'theme-color', content: '#FFFFFF', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#faf9f6' },
       ],
     },
   },

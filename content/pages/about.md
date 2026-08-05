@@ -1,56 +1,50 @@
 ---
-title: A two-person studio that builds and publishes.
+title: Two engineers, one studio.
 subtitle: >-
-  QH Studios is Magnus Quist and Rasmus Helleberg Eriksen. We build software for
-  people who have to trust it, and we publish the research that informs how we
-  build it.
+  QH Studios is Magnus Quist and Rasmus Helleberg Eriksen. We build software, and
+  we publish what we learn building it.
 description: >-
-  QH Studios is a software and research studio founded by Magnus Quist and Rasmus
-  Helleberg Eriksen, working across systems engineering, applied machine learning
-  and interface design.
+  QH Studios is a software studio founded by Magnus Quist and Rasmus Helleberg
+  Eriksen, working across distributed systems, machine learning and connected
+  devices.
 ---
 
-<!-- PLACEHOLDER — replace with the real studio copy. -->
+<!-- PLACEHOLDER copy. Edit freely; the facts about the projects are accurate. -->
 
-## Why the studio exists
+## How this started
 
-Most software organisations separate the people who read the literature from the
-people who ship. The result is predictable in both directions: research that
-never touches a real constraint, and products built on folk knowledge about what
-users supposedly want.
-
-We started QH Studios to keep those two activities in the same pair of hands. A
-finding that does not change what we build is not finished, and a product
-decision we cannot defend is not made.
+We met studying software engineering and ended up working on everything
+together: a bachelor project on IoT fleet management, then a master's thesis on
+federated recommendation. By the end of the thesis the working relationship was
+the most useful thing either of us had built, so we kept it.
 
 ## What we do
 
-**Systems engineering.** Data platforms, backend services and the infrastructure
-underneath them. We are most useful on problems where correctness matters more
-than velocity, and where somebody will still be operating the result in five
-years.
+**Systems engineering.** Backend services, data models and the infrastructure
+underneath them. We are most useful where correctness matters more than
+velocity, and where somebody will still be operating the result in a few years.
 
-**Applied machine learning.** Not model training for its own sake — the
-engineering around a model that decides whether it is trustworthy in production.
-Evaluation, monitoring, and the interfaces through which people act on output.
+**Connected devices.** Fleets of small hardware that need to be updated,
+grouped and secured without a vendor cloud in the middle. Our bachelor project
+was exactly this problem, on ESP32 devices running Toit.
 
-**Research.** We publish. Peer review is a slow, irritating and genuinely useful
-check on whether an idea survives contact with people who want it to fail.
+**Applied machine learning.** Not modelling for its own sake, but the
+engineering around a model: what it costs to run, how you know it is working,
+and what happens when it meets a real person.
 
 ## How we work
 
-We take on a small number of engagements a year, because two people cannot
-credibly do otherwise. Engagements usually begin with a written problem statement
-rather than a proposal — if we cannot describe the problem in prose that you
-agree with, we are not ready to quote on solving it.
+We take on a small number of projects a year, because two people cannot
+credibly do otherwise. Work usually starts with a written problem statement
+rather than a proposal. If we cannot describe the problem in prose you agree
+with, we are not ready to quote on solving it.
 
-- **Small scope, fully owned.** We would rather do one thing completely.
-- **Documentation is a deliverable.** Not an afterthought, and not generated.
-- **We say when something is a bad idea.** Including our own.
+- Small scope, fully owned.
+- Documentation is a deliverable, not an afterthought.
+- We say when something is a bad idea, including our own.
+- We report the limitation alongside the result.
 
-## Open source and publication
-
-Where a client engagement produces something generally useful and not
-commercially sensitive, we try to release it. Research output is listed under
-[publications](/papers), and the people whose work made ours possible are listed
-under [acknowledgements](/acknowledgements).
+That last one is a research habit that turned out to be a good engineering
+habit. Our thesis found that federated learning cut network use by almost 19
+times and raised on-device energy by 74 percent, and the useful part of the
+finding was being precise about which constraint you were optimising for.

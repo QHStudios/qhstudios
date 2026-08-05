@@ -38,8 +38,8 @@ onBeforeUnmount(() => clearTimeout(timer))
 <template>
   <button
     type="button"
-    class="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.06em] uppercase transition-colors"
-    :class="copied ? 'text-accent' : 'text-muted hover:text-text'"
+    class="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+    :class="copied ? 'text-accent' : 'text-muted hover:text-ink'"
     @click="copy"
   >
     <svg

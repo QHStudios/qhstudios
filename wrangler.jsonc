@@ -16,7 +16,7 @@
     "directory": "./.output/public",
 
     // Serve the prerendered 404.html with a real 404 status for unknown paths.
-    // Do NOT use "single-page-application" here — that would return 200 with
+    // Do NOT use "single-page-application" here, because that would return 200 with
     // index.html for every miss, which is wrong for a prerendered site and
     // would let search engines index soft 404s.
     "not_found_handling": "404-page"

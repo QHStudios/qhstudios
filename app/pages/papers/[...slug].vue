@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import type { Accent } from '~/composables/useAccent'
+
 const route = useRoute()
+const { resolve, cardClass } = useAccent()
+const { typeLabel, statusLabel, isPublished, needsStatusBadge } = usePaper()
 
 const { data: paper } = await useAsyncData(`paper-${route.path}`, () =>
   queryCollection('papers').path(route.path).first(),
@@ -9,21 +13,21 @@ if (!paper.value) {
   throw createError({ statusCode: 404, statusMessage: 'Paper not found', fatal: true })
 }
 
-const typeLabel: Record<string, string> = {
-  journal: 'Journal article',
-  conference: 'Conference paper',
-  workshop: 'Workshop paper',
-  preprint: 'Preprint',
-  thesis: 'Thesis',
-  chapter: 'Book chapter',
-  poster: 'Poster',
-}
+/** The project this paper came out of, if it names one. */
+const { data: project } = await useAsyncData(`paper-project-${route.path}`, () =>
+  paper.value?.project
+    ? // `project` in frontmatter is a project slug; projects are served under /work.
+      queryCollection('projects').path(`/work/${paper.value.project}`).first()
+    : Promise.resolve(null),
+)
+
+const tint = computed(() => cardClass(resolve(paper.value?.accent as Accent | undefined, 0)))
 
 const resources = computed(() => {
   const p = paper.value
   if (!p) return []
   return [
-    p.pdf && { label: 'Read PDF', href: p.pdf },
+    p.pdf && { label: 'Read the PDF', href: p.pdf },
     p.doi && { label: 'DOI', href: p.doi.startsWith('http') ? p.doi : `https://doi.org/${p.doi}` },
     p.arxiv && {
       label: 'arXiv',
@@ -36,21 +40,27 @@ const resources = computed(() => {
 
 useSeoMeta({
   title: () => paper.value?.title,
-  description: () => paper.value?.abstract ?? paper.value?.venue,
+  description: () => paper.value?.abstract?.slice(0, 300) ?? paper.value?.venue,
   ogType: 'article',
 })
 
 defineOgImageComponent('Studio', {
-  eyebrow: `${typeLabel[paper.value?.type ?? 'conference']} · ${paper.value?.year}`,
+  eyebrow: needsStatusBadge(paper.value?.status)
+    ? `${statusLabel[paper.value?.status ?? 'published']}, ${paper.value?.venueShort ?? paper.value?.year}`
+    : `${typeLabel[paper.value?.type ?? 'thesis']}, ${paper.value?.year}`,
   title: paper.value?.title,
   description: paper.value?.authors.join(', '),
 })
 
-// Google Scholar reads these when indexing a publication page.
+/**
+ * Google Scholar citation tags, but only for work that actually appeared.
+ * Emitting them for a submission in review would let Scholar index it as a
+ * publication, which would misrepresent the record.
+ */
 useHead({
   meta: computed(() => {
     const p = paper.value
-    if (!p) return []
+    if (!p || !isPublished(p.status)) return []
     return [
       { name: 'citation_title', content: p.title },
       ...p.authors.map((author) => ({ name: 'citation_author', content: author })),
@@ -65,33 +75,41 @@ useHead({
 
 <template>
   <article v-if="paper">
-    <header class="border-b border-line">
-      <div class="qh-container pt-12 pb-14 md:pt-16 md:pb-20">
-        <NuxtLink
-          to="/papers"
-          class="qh-link qh-label inline-flex items-center gap-2 hover:text-text"
-        >
-          <span aria-hidden="true">←</span> Publications
-        </NuxtLink>
+    <div class="qh-container pt-6 pb-10">
+      <NuxtLink to="/work#publications" class="qh-btn qh-btn-quiet -ml-3">
+        <span aria-hidden="true">&larr;</span> All publications
+      </NuxtLink>
+    </div>
 
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <span class="qh-tag">{{ typeLabel[paper.type ?? 'conference'] }}</span>
-          <span class="font-mono text-xs text-faint tabular-nums">{{ paper.year }}</span>
+    <header class="qh-container">
+      <div v-reveal class="qh-card gap-6 p-8 md:p-12" :class="tint">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="qh-pill">{{ typeLabel[paper.type ?? 'thesis'] }}</span>
+          <span class="qh-pill">{{ paper.year }}</span>
+          <span v-if="needsStatusBadge(paper.status)" class="qh-pill qh-pill-status">
+            {{ statusLabel[paper.status ?? 'published'] }}
+          </span>
         </div>
 
         <h1
-          class="mt-5 max-w-4xl text-[clamp(1.875rem,4.5vw,2.875rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance"
+          class="max-w-4xl text-[clamp(1.625rem,4vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.025em]"
         >
           {{ paper.title }}
         </h1>
 
-        <p class="mt-6 max-w-3xl leading-relaxed text-muted">
-          {{ paper.authors.join(', ') }}
+        <div>
+          <p class="qh-card-sub max-w-3xl text-lg leading-relaxed">
+            {{ paper.authors.join(', ') }}
+          </p>
+          <p v-if="paper.institution" class="qh-card-sub mt-1">{{ paper.institution }}</p>
+        </div>
+
+        <p class="qh-card-sub italic">
+          {{ paper.venue }}
+          <template v-if="paper.statusNote">. {{ paper.statusNote }}</template>
         </p>
 
-        <p class="mt-2 text-sm text-faint italic">{{ paper.venue }}</p>
-
-        <div v-if="resources.length" class="mt-10 flex flex-wrap gap-3">
+        <div v-if="resources.length" class="mt-2 flex flex-wrap gap-3">
           <a
             v-for="(resource, i) in resources"
             :key="resource.href"
@@ -99,44 +117,60 @@ useHead({
             target="_blank"
             rel="noopener noreferrer"
             class="qh-btn"
-            :class="i === 0 && 'qh-btn-accent'"
+            :class="i === 0 && 'qh-btn-primary'"
           >
             {{ resource.label }}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
       </div>
     </header>
 
     <div class="qh-container py-14 md:py-20">
-      <div class="grid gap-12 md:grid-cols-12 md:gap-16">
+      <div class="grid gap-12 md:grid-cols-12 md:gap-14">
         <div v-reveal class="md:col-span-7 lg:col-span-8">
           <section v-if="paper.abstract">
-            <h2 class="qh-label">Abstract</h2>
-            <p class="mt-4 max-w-[68ch] leading-relaxed text-muted text-pretty">
+            <h2 class="text-2xl font-extrabold tracking-[-0.02em]">Abstract</h2>
+            <p class="mt-4 max-w-[66ch] text-[1.0625rem] leading-[1.75] text-muted text-pretty">
               {{ paper.abstract }}
             </p>
           </section>
 
-          <ContentRenderer :value="paper" class="qh-prose mt-12" />
+          <ContentRenderer :value="paper" class="qh-prose mt-14" />
         </div>
 
-        <aside class="md:col-span-4 md:col-start-9">
-          <div class="sticky top-24 space-y-9">
-            <div v-if="paper.tags?.length" class="border-t border-line pt-4">
+        <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
+          <div class="sticky top-24 flex flex-col gap-5">
+            <div v-if="needsStatusBadge(paper.status)" class="qh-card qh-card-apricot gap-2">
+              <p class="font-bold">{{ statusLabel[paper.status ?? 'published'] }}</p>
+              <p class="qh-card-sub text-sm leading-relaxed">
+                This paper has been submitted and is not yet published. Details may change before
+                it appears.
+              </p>
+            </div>
+
+            <div v-if="project" class="qh-card qh-card-sage gap-3">
+              <p class="font-bold">From the project</p>
+              <NuxtLink :to="project.path" class="group">
+                <span class="qh-link font-semibold">{{ project.title }}</span>
+                <span class="qh-card-sub mt-1 block text-sm">{{ project.summary }}</span>
+              </NuxtLink>
+            </div>
+
+            <div v-if="paper.tags?.length" class="qh-card gap-3 shadow-soft">
               <p class="qh-label">Topics</p>
-              <div class="mt-3 flex flex-wrap gap-1.5">
-                <span v-for="tag in paper.tags ?? []" :key="tag" class="qh-tag">{{ tag }}</span>
+              <div class="flex flex-wrap gap-2">
+                <span v-for="tag in paper.tags ?? []" :key="tag" class="qh-pill">{{ tag }}</span>
               </div>
             </div>
 
-            <div v-if="paper.bibtex" class="border-t border-line pt-4">
+            <div v-if="paper.bibtex" class="qh-card gap-3 shadow-soft">
               <div class="flex items-center justify-between gap-4">
-                <p class="qh-label">Cite</p>
+                <p class="qh-label">Cite this</p>
                 <CopyButton :value="paper.bibtex" />
               </div>
               <pre
-                class="mt-3 overflow-x-auto border border-line bg-surface p-3 font-mono text-xs leading-relaxed text-muted"
+                class="overflow-x-auto rounded-xl bg-sunken p-3 font-mono text-xs leading-relaxed text-muted"
               ><code>{{ paper.bibtex }}</code></pre>
             </div>
           </div>

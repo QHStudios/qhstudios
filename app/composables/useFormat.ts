@@ -1,6 +1,6 @@
-/** Presentation helpers shared across listings, CVs and detail pages. */
+/** Date formatting shared by CVs and project pages. */
 export function useFormat() {
-  /** "2025-03-14" → "14 March 2025". Returns the input unchanged if unparseable. */
+  /** "2025-06-01" becomes "1 June 2025". Returns the input if unparseable. */
   function longDate(value?: string) {
     if (!value) return ''
     const date = new Date(value)
@@ -12,7 +12,7 @@ export function useFormat() {
     }).format(date)
   }
 
-  /** "2025-03" → "Mar 2025". Falls through for free-text like "Summer 2024". */
+  /** "2025-03" becomes "Mar 2025". Falls through for free text like "Summer 2024". */
   function shortDate(value?: string) {
     if (!value) return ''
     if (/^\d{4}$/.test(value)) return value
@@ -26,22 +26,8 @@ export function useFormat() {
     const from = shortDate(start)
     const to = end ? shortDate(end) : 'Present'
     if (!from) return to === 'Present' ? '' : to
-    return `${from} — ${to}`
+    return `${from} - ${to}`
   }
 
-  /** Zero-pads listing indices: 1 → "01". */
-  function ordinal(index: number) {
-    return String(index + 1).padStart(2, '0')
-  }
-
-  /**
-   * Formats an author list for a citation line, bolding nobody — emphasis is
-   * applied by the caller so it can highlight studio members.
-   */
-  function authorList(authors: string[]) {
-    if (authors.length <= 2) return authors.join(' & ')
-    return `${authors.slice(0, -1).join(', ')} & ${authors.at(-1)}`
-  }
-
-  return { longDate, shortDate, range, ordinal, authorList }
+  return { longDate, shortDate, range }
 }

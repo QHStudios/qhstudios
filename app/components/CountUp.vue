@@ -3,7 +3,7 @@
  * Counts from zero to `value` the first time it scrolls into view.
  *
  * Renders the final value as its initial text so the prerendered HTML is
- * already correct — if JS never runs, the number is simply there.
+ * already correct. If JS never runs, the number is simply there.
  */
 const props = withDefaults(
   defineProps<{
@@ -23,7 +23,7 @@ let frame: number | undefined
 
 const formatted = computed(() => String(current.value).padStart(props.pad, '0'))
 
-/** easeOutQuint — fast start, long settle. Matches --qh-ease. */
+/** easeOutQuint, fast start, long settle. Matches --qh-ease. */
 const ease = (t: number) => 1 - (1 - t) ** 5
 
 function run() {

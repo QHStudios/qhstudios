@@ -1,5 +1,5 @@
 /**
- * `v-reveal` — fade/rise an element in when it first scrolls into view.
+ * `v-reveal`, fade/rise an element in when it first scrolls into view.
  *
  * Registered universally rather than in a .client plugin: during prerendering
  * Vue still has to *resolve* the directive or it logs "Failed to resolve
@@ -9,7 +9,7 @@
  *
  * Usage:
  *   v-reveal                      plain rise
- *   v-reveal="2"                  staggered — 2nd in its group
+ *   v-reveal="2"                  staggered, 2nd in its group
  *   v-reveal="'fade'"             variant, no translate
  *   v-reveal="{ index: 3, variant: 'scale' }"
  */
@@ -75,7 +75,7 @@ export default defineNuxtPlugin((nuxtApp) => {
      *
      * Without this the attribute only appears once the client hydrates, so an
      * element above the fold paints visible, snaps to opacity 0 when `mounted`
-     * runs, then fades back in — a flash on every first load. Shipping the
+     * runs, then fades back in, a flash on every first load. Shipping the
      * attribute in the HTML means it starts hidden and only ever fades in.
      *
      * Safe for no-JS: the hidden state is `.js [data-reveal]`, and `.js` is
