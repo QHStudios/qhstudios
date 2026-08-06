@@ -23,11 +23,10 @@ cv:
   email: magnus@qhstudios.dk
   website: https://qhstudios.dk
   summary: >-
-    Full-stack software engineer experienced in building scalable, user-focused
-    applications across frontend and backend systems. Skilled in TypeScript,
-    VueJS, NodeJS, Java, and Python, with hands-on experience developing
-    end-to-end solutions from UI to backend services. Focused on clean design,
-    reliability, and delivering impactful software.
+    Full-stack software engineer. I build applications end to end, from the
+    interface down to the services behind it, mostly in TypeScript, Vue, Node,
+    Java and Python. What I care about is that the thing is still readable and
+    still working a year after it shipped.
   sections:
     - title: Experience
       kind: timeline
@@ -37,12 +36,12 @@ cv:
           location: Odense, Denmark
           start: 2026-05
           bullets:
-            - Architecting and implementing a new transaction system integrating payment gateways and logistics providers.
-            - Developing scalable backend services and APIs for high-volume e-commerce transactions.
-            - Maintaining and evolving a large-scale marketplace platform with over 1.5 million active users.
-            - Improving frontend user experience through UI/UX enhancements and performance optimizations.
-            - Ensuring secure payment processing, data integrity, and compliance with industry best practices.
-            - Collaborating in an agile, cross-functional development team to deliver production-ready software.
+            - Architecting and implementing a new transaction system across payment gateways and logistics providers.
+            - Backend services and APIs carrying high-volume e-commerce traffic.
+            - Maintaining a marketplace platform with over 1.5 million active users.
+            - Frontend work on the buying and selling flows, both interface and load time.
+            - Payment security and data integrity, including the compliance requirements that come with handling money.
+            - Working in a cross-functional team on an agile cycle.
 
         - title: Software Engineer
           org: Mobile Industrial Robots (MiR)

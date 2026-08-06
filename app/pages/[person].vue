@@ -51,7 +51,7 @@ useSeoMeta({
   ogType: 'profile',
 })
 
-defineOgImageComponent('Studio', {
+defineOgImage('Studio', {
   eyebrow: person.value?.role,
   title: person.value?.name,
   description: person.value?.summary,
@@ -60,60 +60,60 @@ defineOgImageComponent('Studio', {
 
 <template>
   <div v-if="person">
-    <div class="qh-container pt-6 pb-10 print:hidden" data-print="hide">
-      <NuxtLink to="/about" class="qh-btn qh-btn-quiet -ml-3">
-        <span aria-hidden="true">&larr;</span> About the studio
-      </NuxtLink>
+    <div class="qh-shell pt-8 print:hidden" data-print="hide">
+      <NuxtLink to="/about" class="qh-mono qh-link hover:text-ink">About the studio</NuxtLink>
     </div>
 
     <!-- Bio -->
-    <header class="qh-container">
-      <div v-reveal class="qh-card qh-card-tint gap-6 p-8 md:p-12">
-        <p class="qh-pill">{{ person.role }}</p>
+    <header class="qh-shell qh-enter pt-10 pb-14 md:pt-14 md:pb-16">
+      <p class="qh-mono print:text-[9pt]">{{ person.role }}</p>
 
-        <h1 class="text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.03] font-extrabold tracking-[-0.03em]">
-          {{ person.name }}
-        </h1>
+      <h1
+        class="qh-display mt-6 text-[clamp(2.25rem,5.6vw,3.75rem)] print:text-[20pt] print:tracking-normal"
+      >
+        {{ person.name }}
+      </h1>
 
-        <p class="qh-card-sub max-w-2xl text-lg leading-relaxed text-pretty">
-          {{ person.summary }}
-        </p>
+      <p class="qh-lede mt-7 text-muted print:max-w-none print:text-[10pt]">
+        {{ person.summary }}
+      </p>
 
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden" data-print="hide">
-          <span v-if="person.location" class="qh-card-sub font-semibold">
-            {{ person.location }}
-          </span>
-          <span v-if="person.pronouns" class="qh-card-sub font-semibold">
-            {{ person.pronouns }}
-          </span>
-          <a
-            v-for="link in links"
-            :key="link.href"
-            :href="link.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="qh-link font-semibold"
-          >
-            {{ link.label }}
-          </a>
-        </div>
+      <div class="qh-tags qh-mono mt-8 print:hidden" data-print="hide">
+        <span v-if="person.location">{{ person.location }}</span>
+        <span v-if="person.pronouns">{{ person.pronouns }}</span>
+        <a
+          v-for="link in links"
+          :key="link.href"
+          :href="link.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="qh-link hover:text-ink"
+        >
+          {{ link.label }}
+        </a>
       </div>
     </header>
 
-    <div class="qh-container py-14 md:py-20">
-      <div class="grid gap-12 md:grid-cols-12 md:gap-14">
+    <hr class="qh-rule qh-rule-strong print:hidden" data-print="hide" />
+
+    <div class="qh-shell py-14 md:py-20 print:py-0">
+      <!--
+        `print:block` matters more than it looks: the sidebar is hidden when
+        printing, but a 12-column grid still reserves its tracks, so the CV was
+        setting itself in 7 columns of an A4 page and leaving the right third
+        empty. Collapsing to block flow gives it the full measure.
+      -->
+      <div class="grid gap-14 md:grid-cols-12 md:gap-16 print:block">
         <div class="md:col-span-7 lg:col-span-8">
-          <div v-reveal>
-            <ContentRenderer :value="person" class="qh-prose" />
-          </div>
+          <ContentRenderer :value="person" class="qh-prose" />
 
           <!-- CV -->
-          <section v-if="cv" class="mt-16">
+          <section v-if="cv" class="mt-20 print:mt-8">
             <div
-              class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5 print:border-0 print:pb-2"
+              class="flex flex-wrap items-end justify-between gap-4 border-b border-line-strong pb-5 print:border-0 print:pb-2"
             >
               <div>
-                <h2 class="text-3xl font-extrabold tracking-[-0.025em] print:text-[16pt]">
+                <h2 class="text-2xl font-medium tracking-[-0.03em] print:text-[16pt]">
                   Curriculum vitae
                 </h2>
                 <p v-if="cv.headline" class="mt-2 text-muted print:text-[10pt]">
@@ -141,15 +141,15 @@ defineOgImageComponent('Studio', {
 
             <div
               v-if="cv.email || cv.phone || cv.website"
-              class="qh-print-url mt-5 flex flex-wrap gap-x-5 gap-y-2 text-muted print:mt-2 print:text-[9pt]"
+              class="qh-print-url qh-tags qh-mono mt-5 print:mt-2 print:text-[9pt]"
             >
-              <a v-if="cv.email" :href="`mailto:${cv.email}`" class="qh-link font-semibold">
+              <a v-if="cv.email" :href="`mailto:${cv.email}`" class="qh-link hover:text-ink">
                 {{ cv.email }}
               </a>
               <a
                 v-if="cv.phone"
                 :href="`tel:${cv.phone.replace(/\s+/g, '')}`"
-                class="qh-link font-semibold"
+                class="qh-link hover:text-ink"
               >
                 {{ cv.phone }}
               </a>
@@ -158,7 +158,7 @@ defineOgImageComponent('Studio', {
                 :href="cv.website"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="qh-link font-semibold"
+                class="qh-link hover:text-ink"
               >
                 {{ cv.website.replace(/^https?:\/\//, '') }}
               </a>
@@ -166,45 +166,38 @@ defineOgImageComponent('Studio', {
 
             <p
               v-if="cv.summary"
-              class="mt-6 max-w-[66ch] text-[1.0625rem] leading-[1.75] text-muted text-pretty print:mt-3 print:text-[10pt]"
+              class="mt-7 max-w-[68ch] text-[1.0625rem] leading-[1.7] text-muted text-pretty print:mt-3 print:text-[10pt]"
             >
               {{ cv.summary }}
             </p>
 
-            <div class="mt-10 space-y-10 print:mt-5 print:space-y-5">
+            <div class="mt-12 space-y-12 print:mt-5 print:space-y-5">
               <CvSection
                 v-for="(section, i) in cv.sections ?? []"
                 :key="`${section.title}-${i}`"
-                v-reveal="i"
                 :title="section.title"
                 :kind="section.kind ?? 'timeline'"
                 :entries="section.entries"
               />
 
               <section v-if="cv.skills?.length" class="qh-print-keep">
-                <h2 class="text-xl font-extrabold tracking-[-0.02em] print:text-[12pt]">Skills</h2>
-                <dl class="mt-6 space-y-4 print:mt-3 print:space-y-2">
+                <h2 class="qh-mono border-b border-line-strong pb-3 print:text-[12pt]">Skills</h2>
+                <dl class="mt-5 print:mt-3">
                   <div
                     v-for="group in cv.skills ?? []"
                     :key="group.group"
-                    class="qh-print-keep grid gap-x-8 gap-y-2 md:grid-cols-[9rem_1fr] print:grid-cols-[7rem_1fr]"
+                    class="qh-print-keep qh-grid border-b border-line py-3 print:py-1"
                   >
-                    <dt class="font-semibold text-faint print:text-[9pt]">{{ group.group }}</dt>
-                    <dd class="flex flex-wrap gap-2 print:gap-1">
-                      <span
-                        v-for="item in group.items"
-                        :key="item"
-                        class="qh-pill print:px-1 print:py-0 print:text-[8pt]"
-                      >
-                        {{ item }}
-                      </span>
+                    <dt class="qh-mono print:text-[9pt]">{{ group.group }}</dt>
+                    <dd class="qh-tags qh-mono text-muted print:text-[8pt]">
+                      <span v-for="item in group.items" :key="item">{{ item }}</span>
                     </dd>
                   </div>
                 </dl>
               </section>
             </div>
 
-            <p class="mt-10 qh-label print:mt-4 print:text-[8pt]">
+            <p class="qh-mono mt-10 print:mt-4 print:text-[8pt]">
               Updated {{ longDate(cv.updated) }}
             </p>
           </section>
@@ -212,35 +205,33 @@ defineOgImageComponent('Studio', {
 
         <!-- Sidebar -->
         <aside class="md:col-span-5 lg:col-span-4 print:hidden" data-print="hide">
-          <div class="sticky top-24 flex flex-col gap-5">
-            <div v-if="person.focus?.length" class="qh-card gap-3 shadow-soft">
-              <p class="qh-label">Focus</p>
-              <div class="flex flex-wrap gap-2">
-                <span v-for="item in person.focus ?? []" :key="item" class="qh-pill">
-                  {{ item }}
-                </span>
+          <div class="sticky top-24 flex flex-col gap-10">
+            <div v-if="person.focus?.length">
+              <p class="qh-mono border-b border-line-strong pb-3">Focus</p>
+              <div class="qh-tags qh-mono mt-4 text-muted">
+                <span v-for="item in person.focus ?? []" :key="item">{{ item }}</span>
               </div>
             </div>
 
-            <div v-if="related?.projects.length" class="qh-card gap-4 shadow-soft">
-              <p class="qh-label">Projects</p>
-              <ul class="flex flex-col gap-3">
-                <li v-for="p in related.projects" :key="p.id">
-                  <NuxtLink :to="p.path" class="group block">
-                    <span class="qh-link font-semibold">{{ p.title }}</span>
-                    <span class="mt-0.5 block text-sm text-faint">{{ p.year }}</span>
+            <div v-if="related?.projects.length">
+              <p class="qh-mono border-b border-line-strong pb-3">Projects</p>
+              <ul>
+                <li v-for="p in related.projects" :key="p.id" class="border-b border-line py-3">
+                  <NuxtLink :to="p.path" class="flex items-baseline justify-between gap-4">
+                    <span class="qh-link hover:text-accent">{{ p.title }}</span>
+                    <span class="qh-mono shrink-0">{{ p.year }}</span>
                   </NuxtLink>
                 </li>
               </ul>
             </div>
 
-            <div v-if="related?.papers.length" class="qh-card gap-4 shadow-soft">
-              <p class="qh-label">Publications</p>
-              <ul class="flex flex-col gap-3">
-                <li v-for="p in related.papers" :key="p.id">
-                  <NuxtLink :to="p.path" class="group block">
-                    <span class="qh-link font-semibold">{{ p.title }}</span>
-                    <span class="mt-0.5 block text-sm text-faint">{{ p.year }}</span>
+            <div v-if="related?.papers.length">
+              <p class="qh-mono border-b border-line-strong pb-3">Publications</p>
+              <ul>
+                <li v-for="p in related.papers" :key="p.id" class="border-b border-line py-3">
+                  <NuxtLink :to="p.path" class="flex items-baseline justify-between gap-4">
+                    <span class="qh-link hover:text-accent">{{ p.title }}</span>
+                    <span class="qh-mono shrink-0">{{ p.year }}</span>
                   </NuxtLink>
                 </li>
               </ul>

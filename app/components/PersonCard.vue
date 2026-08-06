@@ -1,68 +1,50 @@
 <script setup lang="ts">
 import type { PeopleCollectionItem } from '@nuxt/content'
 
-const props = defineProps<{
+/**
+ * A founder as a log row.
+ *
+ * There is deliberately no initials-in-a-circle fallback anymore. These are two
+ * named people with a page each; a generated "MQ" disc where a face should be
+ * is the same signal as a stock avatar service, and it made a real person look
+ * like placeholder data. When there is no photograph the name simply carries
+ * the row, which is what a name is for.
+ */
+defineProps<{
   person: PeopleCollectionItem
+  /** Position in the list. Zero-padded for the gutter; omit to hide the index. */
+  index?: number
 }>()
-
-/** Initials for the avatar placeholder when no image is set. */
-const initials = computed(() =>
-  props.person.name
-    .split(' ')
-    .filter(Boolean)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join(''),
-)
 </script>
 
 <template>
-  <NuxtLink :to="`/${person.slug}`" class="qh-card group gap-6">
-    <div class="flex items-center gap-4">
-      <NuxtImg
-        v-if="person.avatar"
-        :src="person.avatar"
-        :alt="person.name"
-        class="size-14 rounded-full object-cover"
-        format="webp"
-        sizes="56px"
-      />
-      <span
-        v-else
-        aria-hidden="true"
-        class="grid size-14 shrink-0 place-items-center rounded-full bg-white/60 text-lg font-extrabold"
-      >
-        {{ initials }}
-      </span>
+  <NuxtLink :to="`/${person.slug}`" class="qh-row">
+    <div class="qh-grid">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-col md:items-start">
+        <span v-if="index !== undefined" class="qh-index">
+          {{ String(index).padStart(2, '0') }}
+        </span>
+        <NuxtImg
+          v-if="person.avatar"
+          :src="person.avatar"
+          :alt="person.name"
+          class="aspect-square w-16 object-cover md:w-full"
+          format="webp"
+          sizes="120px"
+        />
+      </div>
 
       <div>
-        <h3 class="text-xl font-extrabold tracking-[-0.02em]">{{ person.name }}</h3>
-        <p class="qh-card-sub mt-0.5 font-semibold">{{ person.role }}</p>
+        <p class="qh-mono">{{ person.role }}</p>
+
+        <h3 class="qh-row-title mt-3">{{ person.name }}</h3>
+
+        <p class="mt-4 max-w-2xl text-muted text-pretty">{{ person.summary }}</p>
+
+        <div v-if="person.focus?.length" class="qh-tags qh-mono mt-5">
+          <span v-for="item in person.focus ?? []" :key="item">{{ item }}</span>
+        </div>
       </div>
     </div>
-
-    <p class="qh-card-sub leading-relaxed text-pretty">{{ person.summary }}</p>
-
-    <div v-if="person.focus?.length" class="flex flex-wrap gap-2">
-      <span v-for="item in person.focus ?? []" :key="item" class="qh-pill">{{ item }}</span>
-    </div>
-
-    <span class="inline-flex items-center gap-2 font-semibold">
-      Profile and CV
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="qh-arrow"
-        aria-hidden="true"
-      >
-        <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" />
-      </svg>
-    </span>
   </NuxtLink>
 </template>

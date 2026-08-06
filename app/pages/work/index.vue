@@ -15,13 +15,17 @@ const [{ data: projects }, { data: papers }, { data: people }] = await Promise.a
 
 const founderNames = computed(() => (people.value ?? []).map((p) => p.name))
 
+const { splitLog } = useProject()
+const upcoming = computed(() => splitLog(projects.value).upcoming)
+const logEntries = computed(() => splitLog(projects.value).logEntries)
+
 useSeoMeta({
   title: 'Work',
   description:
     'Projects and publications from QH Studios, covering federated machine learning and secure IoT fleet management.',
 })
 
-defineOgImageComponent('Studio', {
+defineOgImage('Studio', {
   eyebrow: 'Work',
   title: 'What we have built.',
   description: 'Projects and the research that came out of them.',
@@ -36,13 +40,17 @@ defineOgImageComponent('Studio', {
       lead="Two engineering projects and the research they produced. Each one started as a university project and ended somewhere more interesting."
     />
 
-    <section class="qh-container pb-14">
-      <div v-if="projects?.length" class="grid gap-5 md:grid-cols-2">
+    <section class="qh-shell">
+      <SectionHead title="Projects" />
+
+      <div v-if="projects?.length">
+        <ProjectCard v-for="project in upcoming" :key="project.id" :project="project" />
+
         <ProjectCard
-          v-for="(project, i) in projects"
+          v-for="(project, i) in logEntries"
           :key="project.id"
-          v-reveal="i"
           :project="project"
+          :index="i + 1"
         />
       </div>
 
@@ -53,21 +61,18 @@ defineOgImageComponent('Studio', {
       />
     </section>
 
-    <section v-if="papers?.length" id="publications" class="qh-container pb-24">
-      <h2 v-reveal class="text-3xl font-extrabold tracking-[-0.025em]">Publications</h2>
-      <p v-reveal="1" class="mt-3 max-w-2xl leading-relaxed text-muted">
+    <section v-if="papers?.length" id="publications" class="qh-shell pb-8">
+      <SectionHead title="Publications">
         Written work that came out of the projects above.
-      </p>
+      </SectionHead>
 
-      <div class="mt-8 grid gap-5">
-        <PaperCard
-          v-for="(paper, i) in papers"
-          :key="paper.id"
-          v-reveal="i"
-          :paper="paper"
-          :highlight-authors="founderNames"
-        />
-      </div>
+      <PaperCard
+        v-for="(paper, i) in papers"
+        :key="paper.id"
+        :paper="paper"
+        :index="i + 1"
+        :highlight-authors="founderNames"
+      />
     </section>
   </div>
 </template>

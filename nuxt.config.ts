@@ -55,9 +55,26 @@ export default defineNuxtConfig({
   fonts: {
     // Self-hosted at build time, so no runtime request to Google.
     families: [
-      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 500, 600, 700, 800] },
-      // Mono is confined to code blocks and BibTeX.
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      // Display and body. An industrial grotesque rather than another neutral
+      // UI sans: it holds up at the display sizes the hero and log rows use,
+      // where a face like Inter or Plus Jakarta Sans just gets bigger.
+      { name: 'Archivo', provider: 'google', weights: [400, 500, 600, 700] },
+      // Not a code font here. Mono carries every label, index, year, status
+      // and tag on the site, so it is loaded as a primary face — and it is
+      // chosen on the same terms as a body face would be, for how it reads at
+      // 13px, not for how it looks in a code block.
+      //
+      // This was IBM Plex Mono. Plex is a fine typeface and the wrong one for
+      // this job: it has a small x-height and narrow, closed letterforms, so
+      // at label size its lowercase is tiny relative to its caps and its
+      // apertures shut. JetBrains Mono was drawn for reading rather than for
+      // scanning code — its x-height is among the tallest of any monospace,
+      // and the extra height is exactly what small text has none of.
+      //
+      // 600 is not optional: labels are set in it, and without the real
+      // SemiBold the browser synthesises one by smearing the 500, which is
+      // exactly the mushy look the weight was raised to fix.
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500, 600] },
     ],
   },
 
@@ -66,8 +83,17 @@ export default defineNuxtConfig({
       markdown: {
         toc: { depth: 3, searchDepth: 3 },
         highlight: {
-          // Light only now, so a single theme rather than a light/dark pair.
-          theme: 'github-light',
+          // A pair, since the site has both polarities now. Shiki inlines the
+          // default and emits the other as a `--shiki-light` custom property
+          // per token; `.qh-prose .shiki` in main.css is what swaps them.
+          //
+          // Dimmed and the low-contrast light theme rather than the full
+          // github pair: code sits inside prose here, and saturated syntax
+          // colours would out-shout the one signal colour.
+          theme: {
+            default: 'github-dark-dimmed',
+            light: 'github-light',
+          },
           langs: ['ts', 'js', 'vue', 'bash', 'json', 'python', 'rust', 'go', 'sql', 'bibtex'],
         },
       },
@@ -104,28 +130,39 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+
+      /**
+       * One inline script, and it may only ever do this.
+       *
+       * The previous inline bootstrap was removed for good reason: it marked
+       * the document as scripted so a scroll-reveal could hide content, and it
+       * needed a 2.5s failsafe timer for the case where the bundle never
+       * arrived and the page would otherwise have stayed blank forever. This
+       * one is the opposite shape. It reads a stored theme override and puts it
+       * back on <html> before the first paint, so a reader who asked for the
+       * polarity their system is not in does not get a flash of the other one.
+       *
+       * If it never runs, `prefers-color-scheme` picks the theme and the site
+       * is entirely correct — just not overridden. It cannot strand content,
+       * because nothing waits on it.
+       *
+       * Kept as one line of ES5 in a try/catch on purpose: it runs render-
+       * blocking, ahead of everything, and localStorage throws outright in some
+       * privacy modes.
+       */
       script: [
         {
-          // Marks the document as scripted BEFORE first paint. Scroll-reveal
-          // hides content, and that hidden state is scoped to `.js`. Without
-          // this class the site stays fully visible for crawlers and anyone
-          // with JS disabled. Inline and synchronous on purpose.
-          //
-          // The timer is a failsafe for the nastier case: JS *enabled* but the
-          // app bundle never arrives. Then `.js` would have hidden content with
-          // nothing left to reveal it. The reveal plugin sets data-reveal-ready
-          // when it installs; if that never happens, drop `.js` and show
-          // everything.
           innerHTML:
-            "document.documentElement.classList.add('js');" +
-            'setTimeout(function(){var d=document.documentElement;' +
-            "if(!d.hasAttribute('data-reveal-ready'))d.classList.remove('js')},2500)",
+            "try{var t=localStorage.getItem('qh-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
           tagPosition: 'head',
         },
       ],
+
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#f7f6f3' },
+        // Paired, so the browser chrome matches whichever theme is showing.
+        { name: 'theme-color', content: '#0a0b0d', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#f6f7f8', media: '(prefers-color-scheme: light)' },
       ],
     },
   },

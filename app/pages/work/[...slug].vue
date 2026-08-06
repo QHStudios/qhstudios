@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { longDate } = useFormat()
+const { statusLabel, isActive } = useProject()
 
 const { data: project } = await useAsyncData(`project-${route.path}`, () =>
   queryCollection('projects').path(route.path).first(),
@@ -26,17 +27,12 @@ const { data: related } = await useAsyncData(`project-related-${route.path}`, as
   }
 })
 
-const statusLabel: Record<string, string> = {
-  'live': 'Live',
-  'in-progress': 'In progress',
-  'archived': 'Completed',
-  'concept': 'Concept',
-}
+const status = computed(() => project.value?.status ?? 'archived')
 
 const facts = computed(() =>
   [
     { label: 'Year', value: String(project.value?.year ?? '') },
-    { label: 'Status', value: statusLabel[project.value?.status ?? 'archived'] },
+    { label: 'Status', value: statusLabel[status.value] },
     project.value?.role && { label: 'Role', value: project.value.role },
     project.value?.client && { label: 'Client', value: project.value.client },
   ].filter(Boolean) as { label: string; value: string }[],
@@ -50,7 +46,7 @@ useSeoMeta({
   ogType: 'article',
 })
 
-defineOgImageComponent('Studio', {
+defineOgImage('Studio', {
   eyebrow: `${project.value?.kind ?? 'Work'}, ${project.value?.year}`,
   title: project.value?.title,
   description: project.value?.summary,
@@ -59,123 +55,129 @@ defineOgImageComponent('Studio', {
 
 <template>
   <article v-if="project">
-    <div class="qh-container pt-6 pb-10">
-      <NuxtLink to="/work" class="qh-btn qh-btn-quiet -ml-3">
-        <span aria-hidden="true">&larr;</span> All work
-      </NuxtLink>
+    <div class="qh-shell pt-8">
+      <NuxtLink to="/work" class="qh-mono qh-link hover:text-ink">Work index</NuxtLink>
     </div>
 
-    <!-- Masthead -->
-    <header class="qh-container">
-      <div v-reveal class="qh-card qh-card-tint gap-6 p-8 md:p-12">
-        <div class="flex flex-wrap items-center gap-2">
-          <span v-if="project.kind" class="qh-pill">{{ project.kind }}</span>
-          <span class="qh-pill">{{ project.year }}</span>
-        </div>
+    <!--
+      Masthead. Was a tinted rounded card; the page now opens on the same ground
+      as everything else, with the metadata line and the rule doing the framing
+      a coloured box used to do.
+    -->
+    <header class="qh-shell qh-enter pt-10 pb-14 md:pt-14 md:pb-20">
+      <div class="qh-tags qh-mono">
+        <span v-if="project.kind">{{ project.kind }}</span>
+        <span>{{ project.year }}</span>
+      </div>
 
-        <h1
-          class="max-w-4xl text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.05] font-extrabold tracking-[-0.03em]"
+      <h1 class="qh-display mt-6 max-w-4xl text-[clamp(2.125rem,5vw,3.5rem)]">
+        {{ project.title }}
+      </h1>
+
+      <p class="qh-lede mt-7 text-muted">
+        {{ project.summary }}
+      </p>
+
+      <div v-if="project.links?.length" class="mt-10 flex flex-wrap gap-3">
+        <a
+          v-for="(link, i) in project.links ?? []"
+          :key="link.href"
+          :href="link.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="qh-btn"
+          :class="i === 0 && 'qh-btn-primary'"
         >
-          {{ project.title }}
-        </h1>
-
-        <p class="qh-card-sub max-w-2xl text-lg leading-relaxed text-pretty">
-          {{ project.summary }}
-        </p>
-
-        <div v-if="project.links?.length" class="mt-2 flex flex-wrap gap-3">
-          <a
-            v-for="(link, i) in project.links ?? []"
-            :key="link.href"
-            :href="link.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="qh-btn"
-            :class="i === 0 && 'qh-btn-primary'"
-          >
-            {{ link.label }}
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
+          {{ link.label }}
+        </a>
       </div>
     </header>
 
-    <div v-if="project.cover" class="qh-container pt-10">
+    <div v-if="project.cover" class="qh-shell pb-4">
       <NuxtImg
         :src="project.cover"
         :alt="project.coverAlt ?? project.title"
-        class="w-full rounded-2xl shadow-card"
+        class="w-full"
         format="webp"
-        sizes="100vw md:1100px"
+        sizes="100vw md:1200px"
         loading="eager"
       />
     </div>
 
+    <hr class="qh-rule qh-rule-strong" />
+
     <!-- Body and sidebar -->
-    <div class="qh-container py-14 md:py-20">
-      <div class="grid gap-12 md:grid-cols-12 md:gap-14">
-        <div v-reveal class="md:col-span-7 lg:col-span-8">
+    <div class="qh-shell py-14 md:py-20">
+      <div class="grid gap-14 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-7 lg:col-span-8">
           <ContentRenderer :value="project" class="qh-prose" />
         </div>
 
-        <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
-          <div class="sticky top-24 flex flex-col gap-5">
-            <div class="qh-card gap-4 shadow-soft">
-              <dl class="grid gap-4">
+        <!--
+          The sidebar is a spec sheet, not a stack of cards. Every value hangs
+          off the same ruled two-column grid the log rows use.
+        -->
+        <aside class="md:col-span-5 lg:col-span-4">
+          <div class="sticky top-24 flex flex-col gap-10">
+            <div>
+              <p class="qh-mono border-b border-line-strong pb-3">Details</p>
+
+              <dl>
                 <div
                   v-for="fact in facts"
                   :key="fact.label"
-                  class="flex items-baseline justify-between gap-4"
+                  class="flex items-baseline justify-between gap-6 border-b border-line py-3"
                 >
-                  <dt class="qh-label">{{ fact.label }}</dt>
-                  <dd class="font-semibold">{{ fact.value }}</dd>
+                  <dt class="qh-mono">{{ fact.label }}</dt>
+                  <dd
+                    class="text-right text-sm"
+                    :class="
+                      fact.label === 'Status' && isActive(status) ? 'text-accent' : 'text-ink'
+                    "
+                  >
+                    {{ fact.value }}
+                  </dd>
+                </div>
+
+                <div v-if="project.date" class="flex items-baseline justify-between gap-6 py-3">
+                  <dt class="qh-mono">Updated</dt>
+                  <dd class="text-right text-sm">{{ longDate(project.date) }}</dd>
                 </div>
               </dl>
+            </div>
 
-              <div v-if="project.stack?.length" class="border-t border-line pt-4">
-                <p class="qh-label">Stack</p>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  <span v-for="tech in project.stack ?? []" :key="tech" class="qh-pill">
-                    {{ tech }}
-                  </span>
-                </div>
+            <div v-if="project.stack?.length">
+              <p class="qh-mono border-b border-line-strong pb-3">Stack</p>
+              <div class="qh-tags qh-mono mt-4 text-muted">
+                <span v-for="tech in project.stack ?? []" :key="tech">{{ tech }}</span>
               </div>
+            </div>
 
-              <div
-                v-if="related?.contributors.length || project.collaborators?.length"
-                class="border-t border-line pt-4"
-              >
-                <p class="qh-label">Built by</p>
-                <ul class="mt-3 space-y-2">
-                  <li v-for="person in related?.contributors ?? []" :key="person.id">
-                    <NuxtLink :to="`/${person.slug}`" class="qh-link font-semibold">
-                      {{ person.name }}
-                    </NuxtLink>
-                  </li>
-                  <li v-for="person in project.collaborators ?? []" :key="person.name">
-                    <span class="font-semibold">{{ person.name }}</span>
-                    <span v-if="person.role" class="block text-sm text-faint">
-                      {{ person.role }}
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <p v-if="project.date" class="border-t border-line pt-4 qh-label">
-                Updated {{ longDate(project.date) }}
-              </p>
+            <div v-if="related?.contributors.length || project.collaborators?.length">
+              <p class="qh-mono border-b border-line-strong pb-3">Built by</p>
+              <ul class="mt-4 space-y-3">
+                <li v-for="person in related?.contributors ?? []" :key="person.id">
+                  <NuxtLink :to="`/${person.slug}`" class="qh-link hover:text-accent">
+                    {{ person.name }}
+                  </NuxtLink>
+                </li>
+                <li v-for="person in project.collaborators ?? []" :key="person.name">
+                  <span>{{ person.name }}</span>
+                  <span v-if="person.role" class="qh-mono-plain block">{{ person.role }}</span>
+                </li>
+              </ul>
             </div>
 
             <!-- Papers that came out of this project -->
-            <div v-if="related?.papers.length" class="qh-card qh-card-tint gap-4">
-              <p class="font-bold">
+            <div v-if="related?.papers.length">
+              <p class="qh-mono border-b border-line-strong pb-3">
                 {{ related.papers.length === 1 ? 'Publication' : 'Publications' }}
               </p>
-              <ul class="flex flex-col gap-4">
+              <ul class="mt-4 space-y-4">
                 <li v-for="paper in related.papers" :key="paper.id">
-                  <NuxtLink :to="paper.path" class="group block">
-                    <span class="qh-link font-semibold">{{ paper.title }}</span>
-                    <span class="qh-card-sub mt-1 block text-sm">
+                  <NuxtLink :to="paper.path" class="block">
+                    <span class="qh-link hover:text-accent">{{ paper.title }}</span>
+                    <span class="qh-mono-plain mt-1 block">
                       {{ paper.venue }}, {{ paper.year }}
                     </span>
                   </NuxtLink>

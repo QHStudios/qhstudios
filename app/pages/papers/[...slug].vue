@@ -56,7 +56,7 @@ useSeoMeta({
   ogType: 'article',
 })
 
-defineOgImageComponent('Studio', {
+defineOgImage('Studio', {
   eyebrow: needsStatusBadge(paper.value?.status)
     ? `${statusLabel[paper.value?.status ?? 'published']}, ${paper.value?.venueShort ?? paper.value?.year}`
     : `${typeLabel[paper.value?.type ?? 'thesis']}, ${paper.value?.year}`,
@@ -87,67 +87,58 @@ useHead({
 
 <template>
   <article v-if="paper">
-    <div class="qh-container pt-6 pb-10">
-      <NuxtLink to="/work#publications" class="qh-btn qh-btn-quiet -ml-3">
-        <span aria-hidden="true">&larr;</span> All publications
+    <div class="qh-shell pt-8">
+      <NuxtLink to="/work#publications" class="qh-mono qh-link hover:text-ink">
+        Publications index
       </NuxtLink>
     </div>
 
-    <header class="qh-container">
-      <div v-reveal class="qh-card qh-card-tint gap-6 p-8 md:p-12">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="qh-pill">{{ typeLabel[paper.type ?? 'thesis'] }}</span>
-          <span class="qh-pill">{{ paper.year }}</span>
-          <span v-if="needsStatusBadge(paper.status)" class="qh-pill qh-pill-status">
-            {{ statusLabel[paper.status ?? 'published'] }}
-          </span>
-        </div>
+    <header class="qh-shell qh-enter pt-10 pb-14 md:pt-14 md:pb-20">
+      <div class="qh-tags qh-mono">
+        <span>{{ typeLabel[paper.type ?? 'thesis'] }}</span>
+        <span>{{ paper.year }}</span>
+      </div>
 
-        <h1
-          class="max-w-4xl text-[clamp(1.625rem,4vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.025em]"
-        >
-          {{ paper.title }}
-        </h1>
+      <h1 class="qh-display mt-6 max-w-4xl text-[clamp(1.75rem,4.5vw,3rem)] leading-[1.06]">
+        {{ paper.title }}
+      </h1>
 
-        <div>
-          <p class="qh-card-sub max-w-3xl text-lg leading-relaxed">
-            {{ paper.authors.join(', ') }}
-          </p>
-          <p v-if="paper.institution" class="qh-card-sub mt-1">{{ paper.institution }}</p>
-        </div>
-
-        <p class="qh-card-sub italic">
+      <div class="mt-8 max-w-3xl">
+        <p class="text-lg text-muted">{{ paper.authors.join(', ') }}</p>
+        <p v-if="paper.institution" class="mt-1 text-muted">{{ paper.institution }}</p>
+        <p class="qh-mono-plain mt-3">
           {{ paper.venue }}
           <template v-if="paper.statusNote">. {{ paper.statusNote }}</template>
         </p>
+      </div>
 
-        <div v-if="resources.length" class="mt-2 flex flex-wrap gap-3">
-          <a
-            v-for="(resource, i) in resources"
-            :key="resource.href"
-            :href="resource.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="qh-btn"
-            :class="i === 0 && 'qh-btn-primary'"
-          >
-            {{ resource.label }}
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
+      <div v-if="resources.length" class="mt-10 flex flex-wrap gap-3">
+        <a
+          v-for="(resource, i) in resources"
+          :key="resource.href"
+          :href="resource.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="qh-btn"
+          :class="i === 0 && 'qh-btn-primary'"
+        >
+          {{ resource.label }}
+        </a>
       </div>
     </header>
 
-    <div class="qh-container py-14 md:py-20">
-      <div class="grid gap-12 md:grid-cols-12 md:gap-14">
-        <div v-reveal class="md:col-span-7 lg:col-span-8">
+    <hr class="qh-rule qh-rule-strong" />
+
+    <div class="qh-shell py-14 md:py-20">
+      <div class="grid gap-14 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-7 lg:col-span-8">
           <section v-if="abstractParagraphs.length">
-            <h2 class="text-2xl font-extrabold tracking-[-0.02em]">Abstract</h2>
-            <div class="mt-4 max-w-[66ch]">
+            <h2 class="qh-mono border-b border-line-strong pb-3">Abstract</h2>
+            <div class="mt-6 max-w-[68ch]">
               <p
                 v-for="(para, i) in abstractParagraphs"
                 :key="i"
-                class="text-[1.0625rem] leading-[1.75] text-muted text-pretty"
+                class="text-[1.0625rem] leading-[1.7] text-muted text-pretty"
                 :class="i > 0 ? 'mt-5' : ''"
               >
                 {{ para }}
@@ -158,38 +149,46 @@ useHead({
           <ContentRenderer :value="paper" class="qh-prose mt-14" />
         </div>
 
-        <aside v-reveal="1" class="md:col-span-5 lg:col-span-4">
-          <div class="sticky top-24 flex flex-col gap-5">
-            <div v-if="needsStatusBadge(paper.status)" class="qh-card gap-2">
-              <p class="font-bold">{{ statusLabel[paper.status ?? 'published'] }}</p>
-              <p class="qh-card-sub text-sm leading-relaxed">
+        <aside class="md:col-span-5 lg:col-span-4">
+          <div class="sticky top-24 flex flex-col gap-10">
+            <!--
+              A caveat, set as one. Under review is a fact about the record, so
+              it stays plain text against a rule rather than becoming a tinted
+              warning panel.
+            -->
+            <div v-if="needsStatusBadge(paper.status)">
+              <p class="qh-mono border-b border-line-strong pb-3">Status</p>
+              <p class="mt-4">
+                <span class="qh-status">{{ statusLabel[paper.status ?? 'published'] }}</span>
+              </p>
+              <p class="mt-4 text-sm text-muted">
                 This paper has been submitted and is not yet published. Details may change before
                 it appears.
               </p>
             </div>
 
-            <div v-if="project" class="qh-card qh-card-tint gap-3">
-              <p class="font-bold">From the project</p>
-              <NuxtLink :to="project.path" class="group">
-                <span class="qh-link font-semibold">{{ project.title }}</span>
-                <span class="qh-card-sub mt-1 block text-sm">{{ project.summary }}</span>
+            <div v-if="project">
+              <p class="qh-mono border-b border-line-strong pb-3">From the project</p>
+              <NuxtLink :to="project.path" class="mt-4 block">
+                <span class="qh-link hover:text-accent">{{ project.title }}</span>
+                <span class="mt-1 block text-sm text-muted">{{ project.summary }}</span>
               </NuxtLink>
             </div>
 
-            <div v-if="paper.tags?.length" class="qh-card gap-3 shadow-soft">
-              <p class="qh-label">Topics</p>
-              <div class="flex flex-wrap gap-2">
-                <span v-for="tag in paper.tags ?? []" :key="tag" class="qh-pill">{{ tag }}</span>
+            <div v-if="paper.tags?.length">
+              <p class="qh-mono border-b border-line-strong pb-3">Topics</p>
+              <div class="qh-tags qh-mono mt-4 text-muted">
+                <span v-for="tag in paper.tags ?? []" :key="tag">{{ tag }}</span>
               </div>
             </div>
 
-            <div v-if="paper.bibtex" class="qh-card gap-3 shadow-soft">
-              <div class="flex items-center justify-between gap-4">
-                <p class="qh-label">Cite this</p>
+            <div v-if="paper.bibtex">
+              <div class="flex items-center justify-between gap-4 border-b border-line-strong pb-3">
+                <p class="qh-mono">Cite this</p>
                 <CopyButton :value="paper.bibtex" />
               </div>
               <pre
-                class="overflow-x-auto rounded-xl bg-sunken p-3 font-mono text-xs leading-relaxed text-muted"
+                class="mt-4 overflow-x-auto bg-sunken p-4 font-mono text-xs leading-relaxed text-muted"
               ><code>{{ paper.bibtex }}</code></pre>
             </div>
           </div>

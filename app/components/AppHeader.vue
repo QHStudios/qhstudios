@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { nav } = useAppConfig()
+const { nav, studio } = useAppConfig()
 const route = useRoute()
 
 const menuOpen = ref(false)
@@ -35,12 +35,18 @@ function isActive(to: string) {
 
 <template>
   <header class="sticky top-0 z-50 print:hidden" data-print="hide">
+    <!--
+      Solid ground on scroll, not a frosted translucent bar. Glass over a dark
+      stage is the reflex treatment and it costs a real blur pass on every
+      scroll frame to achieve an effect nobody asked for. A hairline rule does
+      the same job, which is to say where the chrome stops.
+    -->
     <div
-      class="transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      :class="scrolled ? 'bg-canvas/85 shadow-soft backdrop-blur-md' : 'bg-transparent'"
+      class="border-b transition-colors duration-200 ease-stage"
+      :class="scrolled ? 'border-line bg-ground' : 'border-transparent bg-transparent'"
     >
-      <div class="qh-container">
-        <div class="flex h-18 items-center justify-between gap-6">
+      <div class="qh-shell">
+        <div class="flex h-16 items-center justify-between gap-6">
           <NuxtLink
             to="/"
             class="transition-opacity duration-150 hover:opacity-70"
@@ -49,63 +55,83 @@ function isActive(to: string) {
             <QhWordmark />
           </NuxtLink>
 
-          <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
-            <NuxtLink
-              v-for="item in nav"
-              :key="item.to"
-              :to="item.to"
-              class="qh-nav-link"
-              :class="isActive(item.to) ? 'text-ink' : 'text-muted hover:text-ink'"
-              :aria-current="isActive(item.to) ? 'page' : undefined"
-            >
-              {{ item.label }}
-            </NuxtLink>
-          </nav>
+          <div class="hidden items-center gap-8 md:flex">
+            <nav class="flex items-center gap-7" aria-label="Primary">
+              <NuxtLink
+                v-for="item in nav"
+                :key="item.to"
+                :to="item.to"
+                class="qh-nav-link"
+                :aria-current="isActive(item.to) ? 'page' : undefined"
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </nav>
 
-          <button
-            type="button"
-            class="grid size-10 place-items-center rounded-full bg-card text-muted shadow-soft transition-transform duration-150 hover:text-ink active:scale-95 md:hidden"
-            :aria-expanded="menuOpen"
-            aria-controls="mobile-nav"
-            :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
-            @click="menuOpen = !menuOpen"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
+            <!-- Ruled off, so it reads as a standing fact rather than a fourth
+                 nav item sitting next to three real ones. The theme control is
+                 on the same side of that rule: both are chrome about the page
+                 rather than places you can go. -->
+            <!-- The rule appears with the text it separates. Below lg the
+                 location is hidden, and a border with only a button behind it
+                 is a line drawn around nothing. -->
+            <div class="flex items-center gap-5 lg:border-l lg:border-line lg:pl-8">
+              <span class="qh-mono hidden lg:inline">
+                {{ studio.location }} / {{ studio.founded }}
+              </span>
+
+              <ThemeToggle class="-mr-3" />
+            </div>
+          </div>
+
+          <!--
+            A labelled control rather than a hamburger glyph. The three-line
+            icon is the single most copied component on the web; a word is
+            shorter to parse, needs no aria-label to explain it, and matches the
+            mono voice the rest of the chrome is set in.
+          -->
+          <div class="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
+
+            <button
+              type="button"
+              class="qh-btn qh-btn-quiet -mr-3"
+              :aria-expanded="menuOpen"
+              aria-controls="mobile-nav"
+              @click="menuOpen = !menuOpen"
             >
-              <path v-if="menuOpen" d="M5 5l14 14M19 5L5 19" />
-              <path v-else d="M3 7h18M3 17h18" />
-            </svg>
-          </button>
+              {{ menuOpen ? 'Close' : 'Menu' }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <Transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="opacity-0 -translate-y-2"
-      leave-active-class="transition duration-150 ease-in"
-      leave-to-class="opacity-0 -translate-y-2"
+      enter-active-class="transition-opacity duration-150 ease-stage"
+      enter-from-class="opacity-0"
+      leave-active-class="transition-opacity duration-100 ease-stage"
+      leave-to-class="opacity-0"
     >
-      <nav v-if="menuOpen" id="mobile-nav" class="qh-container md:hidden" aria-label="Primary">
-        <div class="qh-card gap-1 p-3 shadow-card">
+      <nav
+        v-if="menuOpen"
+        id="mobile-nav"
+        class="border-b border-line bg-ground md:hidden"
+        aria-label="Primary"
+      >
+        <div class="qh-shell py-2">
           <NuxtLink
-            v-for="item in nav"
+            v-for="(item, i) in nav"
             :key="item.to"
             :to="item.to"
-            class="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-semibold transition-colors"
-            :class="isActive(item.to) ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-sunken'"
+            class="flex items-baseline gap-4 border-b border-line py-4 last:border-0"
+            :class="isActive(item.to) ? 'text-accent' : 'text-ink'"
             :aria-current="isActive(item.to) ? 'page' : undefined"
           >
-            {{ item.label }}
-            <span aria-hidden="true" class="text-base">&rarr;</span>
+            <span class="qh-mono" :class="isActive(item.to) ? 'text-accent' : ''">
+              {{ String(i + 1).padStart(2, '0') }}
+            </span>
+            <span class="text-xl font-medium tracking-[-0.03em]">{{ item.label }}</span>
           </NuxtLink>
         </div>
       </nav>

@@ -6,6 +6,9 @@
  * no grid. Everything here is inline flexbox with literal hex values on
  * purpose. Do not refactor this to use the site's design tokens; keep the
  * values in sync with main.css by hand instead.
+ *
+ * Grain is deliberately absent: it is a screen effect, and at OG-card scale in
+ * a feed it would only read as compression noise.
  */
 withDefaults(
   defineProps<{
@@ -16,7 +19,7 @@ withDefaults(
   }>(),
   {
     title: 'QH Studios',
-    description: 'Two software engineers building and publishing.',
+    description: 'Two engineers building systems, and a game.',
     eyebrow: 'QH Studios',
     meta: 'qhstudios.dk',
   },
@@ -31,38 +34,41 @@ withDefaults(
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-color: #f7f6f3;
-      color: #15181c;
+      background-color: #0a0b0d;
+      color: #f2f4f6;
       padding: 68px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Archivo', sans-serif;
     "
   >
     <div style="display: flex; flex-direction: column; flex: 1; justify-content: center">
-      <div
-        style="
-          display: flex;
-          align-self: flex-start;
-          background-color: #e5ecf6;
-          color: #14509a;
-          font-size: 22px;
-          font-weight: 600;
-          padding: 12px 22px;
-          border-radius: 999px;
-        "
-      >
-        {{ eyebrow }}
+      <div style="display: flex; align-items: center">
+        <div style="display: flex; width: 40px; height: 1px; background-color: #ff5c33" />
+        <div
+          style="
+            display: flex;
+            margin-left: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            color: #a4abb2;
+          "
+        >
+          {{ eyebrow }}
+        </div>
       </div>
 
       <div
         style="
           display: flex;
-          margin-top: 32px;
+          margin-top: 34px;
           font-size: 68px;
-          font-weight: 800;
-          letter-spacing: -2.5px;
-          line-height: 1.06;
-          color: #15181c;
-          max-width: 980px;
+          font-weight: 600;
+          letter-spacing: -2px;
+          line-height: 1.04;
+          color: #f2f4f6;
+          max-width: 990px;
         "
       >
         {{ title }}
@@ -72,10 +78,10 @@ withDefaults(
         v-if="description"
         style="
           display: flex;
-          margin-top: 26px;
-          font-size: 27px;
+          margin-top: 28px;
+          font-size: 26px;
           line-height: 1.45;
-          color: #454b53;
+          color: #ced3d8;
           max-width: 880px;
         "
       >
@@ -88,27 +94,47 @@ withDefaults(
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-top: 1px solid #e3e1da;
+        border-top: 1px solid #1f2228;
         padding-top: 30px;
       "
     >
+      <div style="display: flex; align-items: center">
+        <div style="display: flex; width: 5px; height: 26px; background-color: #ff5c33" />
+        <div
+          style="
+            display: flex;
+            margin-left: 14px;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -1.1px;
+          "
+        >
+          QH
+        </div>
+        <div
+          style="
+            display: flex;
+            margin-left: 10px;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -1.1px;
+            color: #ced3d8;
+          "
+        >
+          Studios
+        </div>
+      </div>
+
       <div
         style="
           display: flex;
-          align-items: baseline;
-          font-size: 30px;
-          font-weight: 800;
-          letter-spacing: -0.8px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 20px;
+          font-weight: 500;
+          letter-spacing: 0.9px;
+          color: #a4abb2;
         "
       >
-        <div style="display: flex">QH</div>
-        <div style="display: flex; margin-left: 9px; font-weight: 600; color: #454b53">
-          Studios
-        </div>
-        <div style="display: flex; color: #14509a">.</div>
-      </div>
-
-      <div style="display: flex; font-size: 22px; font-weight: 600; color: #5d646c">
         {{ meta }}
       </div>
     </div>

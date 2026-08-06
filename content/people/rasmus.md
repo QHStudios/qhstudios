@@ -42,14 +42,10 @@ cv:
             - Embedded
             - Python
 
-        - title: Add your roles here
-          org: Placeholder
-          start: 2022
-          end: 2024
-          summary: >-
-            PLACEHOLDER. Rasmus, replace this with your real employment history,
-            or delete the entry if there is none to list yet. Everything else on
-            this page is accurate.
+    # Rasmus: add earlier roles here as further entries above, in the same
+    # shape as the one already there. The previous placeholder entry rendered
+    # on the live page as a CV row reading "Add your roles here / Placeholder",
+    # so it has been removed rather than left to ship.
 
     - title: Education
       kind: timeline
@@ -94,9 +90,6 @@ cv:
     - group: Practice
       items: [Field studies, Statistical analysis, Technical writing]
 ---
-
-<!-- PLACEHOLDER bio. Projects, education and publications are accurate; the
-     prose and employment history still need Rasmus's edit. -->
 
 I co-founded QH Studios with Magnus after our master's thesis. The thesis is
 still the clearest example of how we like to work: build the thing properly,

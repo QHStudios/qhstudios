@@ -1,52 +1,55 @@
 ---
 title: Two engineers, one studio.
 subtitle: >-
-  QH Studios is Magnus Quist and Rasmus Helleberg Eriksen. We build software, and
-  we publish what we learn building it.
+  QH Studios is Magnus Quist and Rasmus Helleberg Eriksen. We build software on
+  our own time, and we publish what we found out building it.
 description: >-
   QH Studios is a software studio founded by Magnus Quist and Rasmus Helleberg
   Eriksen, working across distributed systems, machine learning and connected
   devices.
 ---
 
-<!-- PLACEHOLDER copy. Edit freely; the facts about the projects are accurate. -->
+## Where this came from
 
-## How this started
+We met studying software engineering and never really worked apart after that.
+The bachelor project was an on-premise fleet manager for ESP32 devices, built
+because the vendor's own tool needed a cloud we were not allowed to use. The
+master's thesis was a grocery recommender that trains on the phone, so raw
+interaction data never leaves it.
 
-We met studying software engineering and ended up working on everything
-together: a bachelor project on IoT fleet management, then a master's thesis on
-federated recommendation. By the end of the thesis the working relationship was
-the most useful thing either of us had built, so we kept it.
+Two very different problems. The same argument underneath both: somebody else's
+infrastructure is a dependency, and it is worth knowing what it costs to not
+have one.
 
-## What we keep working on
+By the end of the thesis, the way we worked together was the most useful thing
+either of us had built. So we kept it, gave it a name, and carried on.
 
-**Systems engineering.** Backend services, data models and the infrastructure
-underneath them. The work we keep coming back to is where correctness matters
-more than velocity, and where somebody will still be operating the result in a
-few years.
+## What we work on
 
-**Connected devices.** Fleets of small hardware that need to be updated,
-grouped and secured without a vendor cloud in the middle. Our bachelor project
-was exactly this problem, on ESP32 devices running Toit.
+Backend services and the architecture underneath them. Machine learning that has
+to run on hardware someone owns, rather than in a region someone rents. Fleets
+of small devices that need updating, grouping and securing without a vendor in
+the middle. The thread through all of it is that correctness matters more than
+velocity, and that somebody will still be operating the result in a few years.
 
-**Applied machine learning.** Not modelling for its own sake, but the
-engineering around a model: what it costs to run, how you know it is working,
-and what happens when it meets a real person.
+And now a game, which is neither of those things and is the point. It is early.
+We are not going to talk about it until there is something to play.
 
 ## How we work
 
-Everything here is our own, built on our own time. That is a constraint and a
-luxury at once: nothing ships to a date somebody else picked, and nothing counts
-as finished until we can explain why it works. A project starts as a written
-problem statement rather than a plan, and if we cannot describe the problem in
-prose we both agree with, we are not ready to build anything.
+Everything here is ours, built outside a job. That cuts both ways. Nothing ships
+to a date somebody else picked, and nothing is finished until we can explain why
+it works. That is slower, and it is the reason the write-ups exist at all.
 
-- Small scope, fully owned.
-- Documentation is part of the work, not an afterthought.
-- We say when something is a bad idea, including our own.
-- We report the limitation alongside the result.
+A project starts as a written problem statement rather than a plan. If we cannot
+describe the problem in prose we both agree with, we are not ready to build
+anything. Scope stays small enough that one of us can hold the whole thing in
+their head. Documentation is written while the work happens, because written
+afterwards it is fiction. And either of us can say a thing is a bad idea,
+including about our own.
 
-That last one is a research habit that turned out to be a good engineering
-habit. Our thesis found that federated learning cut network use by almost 19
-times and raised on-device energy by 74 percent, and the useful part of the
-finding was being precise about which constraint you were optimising for.
+The habit that came out of the research and stayed: report the limitation next
+to the result. Our thesis found federated training cut the network footprint
+about 19 times and raised per-round on-device energy about 74 percent. Neither
+number means anything on its own. The finding was being precise about which of
+the two constraints you had decided to optimise for, and saying so.

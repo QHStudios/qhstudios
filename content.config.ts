@@ -51,9 +51,25 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string(),
         summary: z.string(),
+        /** For `upcoming` work this is the year we expect it, not a ship date. */
         year: z.number(),
         date: z.string().optional(),
-        status: z.enum(['live', 'in-progress', 'archived', 'concept']).default('archived'),
+        status: z
+          .enum(['upcoming', 'live', 'in-progress', 'archived', 'concept'])
+          .default('archived'),
+        /**
+         * Whether this project has a write-up worth opening.
+         *
+         * Set `false` for announced work with nothing to read yet. The entry
+         * still appears in the log and in the hero band, with a dashed rule
+         * instead of a solid one, but it renders as plain text rather than as
+         * a link — a row that highlights under the pointer and then leads to a
+         * page saying "nothing here yet" is worse than a row that sits still.
+         *
+         * The markdown body is still the right place to keep notes; it just is
+         * not published while this is false.
+         */
+        page: z.boolean().default(true),
         /** Shown as a small kicker on the card, e.g. "MSc thesis". */
         kind: z.string().optional(),
         role: z.string().optional(),

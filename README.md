@@ -5,9 +5,11 @@ Site for QH Studios: Magnus Quist and Rasmus Helleberg Eriksen.
 Nuxt 4 (Vue 3 + Vite + TypeScript), Tailwind CSS v4, `@nuxt/content` for
 markdown, statically generated and deployed to Cloudflare.
 
-> The two projects, the thesis and the education entries are real. Studio copy,
-> employment history and social links are still placeholder and are marked with
-> `PLACEHOLDER` comments. Run `grep -rn PLACEHOLDER content/` to list them.
+> The two projects, the thesis and the education entries are real, and so is the
+> studio copy on `/about` and `/contact`. Still outstanding: Rasmus's earlier
+> employment history (his CV lists only QH Studios), the social URLs in
+> `app/app.config.ts`, and the details of the unannounced game, which is in the
+> log as an `upcoming` entry with no write-up behind it.
 
 ---
 
@@ -114,83 +116,132 @@ nuxt.config.ts             Modules, site metadata, prerender config
 
 ## Design system
 
-**Light only.** The site previously shipped two palettes and a toggle; it now
-commits to one paper-like ground. Tokens live in `:root` in
+**Two themes, one set of roles.** The site is a workshop with a build log in it,
+lit two ways. Tokens live in `:root` in
 [`app/assets/css/main.css`](app/assets/css/main.css) and reach Tailwind through
 `@theme inline`.
 
-The palette is deliberately narrow: **one hue and a set of neutrals.** Everything
-that carries colour carries the same blue. The rule of thumb when reaching for a
-new one is that it should look plausible printed on uncoated paper in a journal,
-and that you should not need it, because the answer is almost always the accent
-or a neutral.
+The palette is **near-monochrome with a single muted signal colour.** The
+neutrals carry only a trace of cold; the rule when reaching for a new colour is
+that you should not need one: the accent marks what is *active, current or
+focused*, and everything else is a neutral.
 
-Contrast ratios are measured against the surface each token actually sits on.
+Five things this palette is engineered around, because the first three are what
+a generated theme looks like:
 
-| Token    | Value     | On canvas | Used for                      |
-| -------- | --------- | --------- | ----------------------------- |
-| `canvas` | `#f7f6f3` |           | Page ground, paper off-white  |
-| `card`   | `#ffffff` |           | Cards, lifting off canvas     |
-| `sunken` | `#edebe5` |           | Code blocks, pills            |
-| `ink`    | `#15181c` | 16.5:1    | Primary text                  |
-| `muted`  | `#454b53` | 8.2:1     | Body copy                     |
-| `faint`  | `#5d646c` | 5.5:1     | Metadata labels               |
-| `accent` | `#14509a` | 7.4:1     | Links, primary buttons        |
+1. **No purple, violet or indigo,** anywhere, in any tint. The signal is a sage
+   lime at about half the saturation it started at: a status LED gone slightly
+   grey, which is the one reference that covers both a systems studio and a
+   games one.
+2. **No grey-on-grey body text,** in either theme. Every ink role is measured
+   against the surface it sits on.
+3. **Surfaces separate by tone, never by a `border-white/10` hairline.**
+4. **The signal sits below the ink.** 10:1 against 17:1 in the dark, so it marks
+   without competing with what it is marking.
+5. **Structure carries no chroma.** Rules, panels and chrome are near-grey, which
+   is what lets one desaturated signal still count as one.
 
-The accent is dark enough to behave like a **second ink**, which is what keeps a
-primary button reading as a considered instruction rather than a call to action.
-The dial to reach for is **saturation, not brightness**: an earlier pass used a
-greyer navy at 10:1 and the whole page went lifeless, while lightening it toward
-a standard UI blue would make the site look like it is selling something.
+Every colour is a `light-dark(LIGHT, DARK)` pair, so a theme switch flips exactly
+one property — `color-scheme` — and every token follows. There is no second
+palette block to keep in sync. Contrast ratios are measured against `ground` in
+each theme.
 
-### The tinted card
+| Token          | Light     | Dark      | Contrast    | Used for                            |
+| -------------- | --------- | --------- | ----------- | ----------------------------------- |
+| `ground`       | `#f6f7f8` | `#0a0b0d` |             | Page ground                         |
+| `stage`        | `#edeef0` | `#101215` |             | One step off: row hover, panels     |
+| `raised`       | `#e4e6e9` | `#17191d` |             | Two steps off                       |
+| `sunken`       | `#ebedee` | `#060708` |             | Code blocks, wells                  |
+| `ink`          | `#14161a` | `#eef0f2` | 16.7 / 17.1 | Primary text                        |
+| `muted`        | `#4c525a` | `#c1c6cb` | 7.3 / 11.4  | Body copy                           |
+| `faint`        | `#686e76` | `#979da4` | 4.8 / 7.2   | Metadata                            |
+| `line`         | `#dfe1e4` | `#1f2228` |             | Rules — the layout is made of these |
+| `control-line` | `#84898f` | `#5a626c` | 3.3 / 3.2   | The edge of a button                |
+| `accent`       | `#5f7029` | `#b0c07a` | 5.0 / 10.0  | Active state, current page, marks   |
+| `plate`        | `#14161a` | `#e8eaec` |             | The one inverted block per page     |
 
-There is exactly one tinted surface, `.qh-card-tint`, and it is the accent's own:
-`#e6ecf5` with `#14509a` ink, at 6.7:1.
+**The accent carries meaning, not decoration.** It marks a project that is still
+moving, the page you are on, the row your pointer is over, and the two tracks in
+the home-page band. Nothing borrows it for emphasis — including the theme
+control, which changes the lighting rather than where you are.
 
-| Token             | Value     |
-| ----------------- | --------- |
-| `--qh-tint-surface` | `#e6ecf5` |
-| `--qh-tint-ink`     | `#14509a` |
+**The accent is never a field.** The contact block used to be a full bleed of
+it; at that size a signal colour stops signalling and becomes a wall, so the one
+large filled surface on the site is the achromatic `plate` instead. The plate
+inverts the room, so it is dark in the light theme and light in the dark one.
 
-There used to be four rotating earth pigments, assigned to cards by position
-through a `useAccent` composable and an `accent` frontmatter field. Both are
-gone. Colour that tracks a card's index in a list marks nothing, and one of the
-four was warm enough to read as a warning label wherever it landed.
+### Theme switching
 
-**Use the tint to mark one card as the point of a page**, never to decorate a
-grid of them. A grid of project cards is white; the contact call to action is
-tinted.
+`prefers-color-scheme` decides by default, and dark wins when nothing is stated.
+A reader can override it with the control in the header; the choice is written to
+`<html data-theme>` and to localStorage, and replayed by a one-line script in the
+document head before the first paint, so an override never flashes the other
+polarity.
 
-Inside a tinted card, use `.qh-card-sub` for secondary text. It reduces the
-card's own ink rather than switching to grey, which keeps the text on-hue.
+Everything else is CSS. The control's own label ("Light" / "Dark", naming the
+theme it switches to) is picked by the same media query that picks the palette,
+via `.qh-only-light` / `.qh-only-dark` — so the button reads correctly in the
+prerendered HTML, before any JavaScript has run. If the head script never
+executes, the system preference still applies and only the override is lost.
 
-> **If you change a colour, re-check the ratio.** An earlier palette had the
-> small metadata labels at 2.78:1, which is what made them hard to read.
+> **If you change a colour, re-check the ratio.** An earlier light palette had
+> metadata labels at 2.78:1, which is what made them hard to read.
 
-### Shape and shadow
+### Atmosphere
 
-Radius is `0.875rem` for most things, `1.25rem` for cards, and full pills for
-buttons and tags. Shadows carry **no hue at all**: a tinted shadow reads as a
-glow, and a glow reads as a product launch. Depth here should only ever look
-like paper resting on paper.
+Depth comes from **film grain** over the whole viewport (`body::after`), not from
+a blurred gradient glow behind the hero. It is one fixed, static noise tile: it
+belongs to the screen rather than to the document, which is what makes it read as
+a projected surface instead of a texture pasted onto a div. It is hidden in
+print, where it would render as a grey wash.
+
+### Shape and structure
+
+Radius is `2px` — effectively square. Nothing casts a shadow, because nothing on
+a flat stage floats; layering is done with tone. **The page is built out of
+hairline rules and one shared gutter column** (`--qh-gutter`), so the section
+headers, log rows, sidebars and CV all align to the same vertical seam.
+
+Width is a tool rather than a constant. Three widths do the work: `.qh-shell`
+for the log and the mastheads, a narrower reading column inside it (the prose
+measure, and the 7/12 body column on detail pages), and `.qh-rule`, which
+ignores the shell it sits inside and runs the full bleed of the viewport.
 
 ### Typography
 
-One typeface, **Plus Jakarta Sans**, self-hosted at build time by `@nuxt/fonts`.
-JetBrains Mono survives only inside code blocks and BibTeX, where character
-disambiguation earns it. There are no letterspaced uppercase mono labels; that
-styling was the main source of the old design's stiffness.
+Two faces with real contrast in role, both self-hosted at build time by
+`@nuxt/fonts`:
+
+- **Archivo**, an industrial grotesque, for display and body.
+- **IBM Plex Mono**, which is *not* here for code. It carries every label,
+  index, year, status and tag on the site. Metadata is mono, prose is grotesque,
+  and that split is the type system.
 
 Classes worth knowing, all in `main.css`:
 
-- `.qh-container` page gutter
-- `.qh-card` plus `.qh-card-tint`
-- `.qh-card-sub` secondary text inside a tinted card
-- `.qh-pill`, `.qh-pill-accent`, `.qh-pill-status` (outlined, for caveats)
+- `.qh-shell` the page gutter, `.qh-rule` a full-bleed hairline
+- `.qh-grid` the shared gutter grid every ruled list aligns to
+- `.qh-mono` the metadata voice, `.qh-index` its accent variant
+- `.qh-row` a build-log row, `.qh-row-title` its heading
+- `.qh-status` the only chip left on the site, `.qh-tags` slash-separated metadata
+- `.qh-lede` the paragraph under a masthead, held to a ~58-character measure
+- `.qh-plate` the one inverted block, at most one per page
 - `.qh-btn`, `.qh-btn-primary`, `.qh-btn-quiet`
 - `.qh-link` underline that draws in
 - `.qh-prose` long-form markdown body
+
+### Motion
+
+Deliberately very little. A single staggered entrance per page masthead
+(`.qh-enter`), and the accent bar that wipes into a log row on hover.
+
+**There is no scroll reveal, and no JavaScript involved in either.** Fading
+every block in as it arrives is the most recognisable generated-site gesture
+there is, and the machinery it needed was worse than the effect: content was set
+to `opacity: 0` and waited for an `IntersectionObserver`, which meant a masthead
+was invisible until the bundle loaded, guarded by an inline script and a 2.5s
+failsafe timer. `.qh-enter` is a CSS `@keyframes` animation on page load. It
+cannot strand content, because nothing is hidden waiting to be un-hidden.
 
 ### House style
 

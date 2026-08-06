@@ -1,82 +1,164 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   Design tokens
+   Design tokens — "cold room, one hot signal"
 
-   Light only. The site used to ship two palettes and a toggle; it now commits
-   to one paper-like ground so nothing can read as "too dark".
+   The site is a workshop with a build log in it, lit two ways: a dark stage
+   after hours, and the same room in daylight. Two engineers who write systems
+   software and are starting on a game should look like the room the work
+   happens in, not like a landing page for a product that does not exist yet.
 
-   The palette is deliberately low-chroma: an ink-blue accent and four earth
-   pigments (slate, clay, moss, plum) rather than saturated pastels. Hue
-   identifies a card; it never decorates one. Anything that reads as candy
-   belongs to a different studio.
+   Five decisions hold the palette together:
 
-   Contrast ratios are noted per token, measured against the surface the token
-   actually sits on. Every ink role clears WCAG AA, body copy clears 7:1, and
-   each tint carries its own paired dark text tone rather than borrowing the
-   global ink (which would fail on the darker surfaces).
+   1. The neutrals are near-grey with only a trace of cold in them, and they are
+      the only greys on the site. Nothing is tinted toward the signal, so the
+      structure never competes with the mark.
+   2. The signal is a vermilion, and it is the one warm thing anywhere in the
+      system. It replaced a sage lime that sat at roughly half saturation: a
+      muted signal on muted neutrals is two quiet things, and the page read as
+      washed rather than as calm. Saturation is what makes a mark legible as a
+      mark, so this one is fully saturated and used on almost nothing — a 2px
+      bar, an index numeral, an active status, an underline under the pointer.
+      The severity is in how little of it there is, not in how quiet it is.
+   3. No grey-on-grey text, in either theme, at any size. Every ink role is
+      measured against the surface it sits on. Body copy clears 9:1, and even
+      the faintest metadata tone clears 6:1 — because the metadata here is set
+      small, in uppercase mono, which is the hardest combination to read and
+      therefore the one that can least afford a low-contrast tone.
+   4. Surfaces are separated by TONE, never by a `border-white/10` hairline.
+      A raised panel is a step of the ground, so the layering reads as light
+      falling on a room rather than as boxes drawn on a background.
+   5. Both themes are one set of roles with two values each, written with
+      `light-dark()`. Switching a theme flips exactly one property —
+      `color-scheme` — and every token follows. There is no second palette block
+      to keep in sync, which is the usual way a light mode rots.
+
+   Atmosphere comes from film grain (see `body::after`), not from a blurred
+   gradient glow behind the hero. The glow is a borrowed effect; grain is a
+   surface property of the whole room — and it is kept faint, because grain over
+   body copy is texture bought with legibility.
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Ground. Cards are pure white so they lift off the paper canvas without
-     needing a border to explain themselves. */
-  --qh-canvas: #f7f6f3;
-  --qh-card: #ffffff;
-  --qh-sunken: #edebe5;
+  /*
+   * Every colour below reads light-dark(LIGHT, DARK). The dark values are the
+   * studio's default; the light ones are daylight on the same room, not an
+   * inversion of it — the light ground is a cool paper rather than white, and
+   * the signal darkens to an olive so it can still carry text on it.
+   */
 
-  /* Ink. Near-black with a cool cast, so it sits with the blue accent instead
-     of drifting warm against it. */
-  --qh-ink: #15181c; /* 16.5:1 on canvas */
-  --qh-muted: #454b53; /*  8.2:1 */
-  --qh-faint: #5d646c; /*  5.5:1 */
+  /* Ground. */
+  --qh-ground: light-dark(#f6f7f8, #0a0b0d);
+  --qh-stage: light-dark(#edeef0, #101215); /* one step off the ground */
+  --qh-raised: light-dark(#e4e6e9, #17191d); /* two steps off */
+  --qh-sunken: light-dark(#ebedee, #060708); /* recessed, for code and wells */
 
-  --qh-line: #e3e1da;
-  --qh-line-strong: #c9c5bb;
+  /*
+   * Ink. Contrast is measured against --qh-ground, in both themes.
+   *
+   * The whole ramp moved up a step. The old --qh-faint sat at 4.8:1 in
+   * daylight, which passes AA and still looked dull, because AA is specified
+   * for normal-weight lowercase text and this token's actual job is 12px
+   * uppercase mono with 0.09em of tracking — the one setting where a reader
+   * decodes letters instead of recognising word shapes. A tone that is merely
+   * legal there is not legible. Every label on the site now sits on --qh-muted
+   * at 9:1+, and --qh-faint is what is left for text that genuinely recedes.
+   */
+  --qh-ink: light-dark(#101216, #f2f4f6); /* 17.5:1 / 17.9:1 */
+  --qh-muted: light-dark(#3c424a, #ced3d8); /*  9.5:1 / 13.1:1 — body and labels */
+  --qh-faint: light-dark(#565d66, #a4abb2); /*  6.2:1 /  8.5:1 — recedes on purpose */
 
-  /* Accent. Cobalt-navy: deep enough to behave like a second ink, but carrying
-     real chroma so it reads as a considered blue rather than as washed-out
-     grey. The dial here is saturation, not brightness. Going lighter would make
-     it promotional; going greyer is what made the first attempt lifeless. */
-  --qh-accent: #14509a; /* 7.4:1 on canvas */
-  --qh-accent-hover: #0f3f7d;
-  --qh-accent-ink: #ffffff; /* 7.9:1 on accent */
-  --qh-accent-soft: #e5ecf6;
-  --qh-accent-ring: color-mix(in oklab, #14509a 32%, transparent);
+  /* Rules. Tonal, and meant to be seen: the grid is the layout here, so a
+     hairline that disappears would take the structure with it. */
+  --qh-line: light-dark(#dfe1e4, #1f2228);
+  --qh-line-strong: light-dark(#c2c6cb, #32363d);
 
-  --qh-selection: color-mix(in oklab, #14509a 16%, transparent);
+  /* The boundary of an interactive control, which is a different job from a
+     rule: a rule can whisper, a button's edge has to clear 3:1 to be findable
+     without reading the label. Buttons used to borrow --qh-line-strong, which
+     sits at 1.6:1 and is correct for a hairline and wrong for a control. */
+  --qh-control-line: light-dark(#7c828a, #5e666f); /* 3.6:1 / 3.4:1 */
 
-  /* One tinted surface, and it is the accent's own. There used to be four
-     rotating earth pigments; cards cycled through them by position, which meant
-     colour marked nothing but a card's place in a list. A studio with one idea
-     should look like it has one colour. */
-  --qh-tint-surface: #e6ecf5;
-  --qh-tint-ink: #14509a; /* 6.7:1 */
+  /*
+   * Signal. Exactly one, and it carries meaning rather than decoration: it
+   * marks what is active, what is current, and where you are. Nothing is
+   * tinted with it just to look warm.
+   *
+   * Vermilion, at full chroma. It reads as an instrument lamp rather than as a
+   * brand colour, which is the reference the rest of the site is already built
+   * on, and it is the only hue on the page — so the eye finds it instantly at
+   * 2px wide without the colour ever needing to occupy area.
+   *
+   * The daylight value is a much deeper burn than a naive tint would be. A hot
+   * orange that looks right on near-black measures around 2:1 on cool paper,
+   * and this token has to carry 12px numerals in both themes, not just fill
+   * shapes.
+   */
+  --qh-accent: light-dark(#c0300b, #ff5c33); /* 5.3:1 / 6.4:1 on ground */
+  --qh-accent-dim: light-dark(#9c2708, #e04620);
+  --qh-accent-ink: light-dark(#ffffff, #0a0b0d); /* 5.7:1 / 6.4:1 on accent */
+  --qh-accent-wash: light-dark(rgb(192 48 11 / 0.08), rgb(255 92 51 / 0.12));
+  --qh-accent-ring: light-dark(rgb(192 48 11 / 0.55), rgb(255 92 51 / 0.5));
 
-  /* Shape. Rounded and soft, where the old design was hairline and hard. */
-  --qh-radius-sm: 0.5rem;
-  --qh-radius: 0.875rem;
-  --qh-radius-lg: 1.25rem;
-  --qh-radius-pill: 999px;
+  /* The inverted plate. One block per page turns the room inside out, so it is
+     dark in the light theme and light in the dark one. It is the site's only
+     large filled surface, and it is deliberately achromatic rather than
+     accent-coloured: a full field of the signal colour would spend the whole
+     signal budget on a single decorative rectangle. */
+  --qh-plate: light-dark(#101216, #e8eaec);
+  --qh-plate-ink: light-dark(#f6f7f8, #0a0b0d);
 
-  /* Shadows carry no hue. A tinted shadow reads as a glow, and a glow reads as
-     a product launch; depth here should only ever look like paper on paper. */
-  --qh-shadow-sm: 0 1px 2px rgb(21 24 28 / 0.05), 0 2px 8px -5px rgb(21 24 28 / 0.08);
-  --qh-shadow: 0 1px 2px rgb(21 24 28 / 0.05), 0 10px 26px -14px rgb(21 24 28 / 0.18);
-  --qh-shadow-lg: 0 2px 4px rgb(21 24 28 / 0.05), 0 22px 48px -24px rgb(21 24 28 / 0.26);
+  --qh-selection: light-dark(rgb(192 48 11 / 0.22), rgb(255 92 51 / 0.28));
 
-  /* Motion */
-  --qh-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --qh-ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
-  --qh-dur-fast: 150ms;
-  --qh-dur: 260ms;
-  --qh-dur-slow: 560ms;
+  /* Shape. Effectively square. The old design rounded everything to 1.25rem,
+     which is the single fastest way to make every surface read as the same
+     surface. 2px is enough to keep an edge from looking accidental. */
+  --qh-radius: 2px;
+  --qh-radius-lg: 3px;
 
+  /* Motion. Short and functional. There is no page-wide reveal anymore, so
+     these only ever run on things the pointer is touching. */
+  --qh-ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --qh-dur-fast: 120ms;
+  --qh-dur: 220ms;
+
+  /* The build-log gutter. One number, shared by the rows, the CV and the
+     footer, so every ruled list on the site aligns to the same column. */
+  --qh-gutter: 7.5rem;
+
+  /*
+   * The theme switch, and the only thing any of the rules below change.
+   *
+   * Dark is the default, so a reader who has expressed no preference and a
+   * browser that reports none both land on the studio's own look.
+   */
+  color-scheme: dark;
+}
+
+/* Follow the system, unless the reader has explicitly asked for dark. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+  }
+}
+
+/*
+ * An explicit choice, made with the header control and replayed onto <html> by
+ * a small script in the document head before the first paint. It outranks the
+ * media query in both directions.
+ */
+:root[data-theme='light'] {
   color-scheme: light;
 }
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-canvas: var(--qh-canvas);
-  --color-card: var(--qh-card);
+  --color-ground: var(--qh-ground);
+  --color-stage: var(--qh-stage);
+  --color-raised: var(--qh-raised);
   --color-sunken: var(--qh-sunken);
 
   --color-ink: var(--qh-ink);
@@ -85,27 +167,37 @@
 
   --color-line: var(--qh-line);
   --color-line-strong: var(--qh-line-strong);
+  --color-control-line: var(--qh-control-line);
 
   --color-accent: var(--qh-accent);
-  --color-accent-hover: var(--qh-accent-hover);
+  --color-accent-dim: var(--qh-accent-dim);
   --color-accent-ink: var(--qh-accent-ink);
-  --color-accent-soft: var(--qh-accent-soft);
 
-  /* One friendly sans throughout. Mono survives only inside code and BibTeX,
-     where character disambiguation actually matters. */
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-plate: var(--qh-plate);
+  --color-plate-ink: var(--qh-plate-ink);
+
+  /*
+   * Two voices with real contrast in role, not just in shape.
+   *
+   * Archivo is an industrial grotesque: it tightens hard at display sizes and
+   * stays plain at body sizes, which is the whole range this site needs.
+   * JetBrains Mono is not here for code — it carries every label, index, year,
+   * status and tag on the site. Metadata is set in mono, prose is set in
+   * grotesque, and that split is the type system.
+   *
+   * The mono was IBM Plex Mono and was hard to read at label size, which is
+   * the only size it is ever used at here. Plex has a small x-height and
+   * narrow, closed letterforms; JetBrains Mono has one of the tallest
+   * x-heights of any monospace and much more open apertures, so the same 13px
+   * buys visibly more letter.
+   */
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --radius-sm: var(--qh-radius-sm);
   --radius-DEFAULT: var(--qh-radius);
   --radius-lg: var(--qh-radius-lg);
 
-  --shadow-soft: var(--qh-shadow-sm);
-  --shadow-card: var(--qh-shadow);
-  --shadow-float: var(--qh-shadow-lg);
-
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --ease-stage: cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 /* ---------------------------------------------------------------------------
@@ -116,6 +208,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    background-color: var(--qh-ground);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -132,234 +225,814 @@
   }
 
   body {
-    background-color: var(--qh-canvas);
+    position: relative;
+    background-color: var(--qh-ground);
     color: var(--qh-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
+  }
+
+  /*
+   * Grayscale smoothing, on the dark theme only.
+   *
+   * This used to be set unconditionally, and it was a large part of why the
+   * site read as soft. `antialiased` thins every stem by roughly a subpixel;
+   * on a dark ground that is a correction, because light text on a dark
+   * background already blooms outward and subpixel rendering exaggerates it.
+   * On a light ground it is pure loss — it removes weight from text that was
+   * not too heavy to begin with, and small mono labels are the first thing to
+   * go mushy. Daylight now gets the platform's own subpixel rendering.
+   */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  }
+
+  :root[data-theme='dark'] body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+  }
+
+  /*
+   * Film grain over the entire stage.
+   *
+   * This is the atmosphere budget, spent in one place. It is a static
+   * fractal-noise tile rather than an animated gradient blur, so it costs one
+   * composited layer and never moves. Fixed rather than scrolled: the grain
+   * belongs to the screen, not to the document, which is what makes it read as
+   * a projected surface instead of as a texture pasted onto a div.
+   */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /*
+   * The one thing a theme switch cannot carry, because a blend mode is not a
+   * colour. Overlay on a dark ground lifts the noise into visible grain; on a
+   * light ground it mostly blows out, so daylight multiplies instead and the
+   * texture reads as paper tooth rather than as sensor noise.
+   */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) body::after {
+      opacity: 0.022;
+      mix-blend-mode: multiply;
+    }
+  }
+
+  :root[data-theme='light'] body::after {
+    opacity: 0.022;
+    mix-blend-mode: multiply;
   }
 
   ::selection {
     background-color: var(--qh-selection);
+    color: var(--qh-ink);
   }
 
   :focus-visible {
     outline: 2px solid var(--qh-accent);
-    outline-offset: 3px;
-    border-radius: var(--qh-radius-sm);
+    outline-offset: 2px;
+    border-radius: 0;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  /*
+   * Display sizes need tighter tracking than heading sizes, because Archivo
+   * opens up as it scales. The previous values (-0.045em at 0.98) were tight
+   * enough that adjacent letters touched at the top of the clamp and the two
+   * lines of a headline nearly collided, which is a look rather than a
+   * setting. -0.03em keeps the counters open, and 1.04 leaves a visible gap
+   * between lines at 4rem+.
+   */
+  .qh-display {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  /*
+   * The lede voice. One step up from body copy and set to a ~58-character
+   * measure, so the paragraph under a masthead is the easiest thing on the
+   * page to read rather than the widest.
+   */
+  .qh-lede {
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.6;
+    max-width: 34rem;
+    text-wrap: pretty;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Components
+   Structure
+
+   Width is a tool here rather than a constant. The old design wrapped every
+   section on every page in one 74rem centred box, which is the reflex Tailwind
+   shell and makes every page the same shape.
+
+   Three widths now do the work, chosen by what the content is: the shell for
+   the log and the mastheads, a narrower reading column inside it (the prose
+   measure, and the 7/12 body column on detail pages), and rules that ignore
+   the shell entirely and run the full bleed of the viewport.
 --------------------------------------------------------------------------- */
 
 @layer components {
-  .qh-container {
+  /* Wide: the log, the hero, anything that wants the room. */
+  .qh-shell {
     width: 100%;
-    max-width: 74rem;
+    max-width: 84rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
 
   @media (min-width: 768px) {
-    .qh-container {
-      padding-inline: 2rem;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .qh-container {
+    .qh-shell {
       padding-inline: 2.5rem;
     }
   }
 
+  @media (min-width: 1280px) {
+    .qh-shell {
+      padding-inline: 3.5rem;
+    }
+  }
+
+  /* A rule that runs the full width of the viewport, ignoring the shell it is
+     written inside. The page is built out of these. */
+  .qh-rule {
+    border: 0;
+    border-top: 1px solid var(--qh-line);
+    margin: 0;
+  }
+
+  .qh-rule-strong {
+    border-top-color: var(--qh-line-strong);
+  }
+
   /*
-   * Metadata label. Sentence case, medium weight, ordinary sans. The old
-   * letterspaced uppercase mono version was the main source of the site's
-   * stiffness.
+   * The index gutter. Every ruled list on the site — work, research, people,
+   * CV — hangs its metadata in this column and its content beside it, so the
+   * whole page aligns to one vertical seam.
    */
-  .qh-label {
-    font-size: 0.875rem;
+  .qh-grid {
+    display: grid;
+    gap: 0.75rem 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .qh-grid {
+      grid-template-columns: var(--qh-gutter) 1fr;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Type roles
+--------------------------------------------------------------------------- */
+
+@layer components {
+  /*
+   * The mono voice. Uppercase and letterspaced, which on any other site would
+   * be the reflexive SaaS eyebrow — here it is the site's entire metadata
+   * system rather than an ornament dropped above each section: indexes, years,
+   * statuses, field labels and tags are all set in it, and nothing else is.
+   *
+   * Four things were wrong with it, and they compounded. It was 12px, at
+   * weight 500, tracked out 0.09em, in the palette's faintest tone. Uppercase
+   * already costs a reader word-shape recognition, so every one of those
+   * choices was taking legibility out of the setting that had least to spare —
+   * and this class carries most of the small text on the site.
+   *
+   * Now: 13px, weight 600, 0.035em, and --qh-muted, in a face with a much
+   * taller x-height. Tracking still opens the caps up (uppercase set solid
+   * closes into a block) but a monospace is already evenly spaced by
+   * definition, so it needs far less added than a proportional face would —
+   * the 0.055em this carried on top of Plex was doing the second half of the
+   * damage, pulling each word apart into loose letters you assemble rather
+   * than a shape you recognise.
+   */
+  .qh-mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0;
+    line-height: 1.35;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    color: var(--qh-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The one place the receding tone is still right: a label that is genuinely
+     secondary to a label beside it. Opt in, rather than get it by default. */
+  .qh-mono-faint {
     color: var(--qh-faint);
   }
 
-  /* Card. The workhorse of the new layout. */
-  .qh-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--qh-card);
-    border-radius: var(--qh-radius-lg);
-    box-shadow: var(--qh-shadow-sm);
-    padding: 1.75rem;
-    transition:
-      box-shadow var(--qh-dur) var(--qh-ease),
-      transform var(--qh-dur) var(--qh-ease);
+  .qh-mono-plain {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--qh-muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  a.qh-card:hover,
-  a.qh-card:focus-visible {
-    box-shadow: var(--qh-shadow);
-    transform: translateY(-3px);
-  }
-
-  /* The tinted variant. Sets both surface and ink, so text placed inside is
-     legible without the caller thinking about it. Use it to mark one card as
-     the point of a page, never to decorate a grid of them. */
-  .qh-card-tint {
-    background-color: var(--qh-tint-surface);
-    color: var(--qh-tint-ink);
-  }
-
-  /* Inside a tinted card, secondary text is the same ink at reduced opacity so
-     it stays on-hue instead of turning grey. */
-  .qh-card-tint .qh-card-sub {
-    color: currentColor;
-    opacity: 0.78;
-  }
-
-  .qh-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
+  /* The log's line number. It is the only text on the site set in the signal
+     colour, so it carries weight to match — a hairline numeral in vermilion
+     reads as a stray mark rather than as an index. */
+  .qh-index {
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
     font-weight: 600;
-    line-height: 1;
-    padding: 0.4375rem 0.75rem;
-    border-radius: var(--qh-radius-pill);
-    background-color: var(--qh-sunken);
-    color: var(--qh-muted);
-    white-space: nowrap;
-    transition:
-      background-color var(--qh-dur-fast) var(--qh-ease),
-      color var(--qh-dur-fast) var(--qh-ease),
-      transform var(--qh-dur-fast) var(--qh-ease);
+    letter-spacing: 0.04em;
+    color: var(--qh-accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The build-log row
+
+   This replaces the card. The old site rendered projects, papers, people,
+   sidebars, empty states and the footer as the same rounded white box with the
+   same padding and the same shadow, which flattens every hierarchy on the site
+   into one. A row is cheaper, denser, and lets the title carry the weight.
+
+   The signature interaction lives here: an accent bar wipes down the left edge
+   and the row's ground lifts one tone. It is one gesture, it is instant, and
+   it is the only decorative motion on the site.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .qh-row {
+    position: relative;
+    display: block;
+    border-top: 1px solid var(--qh-line);
+    padding: 2rem 0 2.25rem;
+    transition: background-color var(--qh-dur-fast) var(--qh-ease);
   }
 
-  .qh-pill-accent {
-    background-color: var(--qh-accent-soft);
+  .qh-row:last-child {
+    border-bottom: 1px solid var(--qh-line);
+  }
+
+  /* The wipe. Scaled from the top rather than animated in height so it stays
+     on the compositor. */
+  .qh-row::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    bottom: 0;
+    left: -1.25rem;
+    width: 2px;
+    background-color: var(--qh-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--qh-dur) var(--qh-ease);
+  }
+
+  @media (min-width: 768px) {
+    .qh-row::before {
+      left: -1.5rem;
+    }
+  }
+
+  a.qh-row:hover,
+  a.qh-row:focus-visible {
+    background-color: var(--qh-stage);
+  }
+
+  a.qh-row:hover::before,
+  a.qh-row:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  a.qh-row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .qh-row-title {
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  a.qh-row .qh-row-title {
+    transition: color var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  a.qh-row:hover .qh-row-title,
+  a.qh-row:focus-visible .qh-row-title {
     color: var(--qh-accent);
   }
 
-  /* Status pill, e.g. "Under review". Outlined rather than filled: a caveat
-     should read as a caveat through weight, not through a second colour. The
-     warm tone this used to carry was the one thing on the site that looked
-     like a warning label. */
-  .qh-pill-status {
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px var(--qh-line-strong);
-    color: var(--qh-muted);
+  /*
+   * A row for work that has been announced but not built.
+   *
+   * The only change is that its rule is dashed. That is the whole treatment,
+   * and it is deliberately not more: an upcoming project rendered as a greyed
+   * card, or a card with a "coming soon" ribbon, is a card advertising an
+   * absence. A dashed rule says the same thing in one line — this entry is
+   * open, the ones above it are closed — and it costs nothing.
+   *
+   * These rows are not links. There is nothing to read yet, and a row that
+   * lifts and wipes under the pointer and then goes nowhere is a worse
+   * experience than one that plainly sits still.
+   */
+  .qh-row-open {
+    border-top-style: dashed;
+    border-top-color: var(--qh-control-line);
   }
 
-  /* Inside a tinted card the pill borrows the card's ink. */
-  .qh-card-tint .qh-pill {
-    background-color: rgb(255 255 255 / 0.6);
-    color: currentColor;
+  .qh-row-open:last-child {
+    border-bottom-style: dashed;
+    border-bottom-color: var(--qh-control-line);
+  }
+
+  .qh-row-open .qh-row-title {
+    color: var(--qh-muted);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The hero ticker
+
+   The first screen used to describe the log. Now it is the top of it.
+
+   A headline, then one ruled band that holds a single live entry and advances
+   through the current work every few seconds. The mechanic is the point: the
+   thing the studio wants you to know is that there is work in progress, and a
+   line that visibly moves states that in a way a paragraph claiming it cannot.
+
+   Three rules keep it from being a carousel:
+
+   1. It is not decorative and it is not a slideshow of images. Each frame is a
+      real log entry — status, year, title, one line — and each links to the
+      page it describes.
+   2. It is operable. The ticks under it are buttons, so the band is navigable
+      by keyboard and by touch, where "wait four seconds" is not an interaction.
+   3. It stops when you engage with it. Auto-advance pauses on hover and on
+      focus-within, and never starts at all under `prefers-reduced-motion`.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  /* Every entry sits in the same grid cell, so the band is as tall as its
+     tallest frame and the page never reflows as it advances. */
+  .qh-ticker-stack {
+    display: grid;
+  }
+
+  .qh-ticker-item {
+    grid-area: 1 / 1;
+    opacity: 0;
+    /* `visibility` rather than opacity alone: a frame that is transparent but
+       still in the tree is a link a keyboard can tab into and never see. */
+    visibility: hidden;
+    transition:
+      opacity var(--qh-dur) var(--qh-ease),
+      visibility 0s linear var(--qh-dur);
+  }
+
+  .qh-ticker-item[data-current] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /*
+   * The mark beside the NOW label. A plain filled square in the signal colour.
+   *
+   * It used to pulse. A blinking dot is the standard "live" idiom and it was
+   * the wrong idiom here: nothing about this band is a real-time feed, so the
+   * blink was animating a claim the content does not make, and it sat in
+   * peripheral vision on every page load pulling the eye back to itself while
+   * you were trying to read something else. The band already shows it is live
+   * by advancing. A second, louder signal saying the same thing was noise.
+   */
+  .qh-ticker-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    background-color: var(--qh-accent);
+  }
+
+  /*
+   * One tick per entry. A 2px bar rather than the usual row of dots: it is the
+   * same mark as the row wipe and the wordmark, and a bar can show progress
+   * along its own length, which a dot cannot.
+   */
+  .qh-ticker-tick {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.375rem;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  .qh-ticker-tick::before {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 1.125rem;
+    background-color: var(--qh-control-line);
+    transition: background-color var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  .qh-ticker-tick:hover::before {
+    background-color: var(--qh-ink);
+  }
+
+  .qh-ticker-tick[aria-current='true']::before {
+    background-color: var(--qh-accent);
+  }
+
+  /*
+   * The dwell indicator: a second bar that grows down the current tick over
+   * exactly the interval before the next advance, so the mechanic announces
+   * what it is about to do instead of surprising you with it.
+   *
+   * It is driven by the animation rather than by a timer-fed style, and the
+   * element is keyed on the current index in the component so it remounts and
+   * the animation restarts cleanly on every advance.
+   */
+  .qh-ticker-fill {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.375rem;
+    width: 2px;
+    height: 1.125rem;
+    background-color: var(--qh-accent);
+    transform-origin: top;
+    animation: qh-dwell var(--qh-ticker-dwell, 5s) linear forwards;
+  }
+
+  @keyframes qh-dwell {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* The bar would otherwise sit at its opening frame: a permanently empty
+       progress indicator for a timer that is not running. */
+    .qh-ticker-fill {
+      display: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces and controls
+--------------------------------------------------------------------------- */
+
+@layer components {
+  /*
+   * The inverted plate: the stage turned inside out. It is deliberately the
+   * only surface class on the site. There is no general "panel" or "card":
+   * everything else is separated by a rule, because the moment a box exists,
+   * every block starts wanting to be one.
+   *
+   * It used to be a field of the accent colour. Lime at that size stops being
+   * a signal and becomes a wall, so the boldest surface on the site is now the
+   * achromatic one and the signal stays a mark.
+   *
+   * Reserved for a single element per page.
+   */
+  .qh-plate {
+    background-color: var(--qh-plate);
+    color: var(--qh-plate-ink);
+  }
+
+  /* Mixed off the plate's own ink rather than hardcoded, because the plate
+     flips polarity with the theme and a literal dark grey here would have been
+     dark-on-dark in daylight. */
+  .qh-plate .qh-mono,
+  .qh-plate .qh-mono-plain {
+    color: color-mix(in oklab, var(--qh-plate-ink) 64%, transparent);
   }
 
   .qh-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    font-size: 0.9375rem;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1;
-    padding: 0.8125rem 1.25rem;
-    border-radius: var(--qh-radius-pill);
-    background-color: var(--qh-card);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    padding: 0.9375rem 1.375rem;
+    border-radius: var(--qh-radius);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--qh-control-line);
     color: var(--qh-ink);
-    box-shadow: var(--qh-shadow-sm);
     cursor: pointer;
     transition:
       background-color var(--qh-dur-fast) var(--qh-ease),
-      color var(--qh-dur-fast) var(--qh-ease),
       box-shadow var(--qh-dur-fast) var(--qh-ease),
-      transform var(--qh-dur-fast) var(--qh-ease);
+      color var(--qh-dur-fast) var(--qh-ease);
   }
 
   .qh-btn:hover {
-    box-shadow: var(--qh-shadow);
-    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px var(--qh-ink);
+    background-color: var(--qh-stage);
   }
 
   .qh-btn:active {
-    transform: translateY(0);
-    transition-duration: 60ms;
+    background-color: var(--qh-raised);
+  }
+
+  .qh-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: inset 0 0 0 1px var(--qh-line);
   }
 
   .qh-btn-primary {
     background-color: var(--qh-accent);
+    box-shadow: none;
     color: var(--qh-accent-ink);
   }
 
   .qh-btn-primary:hover {
-    background-color: var(--qh-accent-hover);
+    background-color: var(--qh-ink);
+    box-shadow: none;
+    color: var(--qh-ground);
+  }
+
+  .qh-btn-primary:active {
+    background-color: var(--qh-accent-dim);
+    color: var(--qh-accent-ink);
+  }
+
+  /*
+   * Theme-conditional content, used by the header's theme control to name the
+   * theme it switches to.
+   *
+   * This is CSS rather than a Vue conditional on purpose. The markup is
+   * prerendered, so a JS-driven label would either render blank until hydration
+   * or render the wrong word and correct itself a beat later, on a control
+   * whose entire job is to tell you what it does. Letting the same media query
+   * that picks the palette also pick the word means the button is correct in
+   * the first paint of a cold, cache-empty, not-yet-hydrated page.
+   */
+  .qh-only-light {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) .qh-only-light {
+      display: contents;
+    }
+
+    :root:not([data-theme='dark']) .qh-only-dark {
+      display: none;
+    }
+  }
+
+  :root[data-theme='light'] .qh-only-light {
+    display: inline;
+  }
+
+  :root[data-theme='light'] .qh-only-dark {
+    display: none;
   }
 
   .qh-btn-quiet {
-    background-color: transparent;
     box-shadow: none;
     color: var(--qh-muted);
+    padding-inline: 0.75rem;
   }
 
   .qh-btn-quiet:hover {
-    background-color: var(--qh-sunken);
     box-shadow: none;
+    background-color: var(--qh-stage);
     color: var(--qh-ink);
-    transform: none;
   }
 
-  /* Link with an underline that draws in. Kept from the old design: it was one
-     of the few interactions that already felt good. */
+  /*
+   * The only chip left on the site. The old design put every year, kind, tag,
+   * stack entry, skill and focus area in an identical grey capsule, which made
+   * the capsule the design. Status is the one piece of metadata that genuinely
+   * needs marking rather than stating, so it is the one that keeps a border.
+   */
+  .qh-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    padding: 0.375rem 0.5625rem;
+    border-radius: var(--qh-radius);
+    box-shadow: inset 0 0 0 1px var(--qh-line-strong);
+    color: var(--qh-muted);
+    white-space: nowrap;
+  }
+
+  .qh-status::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: currentColor;
+  }
+
+  /* Active work is the thing the accent exists to point at. */
+  .qh-status-active {
+    box-shadow: inset 0 0 0 1px var(--qh-accent-ring);
+    color: var(--qh-accent);
+  }
+
+  /*
+   * Not started yet. It borrows the signal, because an announced-but-unbuilt
+   * project is the other thing on the site worth pointing at — but the ring is
+   * dashed and the dot is hollow, so it never reads as the same state as work
+   * that is genuinely moving. The rule is: solid means it exists.
+   */
+  .qh-status-upcoming {
+    box-shadow: none;
+    outline: 1px dashed var(--qh-accent-ring);
+    outline-offset: -1px;
+    color: var(--qh-accent);
+  }
+
+  .qh-status-upcoming::before {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  /*
+   * Metadata set as text rather than as a capsule, slash-separated.
+   *
+   * The separator trails its item rather than leading the next one. That looks
+   * like a detail and is not: with a leading separator, a list that wraps
+   * starts its second line with a stray "/", which reads as a typo. Trailing
+   * leaves the slash at the end of the line above, where a reader expects a
+   * continuation mark.
+   */
+  .qh-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+  }
+
+  /*
+   * Tag lists drop out of uppercase, even though they are set in the same mono
+   * voice as every other label.
+   *
+   * The caps treatment works for a label because a label is one or two short
+   * words — NOW, WORK, 2026, COMPLETED — where the reader is matching a shape
+   * they already know. Tags are not that: "Applied machine learning",
+   * "Distributed systems", "Fleet management". Uppercase strips the ascenders
+   * and descenders that make a long phrase recognisable at a glance, so a
+   * three-word tag in tracked caps is read letter by letter. That is where the
+   * label system was costing the most and buying the least.
+   *
+   * They stay mono, so they still read as metadata rather than as prose.
+   */
+  .qh-tags.qh-mono {
+    text-transform: none;
+    letter-spacing: 0.005em;
+  }
+
+  /* The separator was set in --qh-line-strong, a token meant for 1px rules; at
+     1.6:1 it was a slash you could not see between two labels you now can. */
+  .qh-tags > *:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.75rem;
+    color: var(--qh-control-line);
+  }
+
+  /*
+   * A link, marked as one before you touch it.
+   *
+   * This class used to draw its underline only on hover — `background-size: 0
+   * 1px` at rest, wiping to full width on `:hover`. That is a nice gesture and
+   * it was the wrong default: a link with no underline, no colour of its own
+   * and no weight of its own is not distinguishable from the sentence around
+   * it, so every inline destination on the site was invisible until the
+   * pointer happened to cross it. On touch, where there is no hover at all, it
+   * was never visible.
+   *
+   * Two layers now. The bottom one is a vermilion hairline that is always
+   * there: it is the only place the signal colour is spent on something purely
+   * navigational, and that is the point — the one hue on the site means "you
+   * can act on this". The top one is the original wipe, kept, but it now
+   * arrives as a 2px bar in the text's own colour on top of the hairline, so
+   * hover is a change in weight rather than the difference between a mark and
+   * no mark.
+   */
   .qh-link {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(var(--qh-accent), var(--qh-accent));
+    background-position:
+      0 100%,
+      0 100%;
     background-repeat: no-repeat;
-    background-size: 0 1.5px;
+    background-size:
+      0 2px,
+      100% 1px;
     transition: background-size var(--qh-dur) var(--qh-ease);
-    padding-bottom: 1px;
+    padding-bottom: 3px;
   }
 
   .qh-link:hover,
   .qh-link:focus-visible {
-    background-size: 100% 1.5px;
+    background-size:
+      100% 2px,
+      100% 1px;
   }
 
+  /* On the inverted plate the signal has no contrast to spend, so the resting
+     hairline is mixed off the plate's own ink instead. */
+  .qh-plate .qh-link {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(
+        color-mix(in oklab, var(--qh-plate-ink) 45%, transparent),
+        color-mix(in oklab, var(--qh-plate-ink) 45%, transparent)
+      );
+  }
+
+  /*
+   * Nav. The current page is marked by the accent rule under it, which is the
+   * same device the log rows use for "you are touching this". Marking place
+   * and marking focus with one gesture is cheaper to learn than two.
+   */
   .qh-nav-link {
     position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     font-weight: 600;
-    font-size: 0.9375rem;
-    padding: 0.5rem 0.875rem;
-    border-radius: var(--qh-radius-pill);
-    transition:
-      background-color var(--qh-dur-fast) var(--qh-ease),
-      color var(--qh-dur-fast) var(--qh-ease);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+    color: var(--qh-muted);
+    transition: color var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  /* 2px, not 1px. The nav rule is the site's answer to "where am I", and a
+     single hairline under 13px caps is easy to lose against the header's own
+     bottom border a few pixels below it. */
+  .qh-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--qh-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--qh-dur) var(--qh-ease);
   }
 
   .qh-nav-link:hover {
-    background-color: var(--qh-sunken);
+    color: var(--qh-ink);
+  }
+
+  .qh-nav-link:hover::after {
+    transform: scaleX(1);
   }
 
   .qh-nav-link[aria-current='page'] {
-    background-color: var(--qh-accent-soft);
-    color: var(--qh-accent);
+    color: var(--qh-ink);
+  }
+
+  .qh-nav-link[aria-current='page']::after {
+    transform: scaleX(1);
   }
 }
 
@@ -370,43 +1043,66 @@
 @layer components {
   .qh-prose {
     font-size: 1.0625rem;
-    line-height: 1.75;
-    color: var(--qh-ink);
-    max-width: 66ch;
+    line-height: 1.7;
+    color: var(--qh-muted);
+    max-width: 68ch;
   }
 
   .qh-prose > * + * {
-    margin-top: 1.25em;
+    margin-top: 1.3em;
   }
 
   .qh-prose h2 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
     line-height: 1.25;
-    margin-top: 2.25em;
+    letter-spacing: -0.02em;
+    color: var(--qh-ink);
+    margin-top: 2.5em;
+    padding-top: 1.25em;
+    border-top: 1px solid var(--qh-line);
   }
 
   .qh-prose h3 {
-    font-size: 1.125rem;
-    margin-top: 1.85em;
-  }
-
-  .qh-prose p,
-  .qh-prose li {
-    color: var(--qh-muted);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--qh-ink);
+    margin-top: 2em;
   }
 
   .qh-prose strong {
     color: var(--qh-ink);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .qh-prose a {
-    color: var(--qh-accent);
+    color: var(--qh-ink);
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--qh-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition:
+      color var(--qh-dur-fast) var(--qh-ease),
+      text-decoration-color var(--qh-dur-fast) var(--qh-ease);
   }
 
+  .qh-prose a:hover {
+    color: var(--qh-accent);
+  }
+
+  /*
+   * Nuxt Content wraps every heading in its own anchor link, which the rule
+   * above was underlining in accent — so every h2 in a body of prose arrived
+   * looking like a link to somewhere else. The anchor stays (it is what makes
+   * a heading addressable); it just stops advertising itself.
+   */
+  .qh-prose :is(h1, h2, h3, h4, h5, h6) a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* List markers are set in the mono voice, so a bulleted list reads as part
+     of the same metadata system as everything else. */
   .qh-prose ul {
     list-style: none;
     padding-left: 0;
@@ -414,52 +1110,65 @@
 
   .qh-prose ul > li {
     position: relative;
-    padding-left: 1.5rem;
+    padding-left: 1.625rem;
   }
 
   .qh-prose ul > li::before {
     content: '';
     position: absolute;
-    left: 0.25rem;
-    top: 0.7em;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    border-radius: 999px;
+    left: 0;
+    top: 0.72em;
+    width: 0.6875rem;
+    height: 1px;
     background-color: var(--qh-accent);
   }
 
   .qh-prose ol {
-    list-style: decimal;
-    padding-left: 1.25rem;
+    list-style: none;
+    counter-reset: qh-ol;
+    padding-left: 0;
+  }
+
+  .qh-prose ol > li {
+    position: relative;
+    counter-increment: qh-ol;
+    padding-left: 2.25rem;
+  }
+
+  .qh-prose ol > li::before {
+    content: counter(qh-ol, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--qh-accent);
   }
 
   .qh-prose li + li {
-    margin-top: 0.5em;
+    margin-top: 0.55em;
   }
 
   .qh-prose blockquote {
-    border-left: 3px solid var(--qh-accent);
-    border-radius: 0 var(--qh-radius-sm) var(--qh-radius-sm) 0;
-    background-color: var(--qh-accent-soft);
-    padding: 1rem 1.25rem;
-  }
-
-  .qh-prose blockquote p {
-    color: var(--qh-accent);
+    border-left: 1px solid var(--qh-accent);
+    padding-left: 1.5rem;
+    color: var(--qh-ink);
+    font-size: 1.125rem;
   }
 
   .qh-prose code {
     font-family: var(--font-mono);
     font-size: 0.85em;
     background-color: var(--qh-sunken);
-    border-radius: var(--qh-radius-sm);
+    border-radius: var(--qh-radius);
     padding: 0.15em 0.4em;
     color: var(--qh-ink);
   }
 
   .qh-prose pre {
     font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     line-height: 1.7;
     background-color: var(--qh-sunken) !important;
     border-radius: var(--qh-radius);
@@ -471,6 +1180,26 @@
     background: transparent;
     padding: 0;
     font-size: inherit;
+  }
+
+  /*
+   * Shiki's dual-theme output. The dark theme is inlined on each token as a
+   * literal colour and the light one rides along as `--shiki-light`, so the
+   * light theme is the case that needs swapping in. Backgrounds are not
+   * swapped: `pre` is pinned to the site's own sunken tone above, in both
+   * themes, so a code block belongs to this page rather than to the theme it
+   * was highlighted with.
+   */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) .qh-prose .shiki,
+    :root:not([data-theme='dark']) .qh-prose .shiki span {
+      color: var(--shiki-light, inherit);
+    }
+  }
+
+  :root[data-theme='light'] .qh-prose .shiki,
+  :root[data-theme='light'] .qh-prose .shiki span {
+    color: var(--shiki-light, inherit);
   }
 
   .qh-prose img {
@@ -494,119 +1223,111 @@
   }
 
   .qh-prose th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
     text-align: left;
-    font-weight: 700;
-    color: var(--qh-ink);
-    padding: 0.625rem 0.75rem 0.625rem 0;
+    color: var(--qh-muted);
+    padding: 0.625rem 1rem 0.625rem 0;
     border-bottom: 1px solid var(--qh-line-strong);
   }
 
   .qh-prose td {
-    padding: 0.625rem 0.75rem 0.625rem 0;
+    padding: 0.75rem 1rem 0.75rem 0;
     border-bottom: 1px solid var(--qh-line);
-    color: var(--qh-muted);
   }
 }
 
 /* ---------------------------------------------------------------------------
    Motion
 
-   Two rules that must survive any edit here:
+   There is deliberately very little. The previous design faded and rose every
+   section, every card and every CV block into view on scroll, which is the
+   most recognisable generated-site gesture there is; the page announced itself
+   the same way eleven times before you had read any of it.
 
-   1. Reveal hides content, so the hidden state is scoped to `.js`, added by a
-      synchronous inline script. No script means nothing is ever hidden.
-   2. Reduced motion and print both reset elements to VISIBLE. Merely disabling
-      the transition would strand them at opacity 0 permanently.
+   What is left: one staggered entrance per masthead, and the row wipe.
+
+   The entrance is a pure CSS animation on page load, not a scroll observer.
+   That distinction matters more than it looks: the old system set content to
+   opacity 0 and waited for JavaScript to reveal it, which meant a masthead —
+   the entire first screen — was invisible until an IntersectionObserver fired.
+   It needed an inline script to mark the document as scripted, and a 2.5s
+   failsafe timer in case the bundle never arrived. An animation needs none of
+   that. It cannot strand content, because nothing is waiting to un-hide it.
+
+   `backwards` fill holds the opening frame during the stagger delay, so a
+   child does not flash in before its turn.
 --------------------------------------------------------------------------- */
 
 @layer components {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(14px);
-    will-change: opacity, transform;
+  @keyframes qh-enter {
+    from {
+      opacity: 0;
+    }
   }
 
-  .js [data-reveal='fade'] {
-    transform: none;
+  .qh-enter > * {
+    animation: qh-enter 460ms var(--qh-ease) backwards;
   }
 
-  .js [data-reveal='scale'] {
-    transform: translateY(14px) scale(0.985);
+  .qh-enter > *:nth-child(1) {
+    animation-delay: 0ms;
   }
-
-  .js [data-reveal].is-revealed {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--qh-dur-slow) var(--qh-ease),
-      transform var(--qh-dur-slow) var(--qh-ease);
-    transition-delay: var(--reveal-delay, 0ms);
+  .qh-enter > *:nth-child(2) {
+    animation-delay: 55ms;
   }
-
-  .js [data-reveal].is-revealed.reveal-done {
-    will-change: auto;
+  .qh-enter > *:nth-child(3) {
+    animation-delay: 110ms;
   }
-
-  .qh-pill:hover {
-    transform: translateY(-1px);
+  .qh-enter > *:nth-child(4) {
+    animation-delay: 165ms;
   }
-
-  /* Arrow that slides on card hover. */
-  .qh-arrow {
-    transition: transform var(--qh-dur) var(--qh-ease);
+  .qh-enter > *:nth-child(5) {
+    animation-delay: 220ms;
   }
-
-  .group:hover .qh-arrow {
-    transform: translateX(4px);
+  .qh-enter > *:nth-child(n + 6) {
+    animation-delay: 260ms;
   }
 }
 
 .page-enter-active {
-  transition:
-    opacity 260ms var(--qh-ease),
-    transform 260ms var(--qh-ease);
+  transition: opacity 180ms var(--qh-ease);
 }
 
 .page-leave-active {
-  transition:
-    opacity 120ms var(--qh-ease),
-    transform 120ms var(--qh-ease);
+  transition: opacity 90ms var(--qh-ease);
 }
 
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
+.page-enter-from,
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-reveal].is-revealed {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  /* The base layer already collapses animation-duration; the delay has to go
+     too, or a staggered child stays at its opening frame for a quarter second
+     with nothing animating it in. */
+  .qh-enter > * {
+    animation-delay: 0ms !important;
   }
 
-  .qh-btn:hover,
-  .qh-btn:active,
-  .qh-pill:hover,
-  a.qh-card:hover {
-    transform: none !important;
+  .qh-row::before,
+  .qh-nav-link::after {
+    transition: none !important;
   }
 
   .page-enter-from,
   .page-leave-to {
     opacity: 1;
-    transform: none;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Print. CV pages render to A4 straight from the browser.
+   Print. CV pages render to A4 straight from the browser, so the dark stage
+   inverts completely: black on white, no grain, no rules-as-decoration.
 --------------------------------------------------------------------------- */
 
 @media print {
@@ -615,18 +1336,35 @@
     margin: 14mm 15mm;
   }
 
-  :root {
-    --qh-canvas: #ffffff;
-    --qh-card: #ffffff;
+  /*
+   * Paper is neither theme, so every token is pinned to a literal here rather
+   * than left to resolve through light-dark(). The attribute selectors are
+   * listed alongside :root because a reader who has chosen dark carries
+   * `[data-theme='dark']` into the print stylesheet, and that selector outranks
+   * a bare `:root` — without them, one explicit choice on screen would decide
+   * what comes out of the printer.
+   */
+  :root,
+  :root[data-theme='light'],
+  :root[data-theme='dark'] {
+    --qh-ground: #ffffff;
+    --qh-stage: #ffffff;
+    --qh-raised: #ffffff;
     --qh-sunken: #ffffff;
     --qh-ink: #000000;
     --qh-muted: #2a2a2a;
     --qh-faint: #555555;
     --qh-line: #cccccc;
+    --qh-line-strong: #999999;
+    --qh-control-line: #999999;
     --qh-accent: #000000;
-    --qh-shadow-sm: none;
-    --qh-shadow: none;
-    --qh-shadow-lg: none;
+    --qh-accent-dim: #000000;
+    --qh-accent-ink: #ffffff;
+    --qh-accent-wash: transparent;
+    --qh-accent-ring: #999999;
+    --qh-plate: #ffffff;
+    --qh-plate-ink: #000000;
+    color-scheme: light;
   }
 
   html,
@@ -637,31 +1375,50 @@
     line-height: 1.45;
   }
 
+  /* The grain is a screen effect and would print as a grey wash. */
+  body::after {
+    display: none !important;
+  }
+
   .print\:hidden,
   [data-print='hide'] {
     display: none !important;
   }
 
-  /* Anything below the fold was never observed by the reveal observer, so it
-     is still at opacity 0. Without this the back half of a CV prints blank. */
-  [data-reveal],
-  .js [data-reveal],
-  .js [data-reveal].is-revealed {
+  /* Belt and braces. The load animation has long finished by the time a print
+     is requested, but a CV printing blank below the fold is exactly the failure
+     the old scroll-reveal produced, and it is worth making impossible. */
+  .qh-enter > * {
+    animation: none !important;
     opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 
-  .qh-card {
-    box-shadow: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
+  .qh-plate {
     background: #fff !important;
+    color: #000 !important;
   }
 
-  .qh-container {
+  .qh-row {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .qh-row::before {
+    display: none !important;
+  }
+
+  .qh-shell {
     max-width: none;
     padding-inline: 0;
+  }
+
+  .qh-status {
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .qh-status::before {
+    display: none !important;
   }
 
   a {

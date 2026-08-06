@@ -1,23 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <!--
-    Lettermark, not a monogram. The QH symbol was retired along with the logo
-    mark; this is the wordmark's own letterforms cropped to a tab icon.
+    The wordmark cropped to a tab icon: the accent bar and the letters, on the
+    site's own ground.
 
-    Filled tile rather than transparent letters: a favicon has to hold up on
-    both a light and a dark browser chrome, and a solid ground is the only way
-    to guarantee that without depending on prefers-color-scheme support inside
-    an SVG icon.
+    Filled tile rather than transparent letters, because a favicon has to hold
+    up on both a light and a dark browser chrome and a solid ground is the only
+    way to guarantee that without depending on prefers-color-scheme support
+    inside an SVG icon. Square rather than rounded, matching the 2px radius the
+    rest of the site uses.
   -->
-  <rect width="32" height="32" rx="7" fill="#14509a" />
+  <rect width="32" height="32" fill="#0a0b0d" />
+  <rect x="4" y="9" width="3" height="14" fill="#ff5c33" />
   <text
-    x="16"
-    y="16"
-    fill="#ffffff"
-    font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-    font-size="15"
-    font-weight="800"
-    letter-spacing="-0.8"
-    text-anchor="middle"
+    x="11"
+    y="16.5"
+    fill="#f2f4f6"
+    font-family="'Archivo', ui-sans-serif, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="14"
+    font-weight="600"
+    letter-spacing="-0.9"
     dominant-baseline="central"
   >QH</text>
 </svg>

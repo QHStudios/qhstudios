@@ -1,4 +1,13 @@
 <script setup lang="ts">
+/**
+ * Page masthead. The eyebrow used to be a filled pill above the title — the
+ * stock ornament that announces nothing. It is now set in the site's mono
+ * voice, which is where every other label lives, and the rule underneath does
+ * the separating that the pill's background was standing in for.
+ *
+ * `.qh-enter` staggers the direct children in on load. It is a CSS animation,
+ * not a scroll observer, so the masthead is never hidden waiting for JS.
+ */
 defineProps<{
   eyebrow?: string
   title: string
@@ -8,26 +17,23 @@ defineProps<{
 </script>
 
 <template>
-  <header class="qh-container pt-10 pb-14 md:pt-16 md:pb-20">
-    <p v-if="eyebrow" v-reveal="0" class="qh-pill qh-pill-accent">{{ eyebrow }}</p>
+  <div>
+    <header class="qh-shell qh-enter pt-14 pb-14 md:pt-20 md:pb-20">
+      <p v-if="eyebrow" class="qh-mono">{{ eyebrow }}</p>
 
-    <h1
-      v-reveal="1"
-      class="mt-6 max-w-4xl text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em]"
-    >
-      {{ title }}
-    </h1>
+      <h1 class="qh-display mt-6 max-w-4xl text-[clamp(2.25rem,5.6vw,3.75rem)]">
+        {{ title }}
+      </h1>
 
-    <p
-      v-if="lead"
-      v-reveal="2"
-      class="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty"
-    >
-      {{ lead }}
-    </p>
+      <p v-if="lead" class="qh-lede mt-7 text-muted">
+        {{ lead }}
+      </p>
 
-    <p v-if="meta" v-reveal="3" class="mt-6 qh-label">{{ meta }}</p>
+      <p v-if="meta" class="qh-mono mt-8">{{ meta }}</p>
 
-    <slot />
-  </header>
+      <slot />
+    </header>
+
+    <hr class="qh-rule qh-rule-strong" />
+  </div>
 </template>

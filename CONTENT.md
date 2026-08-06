@@ -272,12 +272,14 @@ re-check contrast ratios if you do.
 
 ## Before going live
 
-- [ ] Replace the remaining placeholders: `grep -rn PLACEHOLDER content/`
-- [ ] Fill in real employment history in both CVs, or delete those entries
+- [ ] Add Rasmus's earlier employment history to `content/people/rasmus.md`, or
+      leave the Experience section as the QH Studios entry alone
+- [ ] Decide what the `untitled-game` entry should say, and flip `page: true`
+      once there is a write-up behind it
 - [ ] Replace `Placeholder University` with the real institution
 - [ ] Fill in real social URLs in `app/app.config.ts`
 - [ ] Add a `pdf:` link to the EICS paper once there is one to share
 - [ ] When EICS 2027 responds, update `status:` on the paper (accepted turns the
       Google Scholar citation tags back on)
-- [ ] Confirm `hello@qhstudios.dk` is a real mailbox
+- [ ] Confirm `hi@qhstudios.dk` is a real mailbox
 - [ ] Run `npm run generate` once locally and check for schema errors

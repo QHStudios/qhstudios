@@ -17,17 +17,18 @@ useSeoMeta({
   <div class="flex min-h-screen flex-col">
     <AppHeader />
 
-    <main class="qh-container flex flex-1 items-center py-20">
+    <main class="qh-shell flex flex-1 items-center py-20">
       <div class="w-full max-w-2xl">
-        <p class="qh-pill qh-pill-accent">Error {{ error?.statusCode ?? 500 }}</p>
+        <div class="flex items-center gap-4">
+          <span aria-hidden="true" class="h-px w-10 bg-accent" />
+          <p class="qh-mono">Error {{ error?.statusCode ?? 500 }}</p>
+        </div>
 
-        <h1
-          class="mt-7 text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.03] font-extrabold tracking-[-0.03em]"
-        >
+        <h1 class="qh-display mt-8 text-[clamp(2.25rem,5.6vw,3.75rem)]">
           {{ is404 ? 'We cannot find that page.' : 'Something broke on our end.' }}
         </h1>
 
-        <p class="mt-6 text-lg leading-relaxed text-muted">
+        <p class="qh-lede mt-7 text-muted">
           {{
             is404
               ? 'The link may be out of date, or the page may have moved. Try one of these instead.'
@@ -35,7 +36,7 @@ useSeoMeta({
           }}
         </p>
 
-        <div class="mt-9 flex flex-wrap gap-3">
+        <div class="mt-11 flex flex-wrap gap-3">
           <button type="button" class="qh-btn qh-btn-primary" @click="clearError({ redirect: '/' })">
             Back to home
           </button>
