@@ -1,25 +1,27 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   Design tokens — "cold room, one hot signal"
+   Design tokens — "warm room, one hot signal"
 
-   The site is a workshop with a build log in it, lit two ways: a dark stage
-   after hours, and the same room in daylight. Two engineers who write systems
+   The site is a workshop with a build log in it, lit two ways: daylight on the
+   bench, and the same room after hours. Two engineers who write systems
    software and are starting on a game should look like the room the work
    happens in, not like a landing page for a product that does not exist yet.
 
    Five decisions hold the palette together:
 
-   1. The neutrals are near-grey with only a trace of cold in them, and they are
-      the only greys on the site. Nothing is tinted toward the signal, so the
-      structure never competes with the mark.
-   2. The signal is a vermilion, and it is the one warm thing anywhere in the
-      system. It replaced a sage lime that sat at roughly half saturation: a
-      muted signal on muted neutrals is two quiet things, and the page read as
-      washed rather than as calm. Saturation is what makes a mark legible as a
-      mark, so this one is fully saturated and used on almost nothing — a 2px
-      bar, an index numeral, an active status, an underline under the pointer.
-      The severity is in how little of it there is, not in how quiet it is.
+   1. The neutrals carry a few degrees of warmth and they are the only greys on
+      the site. This is a reversal: they used to be tinted cold, on the theory
+      that a cold structure keeps out of the signal's way. It did, and the room
+      came out unfriendly — the whole page read as an instrument panel at night.
+      Warm greys sit closer to the vermilion in hue without ever competing with
+      it for saturation, so the structure now reads as lit rather than as
+      switched off.
+   2. The signal is a vermilion, and it is still the only saturated thing in the
+      system. Saturation is what makes a mark legible as a mark, so this one is
+      fully saturated and used on almost nothing — a 2px bar, an index numeral,
+      an active status, an underline under the pointer. The severity is in how
+      little of it there is, not in how quiet it is.
    3. No grey-on-grey text, in either theme, at any size. Every ink role is
       measured against the surface it sits on. Body copy clears 9:1, and even
       the faintest metadata tone clears 6:1 — because the metadata here is set
@@ -41,43 +43,50 @@
 
 :root {
   /*
-   * Every colour below reads light-dark(LIGHT, DARK). The dark values are the
-   * studio's default; the light ones are daylight on the same room, not an
-   * inversion of it — the light ground is a cool paper rather than white, and
-   * the signal darkens to an olive so it can still carry text on it.
+   * Every colour below reads light-dark(LIGHT, DARK). Daylight is the studio's
+   * default now; the dark values are the same room after hours, not an
+   * inversion of it.
+   *
+   * Both ends moved inward. The light ground was a cool paper and is now a warm
+   * one; the dark ground was #0a0b0d, which is within a hair of black, and is
+   * now a charcoal you can see the tone of. Near-black is not the same as dark:
+   * it reads as an absence of light rather than as a low light, and everything
+   * laid on it looks like it is floating in a void. A ground with a value has
+   * things sitting ON it.
    */
 
   /* Ground. */
-  --qh-ground: light-dark(#f6f7f8, #0a0b0d);
-  --qh-stage: light-dark(#edeef0, #101215); /* one step off the ground */
-  --qh-raised: light-dark(#e4e6e9, #17191d); /* two steps off */
-  --qh-sunken: light-dark(#ebedee, #060708); /* recessed, for code and wells */
+  --qh-ground: light-dark(#faf9f7, #1c1b19);
+  --qh-stage: light-dark(#f2f0ec, #24221f); /* one step off the ground */
+  --qh-raised: light-dark(#eae7e2, #2d2a27); /* two steps off */
+  --qh-sunken: light-dark(#f1efeb, #141312); /* recessed, for code and wells */
 
   /*
-   * Ink. Contrast is measured against --qh-ground, in both themes.
+   * Ink. Contrast is measured against --qh-ground, in both themes, and every
+   * ratio below was recomputed after the grounds moved — a palette that lifts
+   * its background and keeps its old ink is a palette that quietly lost a third
+   * of its contrast.
    *
-   * The whole ramp moved up a step. The old --qh-faint sat at 4.8:1 in
+   * The rule that set the ramp still holds: --qh-faint used to sit at 4.8:1 in
    * daylight, which passes AA and still looked dull, because AA is specified
-   * for normal-weight lowercase text and this token's actual job is 12px
-   * uppercase mono with 0.09em of tracking — the one setting where a reader
-   * decodes letters instead of recognising word shapes. A tone that is merely
-   * legal there is not legible. Every label on the site now sits on --qh-muted
-   * at 9:1+, and --qh-faint is what is left for text that genuinely recedes.
+   * for normal-weight lowercase text and this token's actual job is small
+   * uppercase mono — the one setting where a reader decodes letters instead of
+   * recognising word shapes. A tone that is merely legal there is not legible.
    */
-  --qh-ink: light-dark(#101216, #f2f4f6); /* 17.5:1 / 17.9:1 */
-  --qh-muted: light-dark(#3c424a, #ced3d8); /*  9.5:1 / 13.1:1 — body and labels */
-  --qh-faint: light-dark(#565d66, #a4abb2); /*  6.2:1 /  8.5:1 — recedes on purpose */
+  --qh-ink: light-dark(#1a1713, #f4f2ee); /* 17.0:1 / 15.4:1 */
+  --qh-muted: light-dark(#454039, #cdc7bd); /*  9.8:1 / 10.2:1 — body and labels */
+  --qh-faint: light-dark(#625c52, #a49c90); /*  6.3:1 /  6.3:1 — recedes on purpose */
 
   /* Rules. Tonal, and meant to be seen: the grid is the layout here, so a
      hairline that disappears would take the structure with it. */
-  --qh-line: light-dark(#dfe1e4, #1f2228);
-  --qh-line-strong: light-dark(#c2c6cb, #32363d);
+  --qh-line: light-dark(#e6e2db, #2b2926);
+  --qh-line-strong: light-dark(#cbc5bb, #3e3b36);
 
   /* The boundary of an interactive control, which is a different job from a
      rule: a rule can whisper, a button's edge has to clear 3:1 to be findable
      without reading the label. Buttons used to borrow --qh-line-strong, which
-     sits at 1.6:1 and is correct for a hairline and wrong for a control. */
-  --qh-control-line: light-dark(#7c828a, #5e666f); /* 3.6:1 / 3.4:1 */
+     sits near 1.6:1 and is correct for a hairline and wrong for a control. */
+  --qh-control-line: light-dark(#8a8378, #767065); /* 3.6:1 / 3.5:1 */
 
   /*
    * Signal. Exactly one, and it carries meaning rather than decoration: it
@@ -90,13 +99,15 @@
    * 2px wide without the colour ever needing to occupy area.
    *
    * The daylight value is a much deeper burn than a naive tint would be. A hot
-   * orange that looks right on near-black measures around 2:1 on cool paper,
-   * and this token has to carry 12px numerals in both themes, not just fill
-   * shapes.
+   * orange that looks right on a dark ground measures around 2:1 on paper, and
+   * this token has to carry 13px numerals in both themes, not just fill shapes.
+   * It is tempting to brighten it now that the room is brighter; it cannot be
+   * brightened, because the ratios below are what let it be used on text at
+   * all.
    */
-  --qh-accent: light-dark(#c0300b, #ff5c33); /* 5.3:1 / 6.4:1 on ground */
-  --qh-accent-dim: light-dark(#9c2708, #e04620);
-  --qh-accent-ink: light-dark(#ffffff, #0a0b0d); /* 5.7:1 / 6.4:1 on accent */
+  --qh-accent: light-dark(#c0300b, #ff5c33); /* 5.4:1 / 5.6:1 on ground */
+  --qh-accent-dim: light-dark(#9c2708, #ff7a56);
+  --qh-accent-ink: light-dark(#ffffff, #1c1b19); /* 5.7:1 / 5.6:1 on accent */
   --qh-accent-wash: light-dark(rgb(192 48 11 / 0.08), rgb(255 92 51 / 0.12));
   --qh-accent-ring: light-dark(rgb(192 48 11 / 0.55), rgb(255 92 51 / 0.5));
 
@@ -105,8 +116,8 @@
      large filled surface, and it is deliberately achromatic rather than
      accent-coloured: a full field of the signal colour would spend the whole
      signal budget on a single decorative rectangle. */
-  --qh-plate: light-dark(#101216, #e8eaec);
-  --qh-plate-ink: light-dark(#f6f7f8, #0a0b0d);
+  --qh-plate: light-dark(#1f1d1a, #eeebe5);
+  --qh-plate-ink: light-dark(#faf9f7, #1c1b19);
 
   --qh-selection: light-dark(rgb(192 48 11 / 0.22), rgb(255 92 51 / 0.28));
 
@@ -129,16 +140,21 @@
   /*
    * The theme switch, and the only thing any of the rules below change.
    *
-   * Dark is the default, so a reader who has expressed no preference and a
-   * browser that reports none both land on the studio's own look.
+   * Daylight is the default. It used to be dark, which made the studio's own
+   * look the one a reader with no stated preference landed in, and that is the
+   * whole reason the site read as a cave to anyone arriving cold.
+   *
+   * The system preference still wins over this. Flipping the default is a
+   * decision about which room we show a visitor who has not said; it is not a
+   * licence to override someone who has.
    */
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* Follow the system, unless the reader has explicitly asked for dark. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    color-scheme: light;
+/* Follow the system, unless the reader has explicitly asked for daylight. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
   }
 }
 
@@ -154,6 +170,107 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 }
+
+/* ---------------------------------------------------------------------------
+   Accent palettes
+
+   The signal colour is swappable. `data-accent` on <html> selects one, set by
+   the control in the header and replayed before first paint by the same head
+   script that replays the theme; with no attribute the base :root above applies
+   and the site is vermilion.
+
+   Every accent is built to the same brief, which is what stops the picker from
+   being a way to break the design:
+
+   1. **The same weight in both rooms.** Each lands between 5.3:1 and 5.9:1 on
+      its own ground, matching the vermilion it replaces. The accent carries
+      text — index numerals, active statuses, the resting hairline under every
+      link — so this is a floor, not a preference. It is also a ceiling: an
+      accent measurably louder than the ink it sits beside stops marking what is
+      active and starts shouting over it.
+   2. **Light values are dark and dark values are light.** Each pair inverts
+      with the theme, so `--qh-accent-ink` can be white on paper and the ground
+      colour after hours, and a filled button works in both.
+   3. **`dim` moves away from the ground, not towards it.** On paper a pressed
+      button deepens; after hours it brightens. Going darker in the dark theme
+      was the original behaviour and it dropped the button's own label to
+      4.2:1 — under AA, on the one control that is a solid field of the signal.
+   4. **Nothing else is tinted.** The neutrals do not follow the accent. That is
+      the whole reason five hues can share one design: the structure is the same
+      structure in every one of them.
+
+   One caveat worth stating plainly: purple was explicitly ruled out in the
+   original palette notes, as the tell of a generated theme. It is here because
+   it was asked for, and it earns its place on the numbers above like the rest.
+
+   Each block is selected by `:root[data-accent]` *and* by a swatch carrying the
+   same value, so the picker's buttons paint themselves out of the very tokens
+   they set. Custom properties are inherited and an element's own declarations
+   beat what it inherits, so a swatch overrides `--qh-accent` for itself alone
+   and `background-color: var(--qh-accent)` is its own colour rather than the
+   page's. Without that the hex values would exist twice — once as the palette
+   and once as the buttons showing the palette — and the second copy would go
+   stale the first time one of them was tuned.
+--------------------------------------------------------------------------- */
+
+  /* A vermilion. The studio default: an instrument lamp, and the only
+     accent that predates the picker. */
+  :root[data-accent='vermilion'],
+  .qh-swatch[data-accent='vermilion'] {
+    --qh-accent: light-dark(#c0300b, #ff5c33);
+    --qh-accent-dim: light-dark(#9c2708, #ff7a56);
+    --qh-accent-ink: light-dark(#ffffff, #1c1b19);
+    --qh-accent-wash: light-dark(rgb(192 48 11 / 0.08), rgb(255 92 51 / 0.12));
+    --qh-accent-ring: light-dark(rgb(192 48 11 / 0.55), rgb(255 92 51 / 0.5));
+    --qh-selection: light-dark(rgb(192 48 11 / 0.22), rgb(255 92 51 / 0.28));
+  }
+
+  /* A deep green. The one that reads least like a warning and most like a
+     healthy status. 5.6:1 / 5.8:1 */
+  :root[data-accent='emerald'],
+  .qh-swatch[data-accent='emerald'] {
+    --qh-accent: light-dark(#0c7442, #25ab6e);
+    --qh-accent-dim: light-dark(#095c34, #45c489);
+    --qh-accent-ink: light-dark(#ffffff, #1c1b19);
+    --qh-accent-wash: light-dark(rgb(12 116 66 / 0.08), rgb(37 171 110 / 0.12));
+    --qh-accent-ring: light-dark(rgb(12 116 66 / 0.55), rgb(37 171 110 / 0.5));
+    --qh-selection: light-dark(rgb(12 116 66 / 0.22), rgb(37 171 110 / 0.28));
+  }
+
+  /* A blue. The coolest of the five, and the only one that competes with
+     nothing else on the page for hue. 5.8:1 / 5.8:1 */
+  :root[data-accent='azure'],
+  .qh-swatch[data-accent='azure'] {
+    --qh-accent: light-dark(#0f5dcd, #5596f5);
+    --qh-accent-dim: light-dark(#0b4aa6, #7fb0f8);
+    --qh-accent-ink: light-dark(#ffffff, #1c1b19);
+    --qh-accent-wash: light-dark(rgb(15 93 205 / 0.08), rgb(85 150 245 / 0.12));
+    --qh-accent-ring: light-dark(rgb(15 93 205 / 0.55), rgb(85 150 245 / 0.5));
+    --qh-selection: light-dark(rgb(15 93 205 / 0.22), rgb(85 150 245 / 0.28));
+  }
+
+  /* A purple. 5.9:1 / 5.3:1 */
+  :root[data-accent='violet'],
+  .qh-swatch[data-accent='violet'] {
+    --qh-accent: light-dark(#7a3ad4, #a377f5);
+    --qh-accent-dim: light-dark(#632bb0, #bb99f8);
+    --qh-accent-ink: light-dark(#ffffff, #1c1b19);
+    --qh-accent-wash: light-dark(rgb(122 58 212 / 0.08), rgb(163 119 245 / 0.12));
+    --qh-accent-ring: light-dark(rgb(122 58 212 / 0.55), rgb(163 119 245 / 0.5));
+    --qh-selection: light-dark(rgb(122 58 212 / 0.22), rgb(163 119 245 / 0.28));
+  }
+
+  /* A magenta-red. Close to the default in temperature, a long way from it in
+     hue. 5.5:1 / 5.7:1 */
+  :root[data-accent='rose'],
+  .qh-swatch[data-accent='rose'] {
+    --qh-accent: light-dark(#c01e61, #f75c96);
+    --qh-accent-dim: light-dark(#9d1850, #ff86b4);
+    --qh-accent-ink: light-dark(#ffffff, #1c1b19);
+    --qh-accent-wash: light-dark(rgb(192 30 97 / 0.08), rgb(247 92 150 / 0.12));
+    --qh-accent-ring: light-dark(rgb(192 30 97 / 0.55), rgb(247 92 150 / 0.5));
+    --qh-selection: light-dark(rgb(192 30 97 / 0.22), rgb(247 92 150 / 0.28));
+  }
 
 @theme inline {
   --color-ground: var(--qh-ground);
@@ -271,27 +388,30 @@
     inset: 0;
     z-index: 90;
     pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
+    opacity: 0.02;
+    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /*
    * The one thing a theme switch cannot carry, because a blend mode is not a
-   * colour. Overlay on a dark ground lifts the noise into visible grain; on a
-   * light ground it mostly blows out, so daylight multiplies instead and the
-   * texture reads as paper tooth rather than as sensor noise.
+   * colour. Multiply on paper reads as tooth in the stock; on a dark ground it
+   * only makes the dark darker, so the dark theme overlays instead and the
+   * noise lifts into visible grain.
+   *
+   * The base case is daylight now, matching the default polarity above — the
+   * pair of rules that follow are the override, not the norm.
    */
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme='dark']) body::after {
-      opacity: 0.022;
-      mix-blend-mode: multiply;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) body::after {
+      opacity: 0.03;
+      mix-blend-mode: overlay;
     }
   }
 
-  :root[data-theme='light'] body::after {
-    opacity: 0.022;
-    mix-blend-mode: multiply;
+  :root[data-theme='dark'] body::after {
+    opacity: 0.03;
+    mix-blend-mode: overlay;
   }
 
   ::selection {
@@ -497,7 +617,11 @@
   }
 
   /* The wipe. Scaled from the top rather than animated in height so it stays
-     on the compositor. */
+     on the compositor, and snappier than the rest of the motion on the site:
+     the bar is the acknowledgement that the pointer landed, and an
+     acknowledgement that takes a fifth of a second has already been too slow to
+     be one. Everything else in the gesture — the tint, the title, the picture —
+     arrives behind it at its own pace. */
   .qh-row::before {
     content: '';
     position: absolute;
@@ -508,7 +632,7 @@
     background-color: var(--qh-accent);
     transform: scaleY(0);
     transform-origin: top;
-    transition: transform var(--qh-dur) var(--qh-ease);
+    transition: transform 160ms var(--qh-ease);
   }
 
   @media (min-width: 768px) {
@@ -539,13 +663,25 @@
     text-wrap: balance;
   }
 
+  /*
+   * The title takes a step towards the accent bar under the pointer.
+   *
+   * 4px, and only the title — not the metadata, not the summary, not the row.
+   * The gesture has to be small enough that it never looks like the layout
+   * reflowed and large enough to feel like the row answered. Moving the whole
+   * row would do the second thing and fail the first: every rule on the page
+   * would shift at once and the log would look like it was sliding around.
+   */
   a.qh-row .qh-row-title {
-    transition: color var(--qh-dur-fast) var(--qh-ease);
+    transition:
+      color var(--qh-dur-fast) var(--qh-ease),
+      transform var(--qh-dur) var(--qh-ease);
   }
 
   a.qh-row:hover .qh-row-title,
   a.qh-row:focus-visible .qh-row-title {
     color: var(--qh-accent);
+    transform: translateX(4px);
   }
 
   /*
@@ -573,6 +709,304 @@
 
   .qh-row-open .qh-row-title {
     color: var(--qh-muted);
+  }
+
+  /*
+   * The row's picture.
+   *
+   * It sits inside the row's right edge and is masked away before it ever
+   * reaches the text. That is the whole idea: the image is not a thumbnail
+   * parked beside a title, it is the row's own ground getting denser towards
+   * the outside of the page, so a log with images in it is still a log rather
+   * than a grid of cards.
+   *
+   * It stops at the row's edge rather than bleeding past it the way the accent
+   * bar does on the left. The bar can bleed because it is 2px of a colour that
+   * belongs to no surface; the picture cannot, because the row paints a hover
+   * tint across its own box and anything hanging outside that box keeps its
+   * full weight while the ground beside it lifts — so the tint acquires a
+   * visible vertical seam exactly where the picture crosses it.
+   *
+   * Two mask layers, intersected. The horizontal one does the fade. The
+   * vertical one stops the picture butting into the hairline rules above and
+   * below, which is what makes it read as sunk into the row instead of laid
+   * on top of it.
+   *
+   * The picture keeps some of its own colour. It used to be fully desaturated,
+   * on the palette rule that the site has one hue and spends it on things that
+   * mean something — but a row of grey photographs turned out to be the single
+   * biggest reason the page read as severe, and the rule was never really about
+   * photographs. It is about UI: nothing in the chrome may borrow the signal.
+   * A photograph is not chrome. So it is held at half its saturation, which is
+   * enough to warm the row and nowhere near enough to compete with a fully
+   * saturated vermilion mark, and it comes most of the way back under the
+   * pointer, where colour arriving is the reward for reaching the row.
+   *
+   * `z-index: -1` against the row's own `isolation: isolate`: an absolutely
+   * positioned child otherwise paints above the in-flow text no matter what
+   * order it is written in. Isolating first is what keeps the negative index
+   * from dropping the image behind the page background entirely.
+   */
+  .qh-row-has-media {
+    isolation: isolate;
+    /* Sized off the viewport rather than off a percentage, because the same
+       number has to size the image and reserve room in a column of a different
+       width, and a percentage would resolve against a different box in each. */
+    --qh-media-w: clamp(17rem, 30vw, 34rem);
+  }
+
+  /*
+   * The narrow-screen form: in flow, full bleed, above the entry.
+   *
+   * This used to be `display: none`, on the argument that a phone has no room
+   * for a picture beside a title. That argument was right and the conclusion
+   * was wrong — the fix for no room beside the title is to stop putting it
+   * beside the title, not to throw the image away. Half the traffic never saw
+   * any of this.
+   *
+   * It keeps the vertical mask, so it still dissolves into the row at both
+   * edges rather than sitting in it as a rectangle, and it bleeds the full
+   * width of the viewport: on a phone the shell's 1.25rem gutter is the only
+   * thing between the image and the edge of the screen, and an image that stops
+   * just short of the edge looks like a mistake rather than a margin.
+   */
+  .qh-row-media {
+    display: block;
+    position: relative;
+    width: calc(100% + 2.5rem);
+    margin-inline: -1.25rem;
+    margin-bottom: 1.75rem;
+    aspect-ratio: 16 / 8;
+    overflow: hidden;
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+  }
+
+  /* A face needs more of the frame than a landscape does; 16:8 across a phone
+     leaves a portrait as a band through someone's eyes. */
+  .qh-row-media-face {
+    aspect-ratio: 4 / 3;
+  }
+
+  .qh-row-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.5) brightness(1.14);
+  }
+
+  /*
+   * Portraits crop from the top, at both sizes.
+   *
+   * A face sits high in its frame and every slot here is wider than it is
+   * tall, so a centred crop takes a band across the chin. This is the one
+   * number in the imagery system tuned against a specific photograph rather
+   * than derived, and a portrait framed very differently may want it moved.
+   */
+  .qh-row-media-face img {
+    object-position: 50% 26%;
+  }
+
+  /*
+   * The wide-screen form: out of flow, against the right edge, behind the text.
+   *
+   * Every geometric property the narrow form set has to be undone here, not
+   * merely overridden in part — an aspect-ratio or a negative margin surviving
+   * into this branch would size the frame off the wrong axis entirely.
+   */
+  @media (min-width: 768px) {
+    .qh-row-media,
+    .qh-row-media-face {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: var(--qh-media-w);
+      margin: 0;
+      aspect-ratio: auto;
+      /* The frame, not the picture. It clips, masks and fades; the <img> inside
+         is what moves, so a hover scale can never push the image past the row's
+         edge and into the rows above and below. */
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.62;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 72%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      mask-image:
+        linear-gradient(to right, transparent, #000 72%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+      transition: opacity var(--qh-dur) var(--qh-ease);
+    }
+
+    .qh-row-media img {
+      /* Held a hair over 1 at rest so the scale on hover has somewhere to go in
+         both directions without ever revealing an edge inside the frame. */
+      transform: scale(1.015);
+      transition:
+        transform 520ms var(--qh-ease),
+        filter var(--qh-dur) var(--qh-ease);
+      will-change: transform;
+    }
+
+    a.qh-row:hover .qh-row-media,
+    a.qh-row:focus-visible .qh-row-media {
+      opacity: 0.9;
+    }
+
+    /* The picture leans in and gets its colour back. This is the one moment on
+       the site where saturation arrives, which is why it is worth a longer
+       transition than the 220ms everything else uses — a slow push reads as the
+       image coming forward, the same move at 120ms reads as a jump cut. */
+    a.qh-row:hover .qh-row-media img,
+    a.qh-row:focus-visible .qh-row-media img {
+      transform: scale(1.06);
+      filter: saturate(0.95) brightness(1.06);
+    }
+
+    /*
+     * After hours it can take a little more of it.
+     *
+     * A mid-tone photograph is darker than the paper ground and lighter than
+     * the charcoal one, so the same opacity that reads as a wash on charcoal
+     * reads as a slab on paper. Daylight is the base case above; these are the
+     * dark theme's higher values. The gap between the two has narrowed as both
+     * came up — at these levels the picture is present in either room, and the
+     * remaining difference is only what the ground underneath does to it.
+     */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) .qh-row-media {
+        opacity: 0.75;
+      }
+
+      :root:not([data-theme='light']) a.qh-row:hover .qh-row-media,
+      :root:not([data-theme='light']) a.qh-row:focus-visible .qh-row-media {
+        opacity: 1;
+      }
+    }
+
+    :root[data-theme='dark'] .qh-row-media {
+      opacity: 0.75;
+    }
+
+    :root[data-theme='dark'] a.qh-row:hover .qh-row-media,
+    :root[data-theme='dark'] a.qh-row:focus-visible .qh-row-media {
+      opacity: 1;
+    }
+
+    /* Reserve the column the picture reads in — not the column it occupies.
+       The horizontal mask means the leftmost ~70% of the image carries almost
+       no ink, so holding the text off 45% of the width clears everything that
+       is actually visible and gives the title back the rest. */
+    .qh-row-has-media .qh-grid > :last-child {
+      padding-right: calc(var(--qh-media-w) * 0.45);
+    }
+  }
+
+  /*
+   * Nothing is worth reading through.
+   *
+   * Scoped to the wide form on purpose. The narrow one is in flow — nothing is
+   * set over it — so a reader who has asked for more contrast has no reason to
+   * lose the picture there, and the request is about legibility rather than
+   * about disliking photographs.
+   */
+  @media (min-width: 768px) and (prefers-contrast: more) {
+    .qh-row-media {
+      display: none;
+    }
+
+    .qh-row-has-media .qh-grid > :last-child {
+      padding-right: 0;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The project masthead
+
+   The same gesture as the log row, at page scale: the project's image bleeds
+   off the right edge of the masthead and dissolves into the ground before it
+   reaches the headline. It replaces the full-width plate the cover image used
+   to render as under the header, which was a picture the page stepped over on
+   the way to the writing.
+
+   It only appears once there is a column to spare. Below that the cover falls
+   back to a plain block under the masthead, because a headline set over a
+   picture on a phone is the one arrangement that costs legibility outright.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .qh-hero {
+    position: relative;
+  }
+
+  .qh-hero-media {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .qh-hero-has-media {
+      isolation: isolate;
+      --qh-media-w: clamp(22rem, 38vw, 40rem);
+    }
+
+    .qh-hero-media {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: var(--qh-media-w);
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      /* Held a little further back than the row's, because a masthead has no
+         hover to reward and the headline sitting beside it is the largest type
+         on the site. Same half-saturation rule; see `.qh-row-media`. */
+      filter: saturate(0.46) brightness(1.12);
+      opacity: 0.6;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 68%),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+      mask-image:
+        linear-gradient(to right, transparent, #000 68%),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+
+    /*
+     * Hold the masthead off the picture. This outranks the `max-w-*` utility
+     * on the headline on specificity, which is deliberate — the width of the
+     * headline depends on whether there is an image beside it, and that is not
+     * something the template can know per-project.
+     */
+    .qh-hero-has-media > :not(.qh-hero-media) {
+      max-width: min(100%, 36rem);
+    }
+
+    /* Same reason as the row: see the note there. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) .qh-hero-media {
+        opacity: 0.76;
+      }
+    }
+
+    :root[data-theme='dark'] .qh-hero-media {
+      opacity: 0.76;
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-contrast: more) {
+    .qh-hero-media {
+      display: none;
+    }
   }
 }
 
@@ -803,26 +1237,86 @@
    * that picks the palette also pick the word means the button is correct in
    * the first paint of a cold, cache-empty, not-yet-hydrated page.
    */
-  .qh-only-light {
+  /* Daylight is the base case, matching the default polarity, so the label a
+     cold page ships with is the one that switches you to dark. */
+  .qh-only-dark {
     display: none;
   }
 
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme='dark']) .qh-only-light {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .qh-only-dark {
       display: contents;
     }
 
-    :root:not([data-theme='dark']) .qh-only-dark {
+    :root:not([data-theme='light']) .qh-only-light {
       display: none;
     }
   }
 
-  :root[data-theme='light'] .qh-only-light {
+  :root[data-theme='dark'] .qh-only-dark {
     display: inline;
   }
 
-  :root[data-theme='light'] .qh-only-dark {
+  :root[data-theme='dark'] .qh-only-light {
     display: none;
+  }
+
+  /*
+   * The accent picker: five filled squares, one per palette.
+   *
+   * The selected state is drawn by CSS keyed on `:root[data-accent]` rather
+   * than by a class the component binds. That is the same trick the theme
+   * control's label uses and it exists for the same reason: the markup is
+   * prerendered, the head script has already stamped the stored accent onto
+   * <html> before first paint, and a JS-driven ring would either render blank
+   * until hydration or render on the wrong swatch and correct itself a beat
+   * later. `aria-pressed` cannot be set this way and is the one part that does
+   * wait for hydration.
+   *
+   * Squares, not discs. Everything on this site is 2px-cornered, and a row of
+   * coloured circles is the universal look of a theme picker bolted on.
+   */
+  .qh-accent-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+  }
+
+  .qh-swatch {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--qh-radius);
+    background-color: var(--qh-accent);
+    cursor: pointer;
+    transition: transform var(--qh-dur-fast) var(--qh-ease);
+  }
+
+  .qh-swatch:hover {
+    transform: scale(1.25);
+  }
+
+  /* The global focus ring is drawn in the accent, which on a swatch of that
+     exact colour is a ring you cannot see. */
+  .qh-swatch:focus-visible {
+    outline-color: var(--qh-ink);
+  }
+
+  /*
+   * The current one. An offset ring in ink rather than a border, so the swatch
+   * still shows its own colour edge to edge and the mark reads the same against
+   * all five.
+   */
+  :root:not([data-accent]) .qh-swatch[data-accent='vermilion'],
+  :root[data-accent='vermilion'] .qh-swatch[data-accent='vermilion'],
+  :root[data-accent='emerald'] .qh-swatch[data-accent='emerald'],
+  :root[data-accent='azure'] .qh-swatch[data-accent='azure'],
+  :root[data-accent='violet'] .qh-swatch[data-accent='violet'],
+  :root[data-accent='rose'] .qh-swatch[data-accent='rose'] {
+    outline: 1.5px solid var(--qh-ink);
+    outline-offset: 2.5px;
   }
 
   .qh-btn-quiet {
@@ -1317,6 +1811,21 @@
   .qh-row::before,
   .qh-nav-link::after {
     transition: none !important;
+  }
+
+  /*
+   * Collapsing the durations in the base layer is not enough for these three.
+   * A transform with a 0.01ms transition still lands — it just teleports, which
+   * is the one thing worse than the animation for a reader who asked for less
+   * motion. The tonal part of each gesture (colour, opacity) is kept, because
+   * none of it moves.
+   */
+  a.qh-row:hover .qh-row-title,
+  a.qh-row:focus-visible .qh-row-title,
+  .qh-row-media img,
+  a.qh-row:hover .qh-row-media img,
+  a.qh-row:focus-visible .qh-row-media img {
+    transform: none !important;
   }
 
   .page-enter-from,

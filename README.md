@@ -121,25 +121,31 @@ lit two ways. Tokens live in `:root` in
 [`app/assets/css/main.css`](app/assets/css/main.css) and reach Tailwind through
 `@theme inline`.
 
-The palette is **near-monochrome with a single muted signal colour.** The
-neutrals carry only a trace of cold; the rule when reaching for a new colour is
-that you should not need one: the accent marks what is *active, current or
+The palette is **near-monochrome with a single saturated signal colour.** The
+neutrals carry a few degrees of warmth; the rule when reaching for a new colour
+is that you should not need one: the accent marks what is *active, current or
 focused*, and everything else is a neutral.
 
 Five things this palette is engineered around, because the first three are what
 a generated theme looks like:
 
-1. **No purple, violet or indigo,** anywhere, in any tint. The signal is a sage
-   lime at about half the saturation it started at: a status LED gone slightly
-   grey, which is the one reference that covers both a systems studio and a
-   games one.
+1. **One hue at a time, and it is chosen.** The default signal is a vermilion at
+   full chroma — an instrument lamp, which is the one reference that covers both
+   a systems studio and a games one. It is fully saturated precisely *because*
+   it is used on almost nothing; the severity is in the area it occupies, not in
+   how quiet the hue is. Four alternates ship alongside it; see *Accent
+   switching*. This bullet used to read "no purple, violet or indigo, anywhere,
+   in any tint", on the grounds that those are the tell of a generated theme.
+   Violet is now one of the five, by request, and it meets the same contrast
+   floor as the rest.
 2. **No grey-on-grey body text,** in either theme. Every ink role is measured
    against the surface it sits on.
 3. **Surfaces separate by tone, never by a `border-white/10` hairline.**
-4. **The signal sits below the ink.** 10:1 against 17:1 in the dark, so it marks
-   without competing with what it is marking.
+4. **The signal sits below the ink.** 5.6:1 against 15.4:1 in the dark, so it
+   marks without competing with what it is marking.
 5. **Structure carries no chroma.** Rules, panels and chrome are near-grey, which
-   is what lets one desaturated signal still count as one.
+   is what lets one signal still count as one. Photographs are the exception and
+   are held at about a third of their saturation — see *Imagery* below.
 
 Every colour is a `light-dark(LIGHT, DARK)` pair, so a theme switch flips exactly
 one property — `color-scheme` — and every token follows. There is no second
@@ -148,17 +154,24 @@ each theme.
 
 | Token          | Light     | Dark      | Contrast    | Used for                            |
 | -------------- | --------- | --------- | ----------- | ----------------------------------- |
-| `ground`       | `#f6f7f8` | `#0a0b0d` |             | Page ground                         |
-| `stage`        | `#edeef0` | `#101215` |             | One step off: row hover, panels     |
-| `raised`       | `#e4e6e9` | `#17191d` |             | Two steps off                       |
-| `sunken`       | `#ebedee` | `#060708` |             | Code blocks, wells                  |
-| `ink`          | `#14161a` | `#eef0f2` | 16.7 / 17.1 | Primary text                        |
-| `muted`        | `#4c525a` | `#c1c6cb` | 7.3 / 11.4  | Body copy                           |
-| `faint`        | `#686e76` | `#979da4` | 4.8 / 7.2   | Metadata                            |
-| `line`         | `#dfe1e4` | `#1f2228` |             | Rules — the layout is made of these |
-| `control-line` | `#84898f` | `#5a626c` | 3.3 / 3.2   | The edge of a button                |
-| `accent`       | `#5f7029` | `#b0c07a` | 5.0 / 10.0  | Active state, current page, marks   |
-| `plate`        | `#14161a` | `#e8eaec` |             | The one inverted block per page     |
+| `ground`       | `#faf9f7` | `#1c1b19` |             | Page ground                         |
+| `stage`        | `#f2f0ec` | `#24221f` |             | One step off: row hover, panels     |
+| `raised`       | `#eae7e2` | `#2d2a27` |             | Two steps off                       |
+| `sunken`       | `#f1efeb` | `#141312` |             | Code blocks, wells                  |
+| `ink`          | `#1a1713` | `#f4f2ee` | 17.0 / 15.4 | Primary text                        |
+| `muted`        | `#454039` | `#cdc7bd` | 9.8 / 10.2  | Body copy and labels                |
+| `faint`        | `#625c52` | `#a49c90` | 6.3 / 6.3   | Metadata that recedes on purpose    |
+| `line`         | `#e6e2db` | `#2b2926` |             | Rules — the layout is made of these |
+| `line-strong`  | `#cbc5bb` | `#3e3b36` |             | The heavier rule                    |
+| `control-line` | `#8a8378` | `#767065` | 3.6 / 3.5   | The edge of a button                |
+| `accent`       | `#c0300b` | `#ff5c33` | 5.4 / 5.6   | Active state, current page, marks   |
+| `plate`        | `#1f1d1a` | `#eeebe5` |             | The one inverted block per page     |
+
+Neither ground is at the end of its range, and that is the point. The dark
+ground used to be `#0a0b0d`, within a hair of black, and the site read as a cave:
+near-black is not the same as dark, because it reads as an *absence* of light
+rather than a low one, and everything laid on it floats in a void. A ground with
+a value has things sitting on it.
 
 **The accent carries meaning, not decoration.** It marks a project that is still
 moving, the page you are on, the row your pointer is over, and the two tracks in
@@ -172,17 +185,64 @@ inverts the room, so it is dark in the light theme and light in the dark one.
 
 ### Theme switching
 
-`prefers-color-scheme` decides by default, and dark wins when nothing is stated.
-A reader can override it with the control in the header; the choice is written to
-`<html data-theme>` and to localStorage, and replayed by a one-line script in the
-document head before the first paint, so an override never flashes the other
+`prefers-color-scheme` decides by default, and **light wins when nothing is
+stated.** This used to be dark, which made the studio's own look the one a
+visitor with no stated preference landed in, and that was the single biggest
+reason the site read as severe to anyone arriving cold. The system preference
+still outranks the default: flipping it is a decision about which room to show
+someone who has not said, not a licence to override someone who has.
+
+A reader can override both with the control in the header; the choice is written
+to `<html data-theme>` and to localStorage, and replayed by a one-line script in
+the document head before the first paint, so an override never flashes the other
 polarity.
 
-Everything else is CSS. The control's own label ("Light" / "Dark", naming the
-theme it switches to) is picked by the same media query that picks the palette,
-via `.qh-only-light` / `.qh-only-dark` — so the button reads correctly in the
-prerendered HTML, before any JavaScript has run. If the head script never
+Everything else is CSS, and every theme-conditional rule is written the same way
+round: **daylight is the base case and the dark theme is the override.** That
+applies to the grain blend mode, the font smoothing, the imagery opacities and
+the theme control's own label ("Light" / "Dark", naming the theme it switches
+to, via `.qh-only-light` / `.qh-only-dark`) — so the button reads correctly in
+the prerendered HTML, before any JavaScript has run. If the head script never
 executes, the system preference still applies and only the override is lost.
+
+### Accent switching
+
+The signal colour is swappable from the header. Five palettes, selected by
+`data-accent` on `<html>`, stored under `qh-accent` and replayed by the same
+head script that replays the theme. With no attribute the base `:root` block
+applies and the site is vermilion, so the default costs nothing.
+
+| Accent      | Light     | Dark      | Contrast  |
+| ----------- | --------- | --------- | --------- |
+| `vermilion` | `#c0300b` | `#ff5c33` | 5.4 / 5.6 |
+| `rose`      | `#c01e61` | `#f75c96` | 5.5 / 5.7 |
+| `violet`    | `#7a3ad4` | `#a377f5` | 5.9 / 5.3 |
+| `azure`     | `#0f5dcd` | `#5596f5` | 5.8 / 5.8 |
+| `emerald`   | `#0c7442` | `#25ab6e` | 5.6 / 5.8 |
+
+Four rules keep this from being a way to break the design:
+
+1. **Every accent lands between 5.3:1 and 5.9:1 on its own ground.** The accent
+   carries text — index numerals, active statuses, the resting hairline under
+   every link — so this is a floor. It is also a ceiling: an accent measurably
+   louder than the ink beside it stops marking what is active and starts
+   shouting over it.
+2. **Light values are dark and dark values are light,** so `accent-ink` can be
+   white on paper and the ground colour after hours, and a filled button works
+   in both.
+3. **`dim` moves away from the ground, not towards it.** On paper a pressed
+   button deepens; after hours it brightens. The original vermilion `dim` went
+   darker in the dark theme and dropped the primary button's own label to 4.2:1,
+   under AA — that is fixed for all five.
+4. **Nothing else is tinted.** Neutrals never follow the accent, which is the
+   whole reason five hues can share one design.
+
+The swatches paint themselves from the same token blocks that paint the page —
+each block is selected by `:root[data-accent=…]` *and* by `.qh-swatch[data-accent=…]`,
+and a custom property set on an element beats what it inherits. So the hex
+values exist once. Which swatch is current is drawn by CSS from the attribute,
+so it is correct in the prerendered HTML before hydration; `aria-pressed` is the
+one part that cannot be, and waits.
 
 > **If you change a colour, re-check the ratio.** An earlier light palette had
 > metadata labels at 2.78:1, which is what made them hard to read.
@@ -194,6 +254,55 @@ a blurred gradient glow behind the hero. It is one fixed, static noise tile: it
 belongs to the screen rather than to the document, which is what makes it read as
 a projected surface instead of a texture pasted onto a div. It is hidden in
 print, where it would render as a grey wash.
+
+### Imagery
+
+Photographs are never framed pictures. A project's `cover` sits against the
+right edge of its log row and again against the right edge of its masthead,
+masked to nothing before it reaches the text — the image is the row's own ground
+getting denser towards the outside of the page, so a log with pictures in it is
+still a log rather than a grid of cards. Pick images with the subject to the
+right and air to the left; a centred screenshot loses its middle.
+
+**Founder portraits use the same slot**, via the same `.qh-row-media` classes.
+They started as a small square in the left gutter, which made the people list
+the one list on the site with a different anatomy from every other one. The
+`.qh-row-media-face` modifier lifts the crop to `50% 26%`: every slot here is
+wider than it is tall, a face sits high in its frame, and a centred crop takes a
+band across the chin. That number is tuned against a specific photograph rather
+than derived — a portrait framed very differently may want it moved.
+
+**The row image has two forms, not one form and an absence.** Below `768px` it
+is in flow above the entry, bleeding the full width of the viewport, keeping the
+vertical mask so it still dissolves into the row rather than sitting in it as a
+rectangle. Above `768px` it moves out of flow to the right edge and behind the
+text. It used to be `display: none` on narrow screens, on the argument that a
+phone has no room for a picture beside a title: the argument was right and the
+conclusion was wrong. The fix for no room beside the title is to stop putting it
+beside the title. Portraits take `4 / 3` in the narrow form where covers take
+`16 / 8`, because 16:8 across a phone leaves a face as a band through someone's
+eyes.
+
+The narrow form survives `prefers-contrast: more`; the wide one does not.
+Nothing is set over the in-flow version, so a reader who asked for more contrast
+has no reason to lose it — the request is about legibility, not about disliking
+photographs.
+
+Every photograph on the site is held at **about half its saturation** at rest
+and comes most of the way back under the pointer. This is the one exception to
+"structure carries no chroma", and it is a narrow one: that rule is about UI,
+and a photograph is not UI. Half is enough to warm a row and nowhere near enough
+to compete with a fully saturated vermilion mark.
+
+The opacities are theme-dependent, because a mid-tone photograph is darker than
+the paper ground and lighter than the charcoal one — the same value reads
+differently in each room. The gap between the two is narrow now that both sit
+high; what is left is only what the ground underneath does to the image.
+
+Images sit at `z-index: -1` inside a row that sets `isolation: isolate`. An
+absolutely positioned child otherwise paints above the in-flow text regardless
+of DOM order, and isolating first is what keeps the negative index from dropping
+the image behind the page background entirely.
 
 ### Shape and structure
 
@@ -213,7 +322,7 @@ Two faces with real contrast in role, both self-hosted at build time by
 `@nuxt/fonts`:
 
 - **Archivo**, an industrial grotesque, for display and body.
-- **IBM Plex Mono**, which is *not* here for code. It carries every label,
+- **JetBrains Mono**, which is *not* here for code. It carries every label,
   index, year, status and tag on the site. Metadata is mono, prose is grotesque,
   and that split is the type system.
 
@@ -302,8 +411,18 @@ breaking across pages.
 ## Known gaps
 
 - Contact is a `mailto:` link. No form, because the site is fully static.
-- No imagery yet. `cover` on projects and `avatar` on people are wired through
-  `@nuxt/image` but unused. Founder cards fall back to initials.
+- Every project `cover` in `public/covers/` is a stand-in photograph, not our
+  own work. They hold the layout until there are real screenshots or renders.
+  Free under the [Unsplash licence](https://unsplash.com/license); attribution
+  is not required but is owed:
+  - `federated-recommendation.jpg` — [Jordan Harrison](https://unsplash.com/photos/40XgDxBfYXM)
+  - `toit-fleet-management.jpg` — [Mathew Schwartz](https://unsplash.com/photos/iGheu30xAi8)
+  - `untitled-game.jpg` — [Hermes Rivera](https://unsplash.com/photos/vwnjyKznYC0)
+- Rasmus has no `avatar` yet. Drop a square photo at `public/people/rasmus.jpg`
+  and add `avatar: /people/rasmus.jpg` to his frontmatter; until then his row
+  carries on the name alone, which is what it did before either of us had one.
+- The founder pages themselves do not show the portrait — only the rows on `/`
+  and `/about` do.
 - Employment history in both CVs is placeholder.
 - The EICS 2027 paper has no `pdf:` link yet, and is marked `under-review`.
 - Social links in `app/app.config.ts` are placeholder.

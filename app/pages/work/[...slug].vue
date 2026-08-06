@@ -63,8 +63,26 @@ defineOgImage('Studio', {
       Masthead. Was a tinted rounded card; the page now opens on the same ground
       as everything else, with the metadata line and the rule doing the framing
       a coloured box used to do.
+
+      The cover image bleeds off the right edge and fades out before it reaches
+      the headline, the same way it does in the log row the reader arrived from.
+      Below `lg` there is no column to spare and it falls back to the block
+      under this header instead.
     -->
-    <header class="qh-shell qh-enter pt-10 pb-14 md:pt-14 md:pb-20">
+    <header
+      class="qh-hero qh-shell qh-enter pt-10 pb-14 md:pt-14 md:pb-20"
+      :class="project.cover && 'qh-hero-has-media'"
+    >
+      <!-- Plain <img> for the same reason as in ProjectCard: this site is
+           prerendered with no server, and /_ipx/… sources need one. -->
+      <img
+        v-if="project.cover"
+        :src="project.cover"
+        :alt="project.coverAlt ?? ''"
+        class="qh-hero-media"
+        decoding="async"
+      >
+
       <div class="qh-tags qh-mono">
         <span v-if="project.kind">{{ project.kind }}</span>
         <span>{{ project.year }}</span>
@@ -93,15 +111,17 @@ defineOgImage('Studio', {
       </div>
     </header>
 
-    <div v-if="project.cover" class="qh-shell pb-4">
-      <NuxtImg
+    <!-- The narrow-screen home for the cover, where the masthead has no room
+         to hold it. Hidden once the hero takes it over at `lg`. -->
+    <div v-if="project.cover" class="qh-shell pb-4 lg:hidden">
+      <!-- Held at the same saturation as the masthead's copy of it, so the
+           image does not change character with the viewport. -->
+      <img
         :src="project.cover"
-        :alt="project.coverAlt ?? project.title"
-        class="w-full"
-        format="webp"
-        sizes="100vw md:1200px"
-        loading="eager"
-      />
+        :alt="project.coverAlt ?? ''"
+        class="w-full brightness-[1.12] saturate-[.46]"
+        decoding="async"
+      >
     </div>
 
     <hr class="qh-rule qh-rule-strong" />

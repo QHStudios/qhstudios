@@ -138,13 +138,20 @@ export default defineNuxtConfig({
        * the document as scripted so a scroll-reveal could hide content, and it
        * needed a 2.5s failsafe timer for the case where the bundle never
        * arrived and the page would otherwise have stayed blank forever. This
-       * one is the opposite shape. It reads a stored theme override and puts it
-       * back on <html> before the first paint, so a reader who asked for the
-       * polarity their system is not in does not get a flash of the other one.
+       * one is the opposite shape. It reads the two stored overrides — the theme
+       * polarity and the accent palette — and puts them back on <html> before
+       * the first paint, so a reader who asked for either does not get a flash
+       * of the default first.
        *
-       * If it never runs, `prefers-color-scheme` picks the theme and the site
-       * is entirely correct — just not overridden. It cannot strand content,
-       * because nothing waits on it.
+       * If it never runs, `prefers-color-scheme` picks the theme, the base
+       * `:root` block supplies the vermilion accent, and the site is entirely
+       * correct — just not overridden. It cannot strand content, because
+       * nothing waits on it.
+       *
+       * Both values are checked against a literal whitelist rather than written
+       * straight through. Neither has any business being an arbitrary string on
+       * an attribute that stylesheets select on, and localStorage is writable by
+       * anything that has already got a foothold on the origin.
        *
        * Kept as one line of ES5 in a try/catch on purpose: it runs render-
        * blocking, ahead of everything, and localStorage throws outright in some
@@ -153,7 +160,7 @@ export default defineNuxtConfig({
       script: [
         {
           innerHTML:
-            "try{var t=localStorage.getItem('qh-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
+            "try{var d=document.documentElement,t=localStorage.getItem('qh-theme'),a=localStorage.getItem('qh-accent');if(t==='light'||t==='dark'){d.dataset.theme=t}if(/^(vermilion|rose|violet|azure|emerald)$/.test(a)){d.dataset.accent=a}}catch(e){}",
           tagPosition: 'head',
         },
       ],
@@ -161,8 +168,9 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         // Paired, so the browser chrome matches whichever theme is showing.
-        { name: 'theme-color', content: '#0a0b0d', media: '(prefers-color-scheme: dark)' },
-        { name: 'theme-color', content: '#f6f7f8', media: '(prefers-color-scheme: light)' },
+        // Kept in step with --qh-ground in app/assets/css/main.css.
+        { name: 'theme-color', content: '#1c1b19', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#faf9f7', media: '(prefers-color-scheme: light)' },
       ],
     },
   },

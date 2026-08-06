@@ -3,6 +3,7 @@ name: Magnus Quist
 slug: magnus
 role: Co-founder, Full-stack Software Engineer
 location: Odense, Denmark
+avatar: /people/magnus.jpg
 summary: >-
   Full-stack software engineer working across frontend and backend, currently
   building payment and transaction infrastructure for a marketplace with over

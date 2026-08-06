@@ -1,17 +1,22 @@
 ---
-title: Untitled game
+title: Hose Party
 summary: >-
-  The next project, and the first one that is not systems software. Early enough
-  that the scope is still moving, so there is nothing written up yet.
+    A four-player co-op game about being the city's worst fire crew. Wrestle a hose with a mind of its own, haul panicking tenants and their flat-screens out of the flames, and loot everything that isn't nailed down before the whole place comes down on you.
 year: 2026
 status: upcoming
-page: false
+cover: /covers/hoseparty.png
+page: true
 kind: Game
 role: Design and implementation
 contributors:
-  - magnus
-  - rasmus
+    - magnus
+    - rasmus
 weight: 0
+stack:
+    - Unity
+    - C#
+    - Steam
+    - Co-op
 ---
 
 Nothing published yet.

@@ -4,6 +4,7 @@ summary: An on-premise fleet manager for ESP32 devices, built because the vendor
 year: 2024
 date: 2024-06-01
 status: archived
+cover: /covers/toit-fleet-management.jpg
 kind: BSc project
 role: Design, implementation and evaluation
 stack:

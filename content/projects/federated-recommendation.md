@@ -4,6 +4,7 @@ summary: A grocery recommender that personalises entirely on-device, so raw inte
 year: 2026
 date: 2026-06-01
 status: archived
+cover: /covers/federated-recommendation.jpg
 kind: MSc thesis
 role: Design, implementation and evaluation
 stack:

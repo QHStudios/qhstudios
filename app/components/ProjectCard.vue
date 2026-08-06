@@ -15,6 +15,9 @@ import { NuxtLink } from '#components'
  * a link, with a dashed rule and NEXT in the index column. That is how an
  * announced-but-unbuilt project appears in the log without pretending to be a
  * finished one.
+ *
+ * A project with a `cover` gets it bled off the right edge and faded into the
+ * row. See `.qh-row-media` for why it is a wash rather than a thumbnail.
  */
 const props = defineProps<{
   project: ProjectsCollectionItem
@@ -26,6 +29,7 @@ const { statusLabel, isActive, isUpcoming, hasPage } = useProject()
 
 const status = computed(() => props.project.status ?? 'archived')
 const linked = computed(() => hasPage(props.project))
+const cover = computed(() => props.project.cover)
 </script>
 
 <template>
@@ -33,8 +37,24 @@ const linked = computed(() => hasPage(props.project))
     :is="linked ? NuxtLink : 'div'"
     :to="linked ? project.path : undefined"
     class="qh-row"
-    :class="!linked && 'qh-row-open'"
+    :class="[!linked && 'qh-row-open', cover && 'qh-row-has-media']"
   >
+    <!--
+      The span is the frame and the img is the picture: the frame clips, so the
+      picture can scale under the pointer without escaping into the rows above
+      and below. See `.qh-row-media`.
+
+      A plain <img>, not <NuxtImg>. The site prerenders to static files with no
+      server behind them, and the default image provider rewrites sources to
+      /_ipx/… URLs that need one — so an optimised image here would be a broken
+      image in production. Decorative: the row states what the project is in
+      text, so the picture is hidden from assistive tech rather than described
+      twice.
+    -->
+    <span v-if="cover" class="qh-row-media" aria-hidden="true">
+      <img :src="cover" alt="" loading="lazy" decoding="async">
+    </span>
+
     <div class="qh-grid">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 md:flex-col md:items-start md:gap-2">
         <!-- An unbuilt entry has no place in the numbering: the log counts

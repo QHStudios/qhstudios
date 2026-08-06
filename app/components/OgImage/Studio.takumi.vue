@@ -34,8 +34,8 @@ withDefaults(
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-color: #0a0b0d;
-      color: #f2f4f6;
+      background-color: #1c1b19;
+      color: #f4f2ee;
       padding: 68px;
       font-family: 'Archivo', sans-serif;
     "
@@ -52,7 +52,7 @@ withDefaults(
             font-weight: 500;
             letter-spacing: 1.1px;
             text-transform: uppercase;
-            color: #a4abb2;
+            color: #a49c90;
           "
         >
           {{ eyebrow }}
@@ -67,7 +67,7 @@ withDefaults(
           font-weight: 600;
           letter-spacing: -2px;
           line-height: 1.04;
-          color: #f2f4f6;
+          color: #f4f2ee;
           max-width: 990px;
         "
       >
@@ -81,7 +81,7 @@ withDefaults(
           margin-top: 28px;
           font-size: 26px;
           line-height: 1.45;
-          color: #ced3d8;
+          color: #cdc7bd;
           max-width: 880px;
         "
       >
@@ -94,7 +94,7 @@ withDefaults(
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-top: 1px solid #1f2228;
+        border-top: 1px solid #2b2926;
         padding-top: 30px;
       "
     >
@@ -118,7 +118,7 @@ withDefaults(
             font-size: 28px;
             font-weight: 400;
             letter-spacing: -1.1px;
-            color: #ced3d8;
+            color: #cdc7bd;
           "
         >
           Studios
@@ -132,7 +132,7 @@ withDefaults(
           font-size: 20px;
           font-weight: 500;
           letter-spacing: 0.9px;
-          color: #a4abb2;
+          color: #a49c90;
         "
       >
         {{ meta }}

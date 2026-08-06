@@ -42,8 +42,8 @@ collaborators:                     # everyone else, credited by name only
 links:
   - label: Read the thesis
     href: https://example.com
-cover: /images/thesis.png # optional, file goes in public/images/
-coverAlt: Description of the image
+cover: /covers/thesis.png # optional, file goes in public/covers/
+coverAlt: Description of the image  # omit if the image says nothing extra
 featured: true
 weight: 1                 # lower sorts first within a year
 draft: false              # true hides it everywhere, including the sitemap
@@ -62,6 +62,23 @@ renders as the filled primary button.
 page. Contributors must be founder slugs and become links to their pages;
 collaborators are free-text names for co-authors, supervisors and anyone else
 who does not have a page here.
+
+`cover` is never shown as a framed picture. It sits against the right edge of
+the project's row in the build log and again against the right edge of its
+masthead, faded to nothing before it reaches the text and rendered in
+greyscale — so pick something with its subject to the right and air to the
+left. A centred screenshot loses its middle, and colour is not worth choosing
+for because it will not survive. The files currently in `public/covers/` are
+stand-ins; see the README for what they are.
+
+On narrow screens the same image reappears in flow above the entry, cropped to
+`16 / 8` and bled to the edges of the screen — so it wants to survive a wide
+crop as well as a right-weighted one. The project page shows it as a plain block
+under the masthead there.
+
+`coverAlt` is optional and should usually be left out. These images are
+atmosphere, and the row already says in text what the project is; describing
+the picture as well makes a screen reader read the same entry twice.
 
 ---
 
@@ -171,7 +188,7 @@ location: Denmark
 pronouns: …               # optional, rendered verbatim, never inferred
 summary: >-
   Two sentences for cards and listings. The body below is the long version.
-avatar: /images/magnus.jpg  # optional, falls back to initials
+avatar: /people/magnus.jpg  # optional; omit and the name carries the row
 focus: [Distributed systems, Backend engineering]
 socials:
   github: https://github.com/…
@@ -219,6 +236,13 @@ cv:
 
 Long-form bio in markdown.
 ```
+
+`avatar` is treated exactly like a project's `cover`: it sits against the right
+edge of the person's row on `/` and `/about`, faded into it, at about half
+saturation. The crop is lifted so a face lands in frame, so any reasonably
+framed portrait works — but the row slot is wide and short, and someone standing
+a long way back will read as a landscape with a person in it. Head and
+shoulders is the shape to aim for. The founder's own page does not show it.
 
 ### The three section kinds
 

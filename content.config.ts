@@ -86,7 +86,18 @@ export default defineContentConfig({
           .array(z.object({ name: z.string(), role: z.string().optional() }))
           .default([]),
         links: z.array(link).default([]),
+        /**
+         * A path under `public/`. It is used twice, and in both places it is a
+         * wash rather than a picture in a frame: bled off the right edge of the
+         * project's log row, and again off the right edge of its masthead.
+         *
+         * So it should be an image that survives being masked to nothing across
+         * two thirds of its width — something with its subject on the right and
+         * air on the left reads far better here than a centred screenshot.
+         */
         cover: z.string().optional(),
+        /** Leave unset for imagery that carries no information of its own; it
+            renders decorative rather than being described twice. */
         coverAlt: z.string().optional(),
         featured: z.boolean().default(false),
         weight: z.number().default(100),

@@ -76,9 +76,19 @@ function isActive(to: string) {
                  location is hidden, and a border with only a button behind it
                  is a line drawn around nothing. -->
             <div class="flex items-center gap-5 lg:border-l lg:border-line lg:pl-8">
-              <span class="qh-mono hidden lg:inline">
+              <span class="qh-mono hidden xl:inline">
                 {{ studio.location }} / {{ studio.founded }}
               </span>
+
+              <!-- Both lighting controls sit together, on the chrome side of
+                   the rule. Below md the picker moves into the menu panel
+                   instead: five swatches plus a theme button plus a menu button
+                   is more chrome than a phone header has room for, and the one
+                   that survives the squeeze should be the one that affects
+                   legibility rather than taste. The location line gives up its
+                   place first, at xl, since it is the only thing here that is
+                   neither a control nor a destination. -->
+              <AccentPicker />
 
               <ThemeToggle class="-mr-3" />
             </div>
@@ -133,6 +143,13 @@ function isActive(to: string) {
             </span>
             <span class="text-xl font-medium tracking-[-0.03em]">{{ item.label }}</span>
           </NuxtLink>
+
+          <!-- The accent picker's home on narrow screens. Inside the panel it
+               has room to be labelled, which it does not have in the bar. -->
+          <div class="flex items-center justify-between gap-6 py-5">
+            <span class="qh-mono">Accent</span>
+            <AccentPicker />
+          </div>
         </div>
       </nav>
     </Transition>
