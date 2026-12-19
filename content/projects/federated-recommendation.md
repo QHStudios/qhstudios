@@ -5,6 +5,15 @@ year: 2026
 date: 2026-06-01
 status: archived
 cover: /covers/federated-recommendation.jpg
+highlights:
+  - value: 19x
+    label: smaller network footprint with federation
+  - value: +74%
+    label: on-device energy per round, the cost of training locally
+  - value: 7 days
+    label: of field study, with 63 participants
+  - value: 12.9 ms
+    label: median federated inference, against 14.4 ms centralised
 kind: MSc thesis
 role: Design, implementation and evaluation
 stack:
@@ -173,9 +182,14 @@ direction the trade-off runs; they are not a calibrated constant.
 
 ## Where it went next
 
-The work continued past the thesis into a full paper, currently under review at
-ACM EICS 2027 with our supervisors and colleagues at the University of Southern
-Denmark. It addresses exactly the limitation above with a population-scale
-simulation and factorial control arms that separate where the backbone trains
-from how personalisation is scoped. The headline result is that the training
-locus barely matters; per-user personalisation state does.
+The work continued past the thesis into a paper with our supervisors and
+colleagues at the University of Southern Denmark, accepted at ICSE 2027 in the
+Software Engineering in Society track. It asks a wider question than the thesis
+did: not only what the system costs to run, but whether a service built to make
+shopping more sustainable is sustainable itself, and for whom.
+
+The answer is organised around the five dimensions of the Karlskrona Manifesto.
+Each one fixes an architecture decision and a prediction, and the deployment
+logs test it. The headline is a ledger: 422 verified product replacements, about
+104 kg CO2e saved at equal food mass, and an operating footprint for the system
+itself of roughly 10 g.

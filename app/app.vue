@@ -14,7 +14,7 @@ useSeoMeta({
 
 <template>
   <div>
-    <NuxtLoadingIndicator color="var(--qh-accent)" :height="2" />
+    <NuxtLoadingIndicator color="var(--qh-iris)" :height="3" />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

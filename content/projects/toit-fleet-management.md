@@ -5,6 +5,15 @@ year: 2024
 date: 2024-06-01
 status: archived
 cover: /covers/toit-fleet-management.jpg
+highlights:
+  - value: '7'
+    label: components, from the gateway to the MQTT broker
+  - value: 30 s
+    label: heartbeat from every device, over MQTT with TLS
+  - value: OTA
+    label: firmware updates to a separate partition, with fallback
+  - value: '0'
+    label: vendor clouds needed to run any of it
 kind: BSc project
 role: Design, implementation and evaluation
 stack:

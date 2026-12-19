@@ -26,54 +26,55 @@ defineOgImage('Studio', {
       :lead="page?.subtitle ?? studio.description"
     />
 
-    <section v-if="people?.length" class="qh-shell">
-      <SectionHead title="The two of us" />
-
-      <PersonCard
-        v-for="(person, i) in people"
-        :key="person.id"
-        :person="person"
-        :index="i + 1"
-      />
+    <section v-if="people?.length" class="qh-shell qh-section-tight">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <PersonCard v-for="person in people" :key="person.id" :person="person" />
+      </div>
     </section>
 
-    <div class="qh-shell pt-20 pb-8 md:pt-28">
-      <div class="grid gap-14 md:grid-cols-12 md:gap-16">
-        <div class="md:col-span-7 lg:col-span-8">
+    <div class="qh-shell qh-section-tight">
+      <div class="grid gap-x-16 gap-y-14 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-8">
           <ContentRenderer v-if="page" :value="page" class="qh-prose" />
           <EmptyState v-else message="No studio copy yet." hint="Add content/pages/about.md" />
         </div>
 
-        <aside class="md:col-span-5 lg:col-span-4">
-          <div class="sticky top-24">
-            <p class="qh-mono border-b border-line-strong pb-3">Studio</p>
+        <aside class="lg:col-span-4">
+          <div class="qh-card p-6 lg:sticky lg:top-28">
+            <p class="qh-side-title">Studio</p>
 
-            <dl>
-              <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
-                <dt class="qh-mono">Founded</dt>
-                <dd class="font-mono text-sm tabular-nums">{{ studio.founded }}</dd>
+            <dl class="qh-facts mt-3">
+              <div>
+                <dt>Founded</dt>
+                <dd>{{ studio.founded }}</dd>
               </div>
-              <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
-                <dt class="qh-mono">Based in</dt>
-                <dd class="font-mono text-sm">{{ studio.location }}</dd>
+              <div>
+                <dt>Based in</dt>
+                <dd>{{ studio.location }}</dd>
               </div>
-              <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
-                <dt class="qh-mono">Size</dt>
-                <dd class="font-mono text-sm tabular-nums">
-                  {{ people?.length ?? 2 }} engineers
+              <div>
+                <dt>Size</dt>
+                <dd>{{ people?.length ?? 2 }} engineers</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a :href="`mailto:${studio.email}`" class="qh-link break-all">{{ studio.email }}</a>
                 </dd>
               </div>
             </dl>
-
-            <a
-              :href="`mailto:${studio.email}`"
-              class="qh-link mt-6 inline-block font-mono text-sm break-all hover:text-accent"
-            >
-              {{ studio.email }}
-            </a>
           </div>
         </aside>
       </div>
     </div>
+
+    <section class="qh-shell qh-section">
+      <SectionIntro kicker="The story so far" title="How we got here." />
+      <div class="mt-12">
+        <StoryTimeline />
+      </div>
+    </section>
+
+    <ContactPanel />
   </div>
 </template>

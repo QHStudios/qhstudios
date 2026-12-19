@@ -19,7 +19,7 @@ weight: 2
 
 cv:
   headline: Software Engineer, connected devices and applied machine learning
-  updated: 2026-08-05
+  updated: 2026-12-19
   email: rasmus@qhstudios.dk
   website: https://qhstudios.dk
   summary: >-
@@ -31,6 +31,10 @@ cv:
     - title: Experience
       kind: timeline
       entries:
+        - title: Junior Software Developer
+          org: Gibotech A/S
+          location: Odense, Denmark
+
         - title: Co-founder and Software Engineer
           org: QH Studios
           location: Denmark
@@ -42,10 +46,9 @@ cv:
             - Embedded
             - Python
 
-    # Rasmus: add earlier roles here as further entries above, in the same
-    # shape as the one already there. The previous placeholder entry rendered
-    # on the live page as a CV row reading "Add your roles here / Placeholder",
-    # so it has been removed rather than left to ship.
+    # Rasmus: the Gibotech entry has no `start` yet, so its date column reads
+    # "Present". Add `start: 2026-08` (year and month) once you have it, and
+    # any earlier roles as further entries in the same shape.
 
     - title: Education
       kind: timeline
@@ -73,10 +76,10 @@ cv:
     - title: Publications
       kind: list
       entries:
-        - title: 'Nudging at the Edge: Engineering an Adaptive Recommender System with On-Device Personalization and Federated Synchronization'
-          org: Submitted to ACM EICS 2027, under review
+        - title: 'Operationalizing the Karlskrona Manifesto by Design: The Case of Sustainable Software Engineering of Adaptive Food-Nudging Systems'
+          org: ICSE 2027, Software Engineering in Society track. Accepted
           start: 2027
-          href: /papers/nudging-at-the-edge
+          href: /papers/karlskrona-manifesto-by-design
 
   skills:
     - group: Languages

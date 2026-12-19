@@ -7,7 +7,6 @@ const { data: page } = await useAsyncData('contact-page', () =>
 
 const channels = computed(() =>
   [
-    { label: 'Email', value: studio.email, href: `mailto:${studio.email}` },
     socials.github && {
       label: 'GitHub',
       value: socials.github.replace(/^https?:\/\//, ''),
@@ -41,52 +40,49 @@ defineOgImage('Studio', {
       :lead="page?.subtitle ?? 'Not taking client projects, but always happy to talk about what is here.'"
     />
 
-    <!--
-      The address is the page. It is set at display size on the accent, because
-      it is the single thing anyone arriving here is looking for, and the rest
-      of the channels are listed under it rather than competing with it.
-    -->
-    <section class="qh-shell pt-14 pb-4 md:pt-20">
-      <p class="qh-mono">Email</p>
-      <a
-        :href="`mailto:${studio.email}`"
-        class="qh-link mt-4 inline-block text-[clamp(1.5rem,4.5vw,3rem)] leading-tight font-medium tracking-[-0.04em] break-all text-accent"
-      >
-        {{ studio.email }}
-      </a>
+    <!-- The address is the page: the one thing anyone arriving here wants. -->
+    <section class="qh-shell qh-section-tight">
+      <div class="qh-panel px-7 py-10 md:px-12 md:py-14">
+        <p class="qh-kicker">Email</p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-4">
+          <a
+            :href="`mailto:${studio.email}`"
+            class="qh-link font-display text-[clamp(1.625rem,5vw,3.25rem)] leading-tight font-bold tracking-[-0.035em] break-all"
+          >
+            {{ studio.email }}
+          </a>
+          <CopyButton :value="studio.email" label="Copy address" />
+        </div>
+      </div>
     </section>
 
-    <div class="qh-shell pt-12 pb-8 md:pt-16">
-      <div class="grid gap-14 md:grid-cols-12 md:gap-16">
-        <div class="md:col-span-7 lg:col-span-8">
+    <div class="qh-shell pt-6 pb-16 md:pb-24">
+      <div class="grid gap-x-16 gap-y-14 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-8">
           <ContentRenderer v-if="page" :value="page" class="qh-prose" />
         </div>
 
-        <aside class="md:col-span-5 lg:col-span-4">
-          <div class="sticky top-24">
-            <p class="qh-mono border-b border-line-strong pb-3">Elsewhere</p>
+        <aside class="lg:col-span-4">
+          <div class="qh-card p-6 lg:sticky lg:top-28">
+            <p class="qh-side-title">Elsewhere</p>
 
-            <dl>
-              <div
-                v-for="channel in channels.slice(1)"
-                :key="channel.label"
-                class="border-b border-line py-3"
-              >
-                <dt class="qh-mono">{{ channel.label }}</dt>
-                <dd class="mt-1.5">
+            <dl class="qh-facts mt-3">
+              <div v-for="channel in channels" :key="channel.label">
+                <dt>{{ channel.label }}</dt>
+                <dd>
                   <a
                     :href="channel.href"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="qh-link font-mono text-sm break-all hover:text-accent"
+                    class="qh-link break-all"
                   >
                     {{ channel.value }}
                   </a>
                 </dd>
               </div>
-              <div class="border-b border-line py-3">
-                <dt class="qh-mono">Location</dt>
-                <dd class="mt-1.5 font-mono text-sm">{{ studio.location }}</dd>
+              <div>
+                <dt>Location</dt>
+                <dd>{{ studio.location }}</dd>
               </div>
             </dl>
           </div>

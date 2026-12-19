@@ -8,50 +8,83 @@ export default defineAppConfig({
     shortName: 'QH',
     domain: 'qhstudios.dk',
     /*
-     * Both of these state a practice, not an inventory. They used to end "and
-     * a game", which pins the studio's own description to a count it will
-     * outgrow — and a meta description sits in search results for years after
-     * the fact it encoded stopped being true. The specific number of games in
-     * development lives in `tracks` below, which is the one place on the site
-     * that is meant to change.
+     * Both of these state a practice, not an inventory, so they do not go
+     * stale when a second game or a third paper appears. Counts live in the
+     * content files.
      */
-    tagline: 'Two engineers. Software, and games.',
+    tagline: 'Two engineers. One long argument.',
     description:
-      'QH Studios is a two-person software studio run by Magnus Quist and Rasmus Helleberg Eriksen, working across distributed systems, machine learning and connected devices, and now making games.',
+      'QH Studios is a two-person software studio run by Magnus Quist and Rasmus Helleberg Eriksen, working across distributed systems, machine learning and connected devices.',
     location: 'Denmark',
     founded: '2024',
     email: 'hi@qhstudios.dk',
 
     /**
-     * The two halves of the studio, stated as what we work on rather than as
-     * services on offer. We are not taking client projects, so nothing here
-     * should read as a menu.
+     * The two panels under the hero: what we work on, and what comes next.
+     * Stated as practice rather than as services on offer. We are not taking
+     * client projects, so nothing here should read as a menu.
      *
-     * They sit in a ruled band under the live log, not in the hero. Pulling
-     * them into the hero was tried and reverted: it made the first screen four
-     * dense blocks and buried the headline in its own supporting evidence.
-     * Naming both halves of the studio is the headline's job, and one sentence
-     * does it; these columns are the detail underneath, read by someone who
-     * has already been told what this is.
-     *
-     * Each body is one sentence regardless. Two paragraphs side by side turn a
-     * band into an essay, and the tag list under each one carries the specifics
-     * that the prose would otherwise have to list.
-     *
-     * No counters and no benchmark figures live on the home page: numbers
-     * pulled out of the papers made it read like every other agency site, and
-     * the work is more interesting than its statistics.
+     * `key` matches the `track` field on a project and picks the colour: iris
+     * for `software`, ember for `games`. The second panel is labelled "Next"
+     * while nothing is announced; relabel it when there is something to name.
      */
     tracks: [
       {
+        key: 'software',
         label: 'Software',
         body: 'Backend services, the architecture underneath them, and machine learning that runs on hardware someone owns rather than rents.',
         items: ['Distributed systems', 'Applied machine learning', 'Connected devices'],
       },
       {
-        label: 'Games',
-        body: 'One title in early development, on our own time and our own scope. When there is something to play, it shows up here.',
-        items: ['Unannounced'],
+        key: 'games',
+        label: 'Next',
+        body: 'Nothing to show yet. What comes next is not decided, but we will come up with something, on our own time and our own scope.',
+        items: ['Nothing announced'],
+      },
+    ],
+
+    /**
+     * The story so far, oldest first. Shown as a timeline on the home page and
+     * on /about. `to` is optional and links the entry to a page on this site.
+     *
+     * Keep each body to one or two sentences. This is the thread between the
+     * projects, not a second copy of them.
+     */
+    story: [
+      {
+        when: '2017',
+        title: 'We meet in high school',
+        body: 'At gymnasium, the Danish upper secondary school. University is still four years away.',
+      },
+      {
+        when: '2021',
+        title: 'We start software engineering together',
+        body: 'Both of us begin at the University of Southern Denmark in Odense, and end up on the same projects from then on.',
+      },
+      {
+        when: '2024',
+        title: 'A fleet manager that needs no cloud',
+        body: "Our bachelor project: on-premise management for ESP32 devices, built because the vendor's own tool required a cloud we were not allowed to use.",
+        to: '/work/toit-fleet-management',
+      },
+      {
+        when: '2026',
+        title: 'A recommender that learns on the device',
+        body: 'Our master\'s thesis: a grocery recommender that personalises without the raw data ever leaving the client, and a week-long field study to find out what that costs.',
+        to: '/work/federated-recommendation',
+      },
+      {
+        when: '2027',
+        title: 'The research is accepted at ICSE',
+        body: 'The thesis work grows into a paper with our supervisors and colleagues, accepted in the Software Engineering in Society track.',
+        to: '/papers/karlskrona-manifesto-by-design',
+      },
+      {
+        // Ember rather than iris: it marks what is still open.
+        when: 'Next',
+        title: 'Not decided yet',
+        body: 'What comes next is unknown for now. We will come up with something.',
+        track: 'games',
       },
     ],
   },

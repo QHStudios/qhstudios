@@ -29,6 +29,10 @@ year: 2025
 date: 2025-06-01          # optional, shown as "Updated"
 status: archived          # live | in-progress | archived | concept
 kind: MSc thesis          # optional kicker shown on the card
+track: software           # software | games. Picks the colour: iris or ember
+highlights:               # optional, up to four key figures
+  - value: 19x
+    label: smaller network footprint with federation
 role: Design, implementation and evaluation
 client: Acme A/S          # optional
 stack: [Python, PyTorch, Raspberry Pi 5]
@@ -63,22 +67,28 @@ page. Contributors must be founder slugs and become links to their pages;
 collaborators are free-text names for co-authors, supervisors and anyone else
 who does not have a page here.
 
-`cover` is never shown as a framed picture. It sits against the right edge of
-the project's row in the build log and again against the right edge of its
-masthead, faded to nothing before it reaches the text and rendered in
-greyscale — so pick something with its subject to the right and air to the
-left. A centred screenshot loses its middle, and colour is not worth choosing
-for because it will not survive. The files currently in `public/covers/` are
-stand-ins; see the README for what they are.
+`cover` is shown as a picture, in full colour: cropped to about 16:10 on the
+project's card and to 21:9 across the top of its page. Keep the subject near the
+middle so it survives both crops, and export it at around 1600px wide. The
+cover of the project that leads the work list is also the picture in the
+home-page hero. The two covers currently in `public/covers/` are stand-ins; see
+the README for what they are.
 
-On narrow screens the same image reappears in flow above the entry, cropped to
-`16 / 8` and bled to the edges of the screen — so it wants to survive a wide
-crop as well as a right-weighted one. The project page shows it as a plain block
-under the masthead there.
+`coverAlt` is optional and describes the image on the project page. On cards the
+picture is decorative, because the card already says in text what the project
+is.
 
-`coverAlt` is optional and should usually be left out. These images are
-atmosphere, and the row already says in text what the project is; describing
-the picture as well makes a screen reader read the same entry twice.
+`highlights` are the key figures: a short `value` set large, and a `label` that
+finishes the sentence. The first two or three show on the card and all of them
+form the "at a glance" strip on the project page. Only use figures that the body
+below also states and explains. Quote a value that YAML would read as a number
+(`'7'`), or the build fails.
+
+`track` decides which colour marks the project: iris for `software`, ember for
+`games`. It defaults to `software`.
+
+Open work (`upcoming`, `live`, `in-progress`) is listed first. The first
+project gets a wide card when the number of projects is odd.
 
 ---
 
@@ -97,15 +107,18 @@ authors:                  # full list, in publication order, as printed
   - Magnus Quist
   - Rasmus Helleberg Eriksen
 institution: University of Southern Denmark, Odense, Denmark   # optional
-venue: ACM SIGCHI Symposium on Engineering Interactive Computing Systems 2027
-venueShort: EICS 2027     # optional
+venue: 49th IEEE/ACM International Conference on Software Engineering (ICSE 2027)
+venueShort: ICSE 2027     # optional, used on badges and in the hero
 year: 2027
 type: conference          # journal | conference | workshop | preprint
                           # thesis | chapter | poster
-status: under-review      # published | accepted | under-review
+status: accepted          # published | accepted | under-review
                           # preprint | in-preparation
-statusNote: Round 1, submission 8586   # optional, shown beside the venue
+statusNote: Authors' preprint          # optional, shown beside the venue
 project: federated-recommendation      # optional, slug of a project
+highlights:               # optional, up to four key figures
+  - value: '422'
+    label: verified product replacements
 abstract: >-
   Pasted verbatim. Rendered on the page and used as the meta description.
 
@@ -115,7 +128,7 @@ doi: 10.0000/example      # bare DOI or full URL, both work
 arxiv: 2501.00000         # bare id or full URL
 pdf: https://example.com/thesis.pdf
 code: https://github.com/…
-dataset: https://example.com/data
+dataset: https://example.com/data   # shown as "Replication package"
 tags: [Federated learning, Edge computing]
 bibtex: |                 # note the pipe, it keeps line breaks
   @mastersthesis{quist2025federated,
@@ -151,11 +164,14 @@ a label:
 | `preprint`       | yes         | no                               |
 | `in-preparation` | yes         | no                               |
 
-Anything not yet published suppresses the Scholar citation tags and adds a note
-to the page explaining that details may change. Emitting those tags for a paper
-still in review would let Scholar index it as though it had appeared, which
-misrepresents the record. When a paper is accepted, change `status` and the tags
-switch on by themselves.
+Anything short of `accepted` suppresses the Scholar citation tags. Emitting
+those tags for a paper still in review would let Scholar index it as though it
+had appeared, which misrepresents the record. Every status other than
+`published` also adds a short note to the page saying where the paper stands;
+the wording lives in `statusNote` in `app/composables/usePaper.ts`.
+
+The most recent paper with status `accepted` or `published` is announced in the
+pill above the home-page headline.
 
 ### Linking a paper to a project
 
@@ -164,6 +180,8 @@ link in **both** directions automatically:
 
 - The paper page shows a "From the project" card.
 - The project page shows a "Publication" card.
+
+An author whose name matches a founder is linked to their page.
 
 Leave `project` out for standalone papers. Nothing else needs changing.
 
@@ -237,19 +255,17 @@ cv:
 Long-form bio in markdown.
 ```
 
-`avatar` is treated exactly like a project's `cover`: it sits against the right
-edge of the person's row on `/` and `/about`, faded into it, at about half
-saturation. The crop is lifted so a face lands in frame, so any reasonably
-framed portrait works — but the row slot is wide and short, and someone standing
-a long way back will read as a landscape with a person in it. Head and
-shoulders is the shape to aim for. The founder's own page does not show it.
+`avatar` is the portrait: a tall crop on the person's card on `/` and `/about`,
+and a wide one beside their name on their own page. The crop is lifted so a face
+lands in frame. Head and shoulders is the shape to aim for. With no `avatar`
+the card shows the studio's two discs instead.
 
 ### The three section kinds
 
 | `kind`     | Layout                                    | Good for                    |
 | ---------- | ----------------------------------------- | --------------------------- |
-| `timeline` | Date column left, title/org/bullets right | Jobs, degrees, publications |
-| `list`     | One line each, date right-aligned         | Talks, awards, service      |
+| `timeline` | Date column left, title/org/bullets right | Jobs, degrees               |
+| `list`     | Year left, title and one line right       | Publications, talks, awards |
 | `grid`     | Two columns, title plus short description | Certifications, languages   |
 
 The page also collects automatically: projects listing the person in
@@ -283,7 +299,13 @@ Body copy.
 ## Things that are not in `content/`
 
 Edit [`app/app.config.ts`](app/app.config.ts) for the studio name, tagline,
-email, location, founding year, navigation and social links.
+email, location, founding year, navigation and social links. It also holds the
+two blocks that tell the studio's story:
+
+- `studio.tracks`: the two panels under the home-page hero, currently
+  "Software" and "Next".
+- `studio.story`: the timeline on `/` and `/about`, oldest first. Add an entry
+  when something worth a line happens, and give it a `to` if it has a page.
 
 Edit the `site` block in [`nuxt.config.ts`](nuxt.config.ts) for the canonical
 domain used by the sitemap and OG tags.
@@ -296,14 +318,10 @@ re-check contrast ratios if you do.
 
 ## Before going live
 
-- [ ] Add Rasmus's earlier employment history to `content/people/rasmus.md`, or
-      leave the Experience section as the QH Studios entry alone
-- [ ] Decide what the `untitled-game` entry should say, and flip `page: true`
-      once there is a write-up behind it
-- [ ] Replace `Placeholder University` with the real institution
+- [ ] Add the start date of Rasmus's Gibotech role to
+      `content/people/rasmus.md`, and any earlier roles
 - [ ] Fill in real social URLs in `app/app.config.ts`
-- [ ] Add a `pdf:` link to the EICS paper once there is one to share
-- [ ] When EICS 2027 responds, update `status:` on the paper (accepted turns the
-      Google Scholar citation tags back on)
+- [ ] Add `pdf:` and `doi:` to the ICSE paper once the proceedings are out, and
+      change its `status:` to `published`
 - [ ] Confirm `hi@qhstudios.dk` is a real mailbox
 - [ ] Run `npm run generate` once locally and check for schema errors

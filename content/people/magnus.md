@@ -1,17 +1,17 @@
 ---
 name: Magnus Quist
 slug: magnus
-role: Co-founder, Full-stack Software Engineer
+role: Co-founder, Software Engineer
 location: Odense, Denmark
 avatar: /people/magnus.jpg
 summary: >-
-  Full-stack software engineer working across frontend and backend, currently
-  building payment and transaction infrastructure for a marketplace with over
-  1.5 million active users.
+  Full-stack software engineer and consultant. At Hesehus I work across several
+  companies' solutions at once, moving between the interface, the services
+  behind it and the integrations in between.
 focus:
+  - Consulting across client solutions
   - Full-stack development
-  - TypeScript and Vue
-  - Backend services and APIs
+  - Backend services and integrations
 socials:
   github: https://github.com/MagnusQuist
   linkedin: ''
@@ -19,30 +19,40 @@ socials:
 weight: 1
 
 cv:
-  headline: Full-stack Software Engineer
-  updated: 2026-08-05
+  headline: Software Engineer and consultant, full-stack
+  updated: 2026-12-19
   email: magnus@qhstudios.dk
   website: https://qhstudios.dk
   summary: >-
-    Full-stack software engineer. I build applications end to end, from the
+    Full-stack software engineer working as a consultant. I move between
+    different companies' solutions and build end to end in each, from the
     interface down to the services behind it, mostly in TypeScript, Vue, Node,
     Java and Python. What I care about is that the thing is still readable and
-    still working a year after it shipped.
+    still working a year after it shipped, for whoever owns it next.
   sections:
     - title: Experience
       kind: timeline
       entries:
+        - title: Software Engineer
+          org: Hesehus
+          location: Odense, Denmark
+          start: 2026-11
+          summary: >-
+            Consultancy work across several companies' solutions at the same
+            time, rather than a single product.
+
         - title: Full-stack Software Engineer
           org: Gul&Gratis
           location: Odense, Denmark
           start: 2026-05
+          end: 2026-10
           bullets:
-            - Architecting and implementing a new transaction system across payment gateways and logistics providers.
-            - Backend services and APIs carrying high-volume e-commerce traffic.
-            - Maintaining a marketplace platform with over 1.5 million active users.
+            - Architected and implemented a new transaction system across payment gateways and logistics providers.
+            - Built backend services and APIs carrying high-volume e-commerce traffic.
+            - Maintained a marketplace platform with over 1.5 million active users.
             - Frontend work on the buying and selling flows, both interface and load time.
             - Payment security and data integrity, including the compliance requirements that come with handling money.
-            - Working in a cross-functional team on an agile cycle.
+            - Worked in a cross-functional team on an agile cycle.
 
         - title: Software Engineer
           org: Mobile Industrial Robots (MiR)
@@ -95,10 +105,10 @@ cv:
     - title: Publications
       kind: list
       entries:
-        - title: 'Nudging at the Edge: Engineering an Adaptive Recommender System with On-Device Personalization and Federated Synchronization'
-          org: Submitted to ACM EICS 2027, under review
+        - title: 'Operationalizing the Karlskrona Manifesto by Design: The Case of Sustainable Software Engineering of Adaptive Food-Nudging Systems'
+          org: ICSE 2027, Software Engineering in Society track. Accepted
           start: 2027
-          href: /papers/nudging-at-the-edge
+          href: /papers/karlskrona-manifesto-by-design
 
   skills:
     - group: Languages
@@ -120,10 +130,14 @@ work by writing down what we found stuck.
 
 ## What I work on
 
-Day to day I build full-stack products: transaction systems, APIs and the
-interfaces on top of them. Most recently that has meant payment and logistics
-integration for a marketplace serving over 1.5 million users, and before that
-frontend and backend systems for commercial robotics.
+Day to day I work as a consultant at Hesehus, across several companies'
+solutions rather than one product. Each one arrives with its own codebase, its
+own constraints and its own people, and the job is to be useful in it quickly
+and leave it in better shape than I found it.
+
+Before that I built from the inside of two products: payment and logistics
+integration for a marketplace serving over 1.5 million users, and frontend and
+backend systems for commercial robotics. That is the depth I bring with me.
 
 The through-line is owning a feature end to end. I would rather understand how a
 change moves through the UI, the service behind it and the data underneath than
@@ -138,6 +152,7 @@ largely an attempt to measure that for one specific case.
 
 ## How I like to work
 
+- Learn how a system is used before changing how it is built.
 - Write the interface before the implementation.
 - Justify a dependency by what it would cost to remove, not by what it saves today.
 - Measure before optimising, and keep the measurement afterwards.

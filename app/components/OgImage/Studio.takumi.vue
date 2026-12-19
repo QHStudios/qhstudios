@@ -5,10 +5,8 @@
  * The renderer supports a subset of CSS: no custom properties, no color-mix,
  * no grid. Everything here is inline flexbox with literal hex values on
  * purpose. Do not refactor this to use the site's design tokens; keep the
- * values in sync with main.css by hand instead.
- *
- * Grain is deliberately absent: it is a screen effect, and at OG-card scale in
- * a feed it would only read as compression noise.
+ * values in sync with main.css by hand instead (these are the dark-theme
+ * values: ground #0c0d10, iris #a09bff, ember #ff7a45).
  */
 withDefaults(
   defineProps<{
@@ -19,7 +17,7 @@ withDefaults(
   }>(),
   {
     title: 'QH Studios',
-    description: 'Two engineers building systems, and a game.',
+    description: 'Two engineers. One long argument.',
     eyebrow: 'QH Studios',
     meta: 'qhstudios.dk',
   },
@@ -34,25 +32,25 @@ withDefaults(
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-color: #1c1b19;
-      color: #f4f2ee;
+      background-color: #0c0d10;
+      color: #f2f3f5;
       padding: 68px;
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Geist', sans-serif;
     "
   >
     <div style="display: flex; flex-direction: column; flex: 1; justify-content: center">
       <div style="display: flex; align-items: center">
-        <div style="display: flex; width: 40px; height: 1px; background-color: #ff5c33" />
+        <div style="display: flex; width: 14px; height: 14px; border-radius: 7px; background-color: #a09bff" />
         <div
           style="
             display: flex;
-            margin-left: 16px;
-            font-family: 'JetBrains Mono', monospace;
+            margin-left: 14px;
+            font-family: 'Geist Mono', monospace;
             font-size: 20px;
             font-weight: 500;
-            letter-spacing: 1.1px;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
-            color: #a49c90;
+            color: #969ca8;
           "
         >
           {{ eyebrow }}
@@ -62,13 +60,14 @@ withDefaults(
       <div
         style="
           display: flex;
-          margin-top: 34px;
-          font-size: 68px;
-          font-weight: 600;
-          letter-spacing: -2px;
-          line-height: 1.04;
-          color: #f4f2ee;
-          max-width: 990px;
+          margin-top: 30px;
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: 66px;
+          font-weight: 700;
+          letter-spacing: -2.4px;
+          line-height: 1.05;
+          color: #f2f3f5;
+          max-width: 1020px;
         "
       >
         {{ title }}
@@ -78,11 +77,11 @@ withDefaults(
         v-if="description"
         style="
           display: flex;
-          margin-top: 28px;
+          margin-top: 26px;
           font-size: 26px;
           line-height: 1.45;
-          color: #cdc7bd;
-          max-width: 880px;
+          color: #c3c7d0;
+          max-width: 900px;
         "
       >
         {{ description }}
@@ -94,19 +93,30 @@ withDefaults(
         display: flex;
         align-items: center;
         justify-content: space-between;
-        border-top: 1px solid #2b2926;
+        border-top: 1px solid #252830;
         padding-top: 30px;
       "
     >
       <div style="display: flex; align-items: center">
-        <div style="display: flex; width: 5px; height: 26px; background-color: #ff5c33" />
+        <div style="display: flex; width: 30px; height: 30px; border-radius: 15px; background-color: #a09bff" />
         <div
           style="
             display: flex;
-            margin-left: 14px;
-            font-size: 28px;
-            font-weight: 600;
-            letter-spacing: -1.1px;
+            width: 30px;
+            height: 30px;
+            margin-left: -11px;
+            border-radius: 15px;
+            background-color: #ff7a45;
+          "
+        />
+        <div
+          style="
+            display: flex;
+            margin-left: 16px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
           "
         >
           QH
@@ -114,11 +124,12 @@ withDefaults(
         <div
           style="
             display: flex;
-            margin-left: 10px;
-            font-size: 28px;
-            font-weight: 400;
-            letter-spacing: -1.1px;
-            color: #cdc7bd;
+            margin-left: 9px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: #969ca8;
           "
         >
           Studios
@@ -128,11 +139,11 @@ withDefaults(
       <div
         style="
           display: flex;
-          font-family: 'JetBrains Mono', monospace;
+          font-family: 'Geist Mono', monospace;
           font-size: 20px;
           font-weight: 500;
           letter-spacing: 0.9px;
-          color: #a49c90;
+          color: #969ca8;
         "
       >
         {{ meta }}

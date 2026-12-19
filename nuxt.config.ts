@@ -31,7 +31,7 @@ export default defineNuxtConfig({
   ],
 
   // Social cards, rendered to PNG at build time from app/components/OgImage/.
-  // Each page picks its template with defineOgImageComponent('Studio', …).
+  // Each page picks its template with defineOgImage('Studio', …).
   // Fonts come from @nuxt/fonts; the module resolves them itself.
   ogImage: {
     defaults: { width: 1200, height: 630 },
@@ -55,26 +55,13 @@ export default defineNuxtConfig({
   fonts: {
     // Self-hosted at build time, so no runtime request to Google.
     families: [
-      // Display and body. An industrial grotesque rather than another neutral
-      // UI sans: it holds up at the display sizes the hero and log rows use,
-      // where a face like Inter or Plus Jakarta Sans just gets bigger.
-      { name: 'Archivo', provider: 'google', weights: [400, 500, 600, 700] },
-      // Not a code font here. Mono carries every label, index, year, status
-      // and tag on the site, so it is loaded as a primary face — and it is
-      // chosen on the same terms as a body face would be, for how it reads at
-      // 13px, not for how it looks in a code block.
-      //
-      // This was IBM Plex Mono. Plex is a fine typeface and the wrong one for
-      // this job: it has a small x-height and narrow, closed letterforms, so
-      // at label size its lowercase is tiny relative to its caps and its
-      // apertures shut. JetBrains Mono was drawn for reading rather than for
-      // scanning code — its x-height is among the tallest of any monospace,
-      // and the extra height is exactly what small text has none of.
-      //
-      // 600 is not optional: labels are set in it, and without the real
-      // SemiBold the browser synthesises one by smearing the 500, which is
-      // exactly the mushy look the weight was raised to fix.
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500, 600] },
+      // Display. A grotesque with some character in its joins, used only for
+      // headlines and figures, where that character is legible.
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [500, 600, 700, 800] },
+      // Body and interface. Chosen for how it reads at 17px in a long column.
+      { name: 'Geist', provider: 'google', weights: [400, 500, 600, 700] },
+      // Small technical metadata only: years, versions, code.
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
     ],
   },
 
@@ -132,35 +119,21 @@ export default defineNuxtConfig({
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
 
       /**
-       * One inline script, and it may only ever do this.
+       * One inline script, and it may only ever do this: read the stored theme
+       * override and put it back on <html> before the first paint, so a reader
+       * who chose a theme does not get a flash of the other one.
        *
-       * The previous inline bootstrap was removed for good reason: it marked
-       * the document as scripted so a scroll-reveal could hide content, and it
-       * needed a 2.5s failsafe timer for the case where the bundle never
-       * arrived and the page would otherwise have stayed blank forever. This
-       * one is the opposite shape. It reads the two stored overrides — the theme
-       * polarity and the accent palette — and puts them back on <html> before
-       * the first paint, so a reader who asked for either does not get a flash
-       * of the default first.
+       * If it never runs, `prefers-color-scheme` picks the theme and the site
+       * is entirely correct, just not overridden. Nothing waits on it.
        *
-       * If it never runs, `prefers-color-scheme` picks the theme, the base
-       * `:root` block supplies the vermilion accent, and the site is entirely
-       * correct — just not overridden. It cannot strand content, because
-       * nothing waits on it.
-       *
-       * Both values are checked against a literal whitelist rather than written
-       * straight through. Neither has any business being an arbitrary string on
-       * an attribute that stylesheets select on, and localStorage is writable by
-       * anything that has already got a foothold on the origin.
-       *
-       * Kept as one line of ES5 in a try/catch on purpose: it runs render-
-       * blocking, ahead of everything, and localStorage throws outright in some
-       * privacy modes.
+       * The value is checked against a literal whitelist rather than written
+       * straight through, and the whole thing is one line of ES5 in a
+       * try/catch because localStorage throws outright in some privacy modes.
        */
       script: [
         {
           innerHTML:
-            "try{var d=document.documentElement,t=localStorage.getItem('qh-theme'),a=localStorage.getItem('qh-accent');if(t==='light'||t==='dark'){d.dataset.theme=t}if(/^(vermilion|rose|violet|azure|emerald)$/.test(a)){d.dataset.accent=a}}catch(e){}",
+            "try{var d=document.documentElement,t=localStorage.getItem('qh-theme');if(t==='light'||t==='dark'){d.dataset.theme=t}}catch(e){}",
           tagPosition: 'head',
         },
       ],
@@ -168,9 +141,9 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         // Paired, so the browser chrome matches whichever theme is showing.
-        // Kept in step with --qh-ground in app/assets/css/main.css.
-        { name: 'theme-color', content: '#1c1b19', media: '(prefers-color-scheme: dark)' },
-        { name: 'theme-color', content: '#faf9f7', media: '(prefers-color-scheme: light)' },
+        // Kept in step with --qh-bg in app/assets/css/main.css.
+        { name: 'theme-color', content: '#0c0d10', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#f5f5f2', media: '(prefers-color-scheme: light)' },
       ],
     },
   },

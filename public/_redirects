@@ -1,0 +1,10 @@
+# Cloudflare redirect rules, honoured by Workers static assets and Pages.
+# Not used by `nuxt dev`.
+
+# The EICS 2027 submission was replaced by the ICSE 2027 paper on the same
+# system, so links to the old page land on the new one.
+/papers/nudging-at-the-edge /papers/karlskrona-manifesto-by-design 301
+
+# A project page that was removed. Its old address lands on the work index
+# rather than on a 404.
+/work/untitled-game /work 301

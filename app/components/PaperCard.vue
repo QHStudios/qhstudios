@@ -2,28 +2,21 @@
 import type { PapersCollectionItem } from '@nuxt/content'
 
 /**
- * A publication as a log row. The row is not itself a link because a paper has
- * several destinations that are not interchangeable — the abstract, the PDF,
- * the DOI, the code — so they are listed rather than hidden behind one target.
+ * A publication as the page's one dark panel.
+ *
+ * The panel is not itself a link, because a paper has several destinations
+ * that are not interchangeable: its page here, the PDF, the DOI, the
+ * replication package. They are listed as buttons, with the page first.
  */
 const props = defineProps<{
   paper: PapersCollectionItem
   /** Names rendered in full ink, so studio authorship is scannable. */
   highlightAuthors?: string[]
-  /** Position in the list. Zero-padded for the gutter; omit to hide the index. */
-  index?: number
 }>()
 
-const { typeLabel, statusLabel, needsStatusBadge } = usePaper()
+const { typeLabel, statusLabel, needsStatusBadge, resources } = usePaper()
 
-const resources = computed(() => {
-  const p = props.paper
-  return [
-    p.pdf && { label: 'PDF', href: p.pdf },
-    p.doi && { label: 'DOI', href: p.doi.startsWith('http') ? p.doi : `https://doi.org/${p.doi}` },
-    p.code && { label: 'Code', href: p.code },
-  ].filter(Boolean) as { label: string; href: string }[]
-})
+const links = computed(() => resources(props.paper))
 
 function isHighlighted(author: string) {
   return props.highlightAuthors?.some((name) => author.includes(name))
@@ -31,55 +24,59 @@ function isHighlighted(author: string) {
 </script>
 
 <template>
-  <article class="qh-row">
-    <div class="qh-grid">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 md:flex-col md:items-start md:gap-2">
-        <span v-if="index !== undefined" class="qh-index">
-          {{ String(index).padStart(2, '0') }}
-        </span>
-        <span class="qh-mono">{{ paper.year }}</span>
-        <span v-if="needsStatusBadge(paper.status)" class="qh-status">
-          {{ statusLabel[paper.status ?? 'published'] }}
-        </span>
+  <article class="qh-inverse qh-track-software p-7 md:p-12 lg:p-14">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <span v-if="needsStatusBadge(paper.status)" class="qh-badge qh-badge-live">
+        {{ statusLabel[paper.status ?? 'published'] }}
+      </span>
+      <span class="qh-meta">
+        {{ typeLabel[paper.type ?? 'thesis'] }}, {{ paper.venueShort ?? paper.year }}
+      </span>
+    </div>
+
+    <h3
+      class="mt-6 max-w-4xl font-display text-[clamp(1.5rem,3.1vw,2.375rem)] leading-[1.12] font-bold tracking-[-0.03em] text-balance"
+    >
+      <NuxtLink :to="paper.path" class="transition-colors hover:text-tone">
+        {{ paper.title }}
+      </NuxtLink>
+    </h3>
+
+    <p class="mt-6 max-w-3xl text-soft">
+      <template v-for="(author, i) in paper.authors" :key="author">
+        <span :class="isHighlighted(author) ? 'font-semibold text-ink' : ''">{{ author }}</span>
+        <span v-if="i < paper.authors.length - 1">, </span>
+      </template>
+    </p>
+
+    <dl
+      v-if="paper.highlights?.length"
+      class="mt-10 grid gap-x-8 gap-y-8 border-t border-line pt-9 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      <div v-for="item in paper.highlights" :key="item.label">
+        <dt class="sr-only">{{ item.label }}</dt>
+        <dd>
+          <p class="qh-stat-value text-tone">{{ item.value }}</p>
+          <p class="qh-stat-label" aria-hidden="true">{{ item.label }}</p>
+        </dd>
       </div>
+    </dl>
 
-      <div>
-        <p class="qh-mono">{{ typeLabel[paper.type ?? 'thesis'] }}</p>
-
-        <h3 class="mt-3 max-w-3xl text-xl leading-snug font-medium tracking-[-0.025em] text-pretty">
-          <NuxtLink :to="paper.path" class="qh-link transition-colors hover:text-accent">
-            {{ paper.title }}
-          </NuxtLink>
-        </h3>
-
-        <p class="mt-3 max-w-3xl text-muted">
-          <template v-for="(author, i) in paper.authors" :key="author">
-            <span :class="isHighlighted(author) ? 'font-medium text-ink' : ''">{{ author }}</span>
-            <span v-if="i < paper.authors.length - 1">, </span>
-          </template>
-        </p>
-
-        <p class="qh-mono-plain mt-2">{{ paper.venue }}</p>
-
-        <!--
-          Destinations as a mono list rather than a row of buttons. Four filled
-          buttons of equal weight say nothing about which one you want; the
-          abstract is the default read, so it leads and the rest follow it.
-        -->
-        <div class="qh-tags qh-mono mt-5">
-          <NuxtLink :to="paper.path" class="qh-link text-ink">Read abstract</NuxtLink>
-          <a
-            v-for="resource in resources"
-            :key="resource.label"
-            :href="resource.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="qh-link hover:text-ink"
-          >
-            {{ resource.label }}
-          </a>
-        </div>
-      </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <NuxtLink :to="paper.path" class="qh-btn qh-btn-primary group">
+        Read about the paper
+        <span aria-hidden="true" class="qh-arrow">&rarr;</span>
+      </NuxtLink>
+      <a
+        v-for="link in links"
+        :key="link.href"
+        :href="link.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="qh-btn"
+      >
+        {{ link.label }}
+      </a>
     </div>
   </article>
 </template>

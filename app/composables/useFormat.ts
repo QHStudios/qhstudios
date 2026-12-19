@@ -21,11 +21,15 @@ export function useFormat() {
     return new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' }).format(date)
   }
 
-  /** A CV date range, with open-ended roles reading as "Present". */
+  /**
+   * A CV date range, with open-ended roles reading as "Present". An entry with
+   * no start date shows its end alone, so a current role whose start has not
+   * been filled in reads "Present" rather than leaving the column empty.
+   */
   function range(start?: string, end?: string) {
     const from = shortDate(start)
     const to = end ? shortDate(end) : 'Present'
-    if (!from) return to === 'Present' ? '' : to
+    if (!from) return to
     return `${from} - ${to}`
   }
 

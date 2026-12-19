@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { longDate } = useFormat()
-const { statusLabel, isActive } = useProject()
+const { statusLabel, isMoving, trackClass, orderForDisplay, hasPage } = useProject()
 
 const { data: project } = await useAsyncData(`project-${route.path}`, () =>
   queryCollection('projects').path(route.path).first(),
@@ -11,19 +11,33 @@ if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
-/** Contributors, plus any paper that names this project. */
+/** Contributors, any paper that names this project, and the project after it. */
 const { data: related } = await useAsyncData(`project-related-${route.path}`, async () => {
   const slug = route.path.split('/').pop() ?? ''
-  const [everyone, papers] = await Promise.all([
-    queryCollection('people').all(),
+  const [everyone, papers, projects] = await Promise.all([
+    queryCollection('people').order('weight', 'ASC').all(),
     queryCollection('papers').where('draft', '=', false).all(),
+    queryCollection('projects')
+      .where('draft', '=', false)
+      .order('year', 'DESC')
+      .order('weight', 'ASC')
+      .all(),
   ])
+
+  // "Next" walks the same order the work index shows, and wraps, so the last
+  // write-up leads back to the first instead of to a dead end.
+  const readable = orderForDisplay(projects).filter((p) => hasPage(p))
+  const at = readable.findIndex((p) => p.path === route.path)
+  const next = readable.length > 1 && at !== -1 ? readable[(at + 1) % readable.length] : null
 
   return {
     contributors: everyone.filter((person) =>
       (project.value?.contributors ?? []).includes(person.slug),
     ),
     papers: papers.filter((paper) => paper.project === slug),
+    next: next
+      ? { path: next.path, title: next.title, kind: next.kind, cover: next.cover, track: next.track }
+      : null,
   }
 })
 
@@ -35,8 +49,11 @@ const facts = computed(() =>
     { label: 'Status', value: statusLabel[status.value] },
     project.value?.role && { label: 'Role', value: project.value.role },
     project.value?.client && { label: 'Client', value: project.value.client },
+    project.value?.date && { label: 'Updated', value: longDate(project.value.date) },
   ].filter(Boolean) as { label: string; value: string }[],
 )
+
+const toc = computed(() => project.value?.body?.toc?.links ?? [])
 
 useSeoMeta({
   title: () => project.value?.title,
@@ -54,49 +71,30 @@ defineOgImage('Studio', {
 </script>
 
 <template>
-  <article v-if="project">
-    <div class="qh-shell pt-8">
-      <NuxtLink to="/work" class="qh-mono qh-link hover:text-ink">Work index</NuxtLink>
-    </div>
+  <article v-if="project" :class="trackClass(project)">
+    <div class="qh-progress print:hidden" aria-hidden="true" />
 
-    <!--
-      Masthead. Was a tinted rounded card; the page now opens on the same ground
-      as everything else, with the metadata line and the rule doing the framing
-      a coloured box used to do.
-
-      The cover image bleeds off the right edge and fades out before it reaches
-      the headline, the same way it does in the log row the reader arrived from.
-      Below `lg` there is no column to spare and it falls back to the block
-      under this header instead.
-    -->
-    <header
-      class="qh-hero qh-shell qh-enter pt-10 pb-14 md:pt-14 md:pb-20"
-      :class="project.cover && 'qh-hero-has-media'"
-    >
-      <!-- Plain <img> for the same reason as in ProjectCard: this site is
-           prerendered with no server, and /_ipx/… sources need one. -->
-      <img
-        v-if="project.cover"
-        :src="project.cover"
-        :alt="project.coverAlt ?? ''"
-        class="qh-hero-media"
-        decoding="async"
-      >
-
-      <div class="qh-tags qh-mono">
-        <span v-if="project.kind">{{ project.kind }}</span>
-        <span>{{ project.year }}</span>
+    <header class="qh-shell qh-enter pt-10 md:pt-14">
+      <div>
+        <NuxtLink to="/work" class="qh-back">
+          <span aria-hidden="true" class="qh-arrow-back">&larr;</span>
+          All work
+        </NuxtLink>
       </div>
 
-      <h1 class="qh-display mt-6 max-w-4xl text-[clamp(2.125rem,5vw,3.5rem)]">
-        {{ project.title }}
-      </h1>
+      <div class="mt-9 flex flex-wrap items-center gap-2">
+        <span v-if="project.kind" class="qh-badge">{{ project.kind }}</span>
+        <span class="qh-badge qh-badge-neutral" :class="isMoving(status) && 'qh-badge-live'">
+          {{ statusLabel[status] }}
+        </span>
+        <span class="qh-data ml-1">{{ project.year }}</span>
+      </div>
 
-      <p class="qh-lede mt-7 text-muted">
-        {{ project.summary }}
-      </p>
+      <h1 class="qh-h1 mt-6 max-w-5xl">{{ project.title }}</h1>
 
-      <div v-if="project.links?.length" class="mt-10 flex flex-wrap gap-3">
+      <p class="qh-lede mt-7 max-w-3xl">{{ project.summary }}</p>
+
+      <div v-if="project.links?.length" class="mt-9 flex flex-wrap gap-3">
         <a
           v-for="(link, i) in project.links ?? []"
           :key="link.href"
@@ -107,106 +105,119 @@ defineOgImage('Studio', {
           :class="i === 0 && 'qh-btn-primary'"
         >
           {{ link.label }}
+          <span aria-hidden="true">&nearr;</span>
         </a>
       </div>
     </header>
 
-    <!-- The narrow-screen home for the cover, where the masthead has no room
-         to hold it. Hidden once the hero takes it over at `lg`. -->
-    <div v-if="project.cover" class="qh-shell pb-4 lg:hidden">
-      <!-- Held at the same saturation as the masthead's copy of it, so the
-           image does not change character with the viewport. -->
-      <img
-        :src="project.cover"
-        :alt="project.coverAlt ?? ''"
-        class="w-full brightness-[1.12] saturate-[.46]"
-        decoding="async"
-      >
+    <!-- The cover, as a picture: full colour, full width, in a frame. -->
+    <div v-if="project.cover" class="qh-shell mt-12 md:mt-16">
+      <div class="qh-media aspect-[16/9] rounded-lg md:aspect-[21/9] md:rounded-xl">
+        <img :src="project.cover" :alt="project.coverAlt ?? ''" decoding="async">
+      </div>
     </div>
 
-    <hr class="qh-rule qh-rule-strong" />
+    <!-- At a glance -->
+    <section v-if="project.highlights?.length" class="qh-shell mt-12 md:mt-16" aria-label="At a glance">
+      <StatGrid :items="project.highlights" />
+    </section>
 
-    <!-- Body and sidebar -->
-    <div class="qh-shell py-14 md:py-20">
-      <div class="grid gap-14 md:grid-cols-12 md:gap-16">
-        <div class="md:col-span-7 lg:col-span-8">
+    <div class="qh-shell py-14 md:py-24">
+      <div class="grid gap-x-16 gap-y-14 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-8">
           <ContentRenderer :value="project" class="qh-prose" />
         </div>
 
         <!--
-          The sidebar is a spec sheet, not a stack of cards. Every value hangs
-          off the same ruled two-column grid the log rows use.
+          The sidebar is a spec sheet that scrolls away, followed by the table
+          of contents, which does not: it is the last child of a column as
+          tall as the article, so `sticky` keeps it in view for the whole read.
         -->
-        <aside class="md:col-span-5 lg:col-span-4">
-          <div class="sticky top-24 flex flex-col gap-10">
-            <div>
-              <p class="qh-mono border-b border-line-strong pb-3">Details</p>
-
-              <dl>
-                <div
-                  v-for="fact in facts"
-                  :key="fact.label"
-                  class="flex items-baseline justify-between gap-6 border-b border-line py-3"
-                >
-                  <dt class="qh-mono">{{ fact.label }}</dt>
-                  <dd
-                    class="text-right text-sm"
-                    :class="
-                      fact.label === 'Status' && isActive(status) ? 'text-accent' : 'text-ink'
-                    "
-                  >
-                    {{ fact.value }}
-                  </dd>
-                </div>
-
-                <div v-if="project.date" class="flex items-baseline justify-between gap-6 py-3">
-                  <dt class="qh-mono">Updated</dt>
-                  <dd class="text-right text-sm">{{ longDate(project.date) }}</dd>
+        <aside class="flex flex-col gap-6 lg:col-span-4">
+            <div class="qh-card p-6">
+              <p class="qh-side-title">Details</p>
+              <dl class="qh-facts mt-3">
+                <div v-for="fact in facts" :key="fact.label">
+                  <dt>{{ fact.label }}</dt>
+                  <dd>{{ fact.value }}</dd>
                 </div>
               </dl>
             </div>
 
-            <div v-if="project.stack?.length">
-              <p class="qh-mono border-b border-line-strong pb-3">Stack</p>
-              <div class="qh-tags qh-mono mt-4 text-muted">
-                <span v-for="tech in project.stack ?? []" :key="tech">{{ tech }}</span>
-              </div>
-            </div>
-
-            <div v-if="related?.contributors.length || project.collaborators?.length">
-              <p class="qh-mono border-b border-line-strong pb-3">Built by</p>
-              <ul class="mt-4 space-y-3">
+            <div v-if="related?.contributors.length || project.collaborators?.length" class="qh-card p-6">
+              <p class="qh-side-title">Built by</p>
+              <ul class="mt-4 space-y-3.5">
                 <li v-for="person in related?.contributors ?? []" :key="person.id">
-                  <NuxtLink :to="`/${person.slug}`" class="qh-link hover:text-accent">
+                  <NuxtLink :to="`/${person.slug}`" class="qh-link font-medium">
                     {{ person.name }}
                   </NuxtLink>
                 </li>
                 <li v-for="person in project.collaborators ?? []" :key="person.name">
-                  <span>{{ person.name }}</span>
-                  <span v-if="person.role" class="qh-mono-plain block">{{ person.role }}</span>
+                  <span class="text-ink">{{ person.name }}</span>
+                  <span v-if="person.role" class="qh-meta block">{{ person.role }}</span>
                 </li>
               </ul>
             </div>
 
+            <div v-if="project.stack?.length" class="qh-card p-6">
+              <p class="qh-side-title">Stack</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span v-for="tech in project.stack ?? []" :key="tech" class="qh-chip">{{ tech }}</span>
+              </div>
+            </div>
+
             <!-- Papers that came out of this project -->
-            <div v-if="related?.papers.length">
-              <p class="qh-mono border-b border-line-strong pb-3">
+            <div v-if="related?.papers.length" class="qh-card qh-track-software p-6">
+              <p class="qh-side-title">
                 {{ related.papers.length === 1 ? 'Publication' : 'Publications' }}
               </p>
-              <ul class="mt-4 space-y-4">
+              <ul class="mt-4 space-y-5">
                 <li v-for="paper in related.papers" :key="paper.id">
-                  <NuxtLink :to="paper.path" class="block">
-                    <span class="qh-link hover:text-accent">{{ paper.title }}</span>
-                    <span class="qh-mono-plain mt-1 block">
-                      {{ paper.venue }}, {{ paper.year }}
+                  <NuxtLink :to="paper.path" class="group block">
+                    <span class="font-medium text-ink transition-colors group-hover:text-tone">
+                      {{ paper.title }}
+                    </span>
+                    <span class="qh-meta mt-1.5 block">
+                      {{ paper.venueShort ?? paper.venue }}
+                      <span aria-hidden="true" class="qh-arrow ml-1">&rarr;</span>
                     </span>
                   </NuxtLink>
                 </li>
               </ul>
             </div>
-          </div>
+
+            <!-- Grows to fill the rest of the column, which is what gives the
+                 sticky list inside it room to travel. -->
+            <div v-if="toc.length" class="hidden flex-1 lg:block">
+              <PageToc :links="toc" class="sticky top-28 pt-2" />
+            </div>
         </aside>
       </div>
     </div>
+
+    <!-- Where to go next, so a write-up never ends on a dead end. -->
+    <nav v-if="related?.next" class="qh-shell pb-4" aria-label="Next project">
+      <NuxtLink
+        :to="related.next.path"
+        class="qh-card qh-card-link group flex flex-col overflow-hidden sm:flex-row sm:items-stretch"
+        :class="trackClass(related.next)"
+      >
+        <div class="flex flex-1 flex-col justify-center p-7 md:p-10">
+          <p class="qh-kicker">Next</p>
+          <p class="qh-h2 mt-4 transition-colors group-hover:text-tone">{{ related.next.title }}</p>
+          <p class="mt-5 inline-flex items-center gap-2 font-semibold">
+            {{ related.next.kind ?? 'Project' }}
+            <span aria-hidden="true" class="qh-arrow">&rarr;</span>
+          </p>
+        </div>
+        <div
+          v-if="related.next.cover"
+          class="qh-media aspect-[16/9] shrink-0 sm:aspect-auto sm:min-h-[15rem] sm:w-[40%]"
+          aria-hidden="true"
+        >
+          <img :src="related.next.cover" alt="" loading="lazy" decoding="async" class="sm:absolute sm:inset-0">
+        </div>
+      </NuxtLink>
+    </nav>
   </article>
 </template>

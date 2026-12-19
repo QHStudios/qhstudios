@@ -1,31 +1,24 @@
 <script setup lang="ts">
 /**
- * Text-only wordmark. There is still no logo mark: a two-person studio reads
- * more credible with a name set well than with a symbol it has not earned yet.
+ * The wordmark: two overlapping discs and the name.
  *
- * The ornament is a filled block rather than the accent full stop the previous
- * wordmark carried. A full stop is punctuation borrowed as a logo. The block is
- * the same shape and the same colour as the bar that wipes into a build-log row
- * and the rule that marks the current nav item, so the mark is built out of the
- * site's own vocabulary instead of sitting outside it.
+ * The discs are the studio in one glyph: two engineers, in the site's two
+ * colours, and the overlap is where they agree.
+ * They are drawn from the same tokens as the rest of the page, so the mark
+ * follows the theme without a second asset.
  */
-withDefaults(
-  defineProps<{
-    variant?: 'full' | 'compact'
-  }>(),
-  { variant: 'full' },
-)
-
 const { studio } = useAppConfig()
 </script>
 
 <template>
-  <span
-    class="inline-flex items-center gap-2.5 font-semibold tracking-[-0.04em] whitespace-nowrap"
-    :class="variant === 'compact' ? 'text-base' : 'text-lg'"
-  >
-    <span aria-hidden="true" class="h-3.5 w-[3px] shrink-0 bg-accent print:bg-black" />
-    <span class="text-ink">{{ studio.shortName }}</span>
-    <span v-if="variant === 'full'" class="-ml-1 font-normal text-muted">Studios</span>
+  <span class="inline-flex items-center gap-2.5 whitespace-nowrap">
+    <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" class="shrink-0">
+      <circle cx="8" cy="8" r="8" fill="var(--qh-iris)" />
+      <circle cx="18" cy="8" r="8" fill="var(--qh-ember-display)" fill-opacity="0.88" />
+    </svg>
+    <span class="font-display text-[1.1875rem] leading-none font-extrabold tracking-[-0.03em] text-ink">
+      {{ studio.shortName }}
+      <span class="font-semibold text-soft">Studios</span>
+    </span>
   </span>
 </template>

@@ -23,6 +23,16 @@ const socials = z
   })
   .partial()
 
+/**
+ * A key figure: a short value set large, and the sentence that gives it
+ * meaning. Shown as the "at a glance" strip on a project or paper page and on
+ * its card. Every figure must already be stated in the body below it.
+ */
+const highlight = z.object({
+  value: z.string(),
+  label: z.string(),
+})
+
 /** One row in a CV timeline: a job, a degree, a talk. */
 const cvEntry = z.object({
   title: z.string(),
@@ -60,11 +70,9 @@ export default defineContentConfig({
         /**
          * Whether this project has a write-up worth opening.
          *
-         * Set `false` for announced work with nothing to read yet. The entry
-         * still appears in the log and in the hero band, with a dashed rule
-         * instead of a solid one, but it renders as plain text rather than as
-         * a link — a row that highlights under the pointer and then leads to a
-         * page saying "nothing here yet" is worse than a row that sits still.
+         * Set `false` for announced work with nothing to read yet. The card
+         * still appears, but it renders as plain content rather than as a
+         * link.
          *
          * The markdown body is still the right place to keep notes; it just is
          * not published while this is false.
@@ -72,6 +80,13 @@ export default defineContentConfig({
         page: z.boolean().default(true),
         /** Shown as a small kicker on the card, e.g. "MSc thesis". */
         kind: z.string().optional(),
+        /**
+         * Which colour the project is marked with: iris for `software`,
+         * ember for `games`.
+         */
+        track: z.enum(['software', 'games']).default('software'),
+        /** Up to four key figures. See `highlight` above. */
+        highlights: z.array(highlight).default([]),
         role: z.string().optional(),
         client: z.string().optional(),
         stack: z.array(z.string()).default([]),
@@ -87,13 +102,9 @@ export default defineContentConfig({
           .default([]),
         links: z.array(link).default([]),
         /**
-         * A path under `public/`. It is used twice, and in both places it is a
-         * wash rather than a picture in a frame: bled off the right edge of the
-         * project's log row, and again off the right edge of its masthead.
-         *
-         * So it should be an image that survives being masked to nothing across
-         * two thirds of its width — something with its subject on the right and
-         * air on the left reads far better here than a centred screenshot.
+         * A path under `public/`. Shown in full colour, cropped to a wide frame
+         * (about 16:10 on a card, 21:9 on the project page), so the subject
+         * should sit near the middle.
          */
         cover: z.string().optional(),
         /** Leave unset for imagery that carries no information of its own; it
@@ -135,6 +146,8 @@ export default defineContentConfig({
         /** Free text shown beside the status, e.g. "Round 1, submission 8586". */
         statusNote: z.string().optional(),
         abstract: z.string().optional(),
+        /** Up to four key figures. See `highlight` above. */
+        highlights: z.array(highlight).default([]),
         doi: z.string().optional(),
         arxiv: z.string().optional(),
         pdf: z.string().optional(),

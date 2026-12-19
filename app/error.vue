@@ -17,38 +17,43 @@ useSeoMeta({
   <div class="flex min-h-screen flex-col">
     <AppHeader />
 
-    <main class="qh-shell flex flex-1 items-center py-20">
-      <div class="w-full max-w-2xl">
-        <div class="flex items-center gap-4">
-          <span aria-hidden="true" class="h-px w-10 bg-accent" />
-          <p class="qh-mono">Error {{ error?.statusCode ?? 500 }}</p>
-        </div>
+    <main class="qh-hero flex flex-1 items-center">
+      <div class="qh-shell w-full py-20">
+        <div class="max-w-3xl">
+          <p class="qh-kicker qh-track-games">Error {{ error?.statusCode ?? 500 }}</p>
 
-        <h1 class="qh-display mt-8 text-[clamp(2.25rem,5.6vw,3.75rem)]">
-          {{ is404 ? 'We cannot find that page.' : 'Something broke on our end.' }}
-        </h1>
+          <!-- The home page's device, the line that will not sit straight,
+               told about the page itself. -->
+          <h1 class="qh-h1 mt-6">
+            <template v-if="is404">
+              <span class="block">This page</span>
+              <span class="qh-misbehave">lost the argument.</span>
+            </template>
+            <template v-else>Something broke on our end.</template>
+          </h1>
 
-        <p class="qh-lede mt-7 text-muted">
-          {{
-            is404
-              ? 'The link may be out of date, or the page may have moved. Try one of these instead.'
-              : error?.statusMessage || 'An unexpected error occurred. Reloading may help.'
-          }}
-        </p>
+          <p class="qh-lede mt-9">
+            {{
+              is404
+                ? 'The link may be out of date, or the page may have moved. Try one of these instead.'
+                : error?.statusMessage || 'An unexpected error occurred. Reloading may help.'
+            }}
+          </p>
 
-        <div class="mt-11 flex flex-wrap gap-3">
-          <button type="button" class="qh-btn qh-btn-primary" @click="clearError({ redirect: '/' })">
-            Back to home
-          </button>
-          <NuxtLink
-            v-for="item in nav"
-            :key="item.to"
-            :to="item.to"
-            class="qh-btn"
-            @click="clearError()"
-          >
-            {{ item.label }}
-          </NuxtLink>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <button type="button" class="qh-btn qh-btn-primary" @click="clearError({ redirect: '/' })">
+              Back to home
+            </button>
+            <NuxtLink
+              v-for="item in nav"
+              :key="item.to"
+              :to="item.to"
+              class="qh-btn"
+              @click="clearError()"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </div>
         </div>
       </div>
     </main>

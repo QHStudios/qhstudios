@@ -11,7 +11,8 @@ description: >-
 
 ## Where this came from
 
-We met studying software engineering and never really worked apart after that.
+We met in high school in 2017, went on to study software engineering together,
+and never really worked apart after that.
 The bachelor project was an on-premise fleet manager for ESP32 devices, built
 because the vendor's own tool needed a cloud we were not allowed to use. The
 master's thesis was a grocery recommender that trains on the phone, so raw
@@ -32,8 +33,7 @@ of small devices that need updating, grouping and securing without a vendor in
 the middle. The thread through all of it is that correctness matters more than
 velocity, and that somebody will still be operating the result in a few years.
 
-And now a game, which is neither of those things and is the point. It is early.
-We are not going to talk about it until there is something to play.
+What comes next is not decided yet. We will come up with something.
 
 ## How we work
 

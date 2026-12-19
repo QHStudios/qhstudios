@@ -15,9 +15,9 @@ const [{ data: projects }, { data: papers }, { data: people }] = await Promise.a
 
 const founderNames = computed(() => (people.value ?? []).map((p) => p.name))
 
-const { splitLog } = useProject()
-const upcoming = computed(() => splitLog(projects.value).upcoming)
-const logEntries = computed(() => splitLog(projects.value).logEntries)
+const { orderForDisplay, hasWideLead } = useProject()
+const ordered = computed(() => orderForDisplay(projects.value))
+const leadWide = computed(() => hasWideLead(ordered.value.length))
 
 useSeoMeta({
   title: 'Work',
@@ -37,20 +37,17 @@ defineOgImage('Studio', {
     <PageHeader
       eyebrow="Work"
       title="What we have built, and what we found out."
-      lead="Two engineering projects and the research they produced. Each one started as a university project and ended somewhere more interesting."
+      lead="Engineering projects and the research they produced. Each one started as a university project and ended somewhere more interesting."
     />
 
-    <section class="qh-shell">
-      <SectionHead title="Projects" />
-
-      <div v-if="projects?.length">
-        <ProjectCard v-for="project in upcoming" :key="project.id" :project="project" />
-
+    <section class="qh-shell qh-section-tight">
+      <div v-if="ordered.length" class="grid gap-6 md:grid-cols-2">
         <ProjectCard
-          v-for="(project, i) in logEntries"
+          v-for="(project, i) in ordered"
           :key="project.id"
           :project="project"
-          :index="i + 1"
+          :wide="leadWide && i === 0"
+          :class="leadWide && i === 0 ? 'md:col-span-2' : i > 1 && 'qh-reveal'"
         />
       </div>
 
@@ -61,18 +58,20 @@ defineOgImage('Studio', {
       />
     </section>
 
-    <section v-if="papers?.length" id="publications" class="qh-shell pb-8">
-      <SectionHead title="Publications">
-        Written work that came out of the projects above.
-      </SectionHead>
+    <section v-if="papers?.length" id="publications" class="qh-shell qh-section-tight scroll-mt-24">
+      <SectionIntro kicker="Publications" title="Written work that came out of the projects." />
 
-      <PaperCard
-        v-for="(paper, i) in papers"
-        :key="paper.id"
-        :paper="paper"
-        :index="i + 1"
-        :highlight-authors="founderNames"
-      />
+      <div class="mt-12 grid gap-6">
+        <PaperCard
+          v-for="paper in papers"
+          :key="paper.id"
+          :paper="paper"
+          :highlight-authors="founderNames"
+          class="qh-reveal"
+        />
+      </div>
     </section>
+
+    <ContactPanel />
   </div>
 </template>
