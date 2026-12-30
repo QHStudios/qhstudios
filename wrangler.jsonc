@@ -1,24 +1,44 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
 
-  // Static-assets-only Worker. There is deliberately no `main` entry point:
-  // the site is fully prerendered, so there is no server-side code to run and
-  // nothing to bill. Without this file `wrangler deploy` assumes a Worker and
-  // fails looking for an entry point (`index.mjs`).
+  // Static assets plus one small Worker.
+  //
+  // The site is fully prerendered and Cloudflare serves it straight from
+  // `assets` without running any code. The Worker in `worker/` is only invoked
+  // for URLs that match no asset: the quiz API under /api/quiz, and unknown
+  // paths, which it hands back to the asset server for the 404 page.
   //
   // `name` must match the Worker/Pages project already connected to this repo.
   "name": "qhstudios",
   "compatibility_date": "2026-08-04",
+
+  // Bundled by wrangler itself at deploy time. Nuxt does not build this and
+  // must not: see the note on `nitro.preset` in nuxt.config.ts.
+  "main": "./worker/index.ts",
 
   "assets": {
     // The real build output. Nuxt also symlinks this to ./dist, but a symlink
     // is a poor thing to hand a deploy tool.
     "directory": "./.output/public",
 
+    // Lets the Worker pass a request it does not handle back to the assets.
+    "binding": "ASSETS",
+
     // Serve the prerendered 404.html with a real 404 status for unknown paths.
     // Do NOT use "single-page-application" here, because that would return 200 with
     // index.html for every miss, which is wrong for a prerendered site and
     // would let search engines index soft 404s.
     "not_found_handling": "404-page"
-  }
+  },
+
+  // One Durable Object per quiz room, addressed by its room code. It holds the
+  // room's WebSockets and its state.
+  "durable_objects": {
+    "bindings": [{ "name": "QUIZ_ROOM", "class_name": "QuizRoom" }]
+  },
+
+  // Durable Object classes are introduced by a migration, once. SQLite-backed
+  // is the storage kind the free plan allows. Never edit an applied entry:
+  // add a new tag to rename or delete a class.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuizRoom"] }]
 }

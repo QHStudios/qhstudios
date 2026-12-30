@@ -1,0 +1,3430 @@
+/* ---------------------------------------------------------------------------
+   The New Year's quiz (/quiz)
+
+   A party game, and deliberately nothing like the rest of the site. The
+   studio pages are quiet and typographic; this is a live TV studio at ten to
+   midnight: a game show cut like a sports broadcast. Nothing here uses the
+   `qh-` tokens, and nothing outside the quiz should use these.
+
+   The look, in six rules:
+
+   1. MIDNIGHT. A deep blue ground with two soft pools of studio light. It is
+      New Year's Eve and the TV is in a dim room.
+   2. THREE LIGHTS. Pink means "this, now": the main button, the word a
+      title leans on, the LIVE dot, the APPLAUS sign. Cyan is the cool one,
+      for labels and detail. Violet is the third, for variety. White slabs
+      carry what must be read at a glance, like the room code. Champagne is
+      New Year's and is used in sips: the clock, a crown. No yellow slabs:
+      yellow with black on a slant reads as roadworks. On top of those every
+      player has the colour of their mascot.
+   3. FORWARD. Shapes lean: slabs, plates and buttons are skewed ten degrees,
+      corners are cut, things arrive from the side at speed.
+   4. HEADLINES LEAN, READING STANDS UP. Barlow Condensed, heavy and italic,
+      is for the few words that shout: titles, numbers, buttons. Anything a
+      person has to actually read (a name, a question, an instruction) is
+      Barlow, upright, big and white on dark. Never skew or italicise that.
+   5. NUMBERS EVERYWHERE. Contestant numbers, a countdown, a head count in
+      scoreboard digits. It is a game; it should look like one is being kept.
+   6. NOT TOO SERIOUS. The mascots, the confetti and the copy are where the
+      jokes live. The frame around them stays sharp so they can be silly.
+
+   Every class is prefixed `nq-` (nytårsquiz) and lives under `.nq`, the stage
+   the quiz layout wraps around both pages.
+
+   Unlike main.css, none of this is in a cascade layer, so a rule here beats
+   a Tailwind utility on the same element. Use utilities next to an `nq-`
+   class only for what that class leaves alone (margins, mostly).
+--------------------------------------------------------------------------- */
+
+.nq {
+  --nq-bg: #0a0e1f;
+  --nq-panel: #131a33;
+  --nq-panel-2: #1d2649;
+  --nq-ink: #0a0e1f;
+  --nq-white: #f5f7ff;
+  --nq-dim: rgb(245 247 255 / 0.7);
+  --nq-pink: #f72b6f;
+  --nq-cyan: #3de0ff;
+  --nq-violet: #7a5cff;
+  --nq-champagne: #f1dcae;
+  /* A player's colour. Set on their card from their mascot. */
+  --team: var(--nq-pink);
+
+  /* The `--font` prefix is what lets @nuxt/fonts find and load these. */
+  --font-nq-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-nq-text: 'Barlow', system-ui, sans-serif;
+
+  --nq-skew: -10deg;
+  --nq-snap: cubic-bezier(0.2, 1.2, 0.3, 1);
+  /* How tall the broadcast bar across the top is. */
+  --nq-bar: clamp(2.75rem, 3.1vw, 8rem);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--nq-white);
+  font-family: var(--font-nq-text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color-scheme: dark;
+  background-color: var(--nq-bg);
+  background-image:
+    radial-gradient(60% 50% at 0% 100%, rgb(255 61 129 / 0.16), transparent 70%),
+    radial-gradient(55% 50% at 100% 0%, rgb(61 224 255 / 0.13), transparent 70%),
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.022) 0 2px, transparent 2px 22px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nq :focus-visible {
+  outline: 3px solid var(--nq-cyan);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Type
+--------------------------------------------------------------------------- */
+
+/* A headline. Short, loud, leaning. Not for anything longer than a few words. */
+.nq-title {
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--nq-white);
+  text-wrap: balance;
+}
+
+/* A word on a slab: the highlighter of this design. The slab leans, and the
+   word, set upright, leans with it. */
+.nq-mark {
+  display: inline-block;
+  padding: 0 0.26em 0.04em;
+  background-color: var(--nq-pink);
+  color: #fff;
+  font-style: normal;
+  transform: skewX(var(--nq-skew));
+}
+
+.nq-mark-white {
+  background-color: var(--nq-white);
+  color: var(--nq-ink);
+}
+
+/* Something to read. Upright, roomy, bright. */
+.nq-lede {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--nq-dim);
+  text-wrap: pretty;
+}
+
+.nq-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-nq-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nq-cyan);
+}
+
+/* Scoreboard digits: a number that is being kept. */
+.nq-digits {
+  display: inline-block;
+  padding: 0 0.3em;
+  background-color: #000;
+  color: var(--nq-cyan);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 0 0 0.06em rgb(255 255 255 / 0.16);
+}
+
+/* ---------------------------------------------------------------------------
+   Objects
+--------------------------------------------------------------------------- */
+
+/* A panel: a dark surface with two corners cut off. */
+.nq-panel {
+  --cut: 1.1rem;
+  background-color: var(--nq-panel);
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+
+/* A button is a leaning slab with a shadow thrown behind it, as if it were
+   already moving. Its label is a headline. */
+.nq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 3.5rem;
+  padding: 0.4rem 1.7rem;
+  border: 0;
+  background-color: var(--nq-pink);
+  color: #fff;
+  box-shadow: 6px 6px 0 rgb(255 255 255 / 0.16);
+  font-family: var(--font-nq-display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 1.625rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transform: skewX(var(--nq-skew));
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 90ms ease,
+    box-shadow 90ms ease,
+    background-color 120ms ease;
+}
+
+.nq-btn:hover {
+  background-color: #ff5c93;
+}
+
+.nq-btn:active {
+  transform: skewX(var(--nq-skew)) translate(4px, 4px);
+  box-shadow: 2px 2px 0 rgb(255 255 255 / 0.16);
+}
+
+.nq-btn:disabled {
+  background-color: #2b3456;
+  color: rgb(245 247 255 / 0.4);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: skewX(var(--nq-skew));
+}
+
+.nq-btn-cyan {
+  background-color: var(--nq-cyan);
+  color: var(--nq-ink);
+}
+
+.nq-btn-cyan:hover {
+  background-color: #86ecff;
+}
+
+.nq-btn-white {
+  background-color: var(--nq-white);
+  color: var(--nq-ink);
+}
+
+.nq-btn-white:hover {
+  background-color: #fff;
+}
+
+/* For the things only the person at the PC needs. Present, but not shouting
+   at the whole room from the TV. */
+.nq-btn-ghost {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.1rem;
+  background-color: transparent;
+  color: var(--nq-white);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.32);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.nq-btn-ghost:hover {
+  background-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 2px var(--nq-white);
+}
+
+.nq-btn-ghost:active {
+  transform: skewX(var(--nq-skew)) translate(1px, 1px);
+  box-shadow: inset 0 0 0 2px var(--nq-white);
+}
+
+.nq-btn-ghost:disabled {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.14);
+}
+
+/* A small leaning icon button: the crown and the cross on a seat. */
+.nq-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background-color: var(--nq-white);
+  color: var(--nq-ink);
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.5);
+  font-size: 1.125rem;
+  line-height: 1;
+  transform: skewX(var(--nq-skew));
+  cursor: pointer;
+  transition: transform 90ms ease;
+}
+
+.nq-icon-btn:active {
+  transform: skewX(var(--nq-skew)) translate(2px, 2px);
+}
+
+.nq-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nq-icon-btn-crown {
+  background-color: var(--nq-champagne);
+}
+
+.nq-icon-btn-pink {
+  background-color: var(--nq-pink);
+  color: #fff;
+}
+
+/* A text field. At least 16px, or iOS zooms the page when it is focused. */
+.nq-input {
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 4px solid var(--nq-cyan);
+  border-radius: 0;
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+  font-family: var(--font-nq-text);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nq-input:focus-visible {
+  outline: 3px solid var(--nq-cyan);
+  outline-offset: 0;
+}
+
+.nq-input:disabled {
+  opacity: 0.6;
+}
+
+.nq-input-code {
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.5rem;
+  letter-spacing: 0.3em;
+  /* The tracking adds space after the last letter; this recentres it. */
+  text-indent: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* The room code, one letter to a leaning plate. */
+.nq-tiles {
+  display: flex;
+  gap: 0.13em;
+  font-family: var(--font-nq-display);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.nq-tiles > span {
+  display: grid;
+  place-items: center;
+  width: 1.02em;
+  height: 1.22em;
+  background-color: var(--nq-white);
+  color: var(--nq-ink);
+  transform: skewX(var(--nq-skew));
+}
+
+/* A small status line: reconnecting, waiting for the screen. */
+.nq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.35em 0.9em;
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nq-pill::before {
+  content: '';
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background-color: var(--nq-pink);
+  animation: nq-blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes nq-blink {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.nq-alert {
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--nq-pink);
+  background-color: rgb(255 61 129 / 0.16);
+  color: var(--nq-white);
+  font-weight: 600;
+}
+
+.nq-link {
+  color: var(--nq-cyan);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* The volume: a speaker to mute it, a slider to set it. */
+.nq-volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.9em 0.3em 0.4em;
+  border-left: 0.25em solid var(--nq-cyan);
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+}
+
+.nq-volume button {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.nq-volume button:hover {
+  color: var(--nq-cyan);
+}
+
+.nq-range {
+  flex: 1;
+  width: 8em;
+  min-width: 0;
+  height: 1.6em;
+  margin: 0;
+  background: transparent;
+  font-size: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nq-range::-webkit-slider-runnable-track {
+  height: 0.36em;
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+.nq-range::-webkit-slider-thumb {
+  width: 0.8em;
+  height: 1.6em;
+  margin-top: -0.62em;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--nq-white);
+  transform: skewX(var(--nq-skew));
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nq-range::-moz-range-track {
+  height: 0.36em;
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+.nq-range::-moz-range-thumb {
+  width: 0.8em;
+  height: 1.6em;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--nq-white);
+  transform: skewX(var(--nq-skew));
+}
+
+/* ---------------------------------------------------------------------------
+   A contestant
+
+   One card per person, used at every size: a seat on the TV, the big card
+   on your own phone, the small ones under it, the line-up on the start
+   screen. It is sized entirely in `em`, so the font size of whatever holds
+   it is its scale.
+
+   The card is lit in the player's colour (`--team`), carries their number,
+   their mascot, and their name on a plate. The name is rule 4's business:
+   upright, white on near-black, as big as the plate allows.
+--------------------------------------------------------------------------- */
+
+.nq-seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--team) 30%, var(--nq-panel));
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.06) 0 0.45em,
+    transparent 0.45em 1.5em
+  );
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1em), calc(100% - 1em) 100%, 0 100%);
+}
+
+/* The team stripe down the left edge. */
+.nq-seat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 0.4em;
+  background-color: var(--team);
+}
+
+/* The contestant's number: big, hollow, behind the mascot. */
+.nq-seat-no {
+  position: absolute;
+  top: 0.02em;
+  right: 0.16em;
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 4.2em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 0.035em rgb(255 255 255 / 0.4);
+}
+
+.nq-seat .nq-mascot {
+  position: relative;
+  flex: 0 1 auto;
+  width: 88%;
+  min-height: 0;
+}
+
+.nq-plate {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: none;
+  align-self: stretch;
+  padding: 0.3em 0.9em 0.36em 0.75em;
+  overflow: hidden;
+  border-top: 0.14em solid var(--team);
+  background-color: #060915;
+  color: #fff;
+  font-family: var(--font-nq-text);
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A seat nobody has taken yet. */
+.nq-seat-empty {
+  justify-content: center;
+  background-color: rgb(255 255 255 / 0.035);
+  background-image: none;
+}
+
+.nq-seat-empty::before {
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+.nq-seat-empty .nq-seat-no {
+  -webkit-text-stroke-color: rgb(255 255 255 / 0.16);
+}
+
+.nq-seat-empty::after {
+  content: 'Ledig';
+  color: rgb(255 255 255 / 0.28);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.5em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+--------------------------------------------------------------------------- */
+
+/* Things arriving: in from the side, leaning into it. */
+.nq-slide-in {
+  animation: nq-slide-in 340ms var(--nq-snap) backwards;
+}
+
+@keyframes nq-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.2em) skewX(-14deg);
+  }
+}
+
+.nq-rise > * {
+  animation: nq-rise 420ms var(--nq-snap) backwards;
+}
+.nq-rise > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.nq-rise > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+.nq-rise > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+.nq-rise > *:nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+@keyframes nq-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* One screen giving way to the next: out to the left, in from the right,
+   leaning into it. Long enough to be seen as a move, not a flicker. */
+.nq-page-leave-active {
+  transition:
+    opacity 300ms ease-in,
+    transform 300ms ease-in;
+}
+
+.nq-page-leave-to {
+  opacity: 0;
+  transform: translateX(-7em) skewX(-6deg);
+}
+
+.nq-page-enter-active {
+  transition:
+    opacity 520ms ease-out,
+    transform 520ms var(--nq-snap);
+}
+
+.nq-page-enter-from {
+  opacity: 0;
+  transform: translateX(9em) skewX(-6deg);
+}
+
+/* The stinger that passes over the join (QuizWipe). */
+.nq-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nq-wipe i {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 42%;
+  background-color: var(--nq-pink);
+  transform: translateX(-170%) skewX(-14deg);
+  animation: nq-wipe 1050ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.nq-wipe i:nth-child(2) {
+  background-color: var(--nq-violet);
+  animation-delay: 110ms;
+}
+
+.nq-wipe i:nth-child(3) {
+  background-color: var(--nq-cyan);
+  animation-delay: 220ms;
+}
+
+@keyframes nq-wipe {
+  to {
+    transform: translateX(410%) skewX(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-wipe {
+    display: none;
+  }
+
+  .nq-page-leave-active,
+  .nq-page-enter-active {
+    transition: none;
+  }
+}
+
+/* A pulse on the one thing that needs a click or a tap. */
+.nq-nudge {
+  animation: nq-nudge 1.1s ease-in-out infinite;
+}
+
+@keyframes nq-nudge {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.07;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The phone
+--------------------------------------------------------------------------- */
+
+.nq-phone {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: calc(var(--nq-bar) + 1.25rem) 1.25rem 2rem;
+}
+
+.nq-phone-title {
+  font-size: clamp(3rem, 15vw, 4.25rem);
+}
+
+/* Your own card, big, and a button: tapping it is the whole point. */
+.nq-me {
+  display: flex;
+  width: min(64vw, 15.5rem);
+  aspect-ratio: 5 / 6;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: scale 90ms ease;
+}
+
+.nq-me:active {
+  scale: 0.96;
+}
+
+/* "Tap me", pinned over the card's corner until it has been tapped once. */
+.nq-chip {
+  padding: 0.3em 0.7em;
+  background-color: var(--nq-pink);
+  color: #fff;
+  font-family: var(--font-nq-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: skewX(var(--nq-skew));
+}
+
+/* The others in the room: the same cards, small, three to a row. */
+.nq-crowd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  font-size: 0.72rem;
+}
+
+.nq-crowd > li {
+  aspect-ratio: 5 / 6;
+}
+
+.nq-crowd .nq-plate {
+  font-size: 1.45em;
+}
+
+.nq-crowd .nq-icon-btn {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.7rem;
+  z-index: 2;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+}
+
+/* ---------------------------------------------------------------------------
+   The TV
+
+   Everything on the TV is sized in `em`, and one `em` is a fixed fraction of
+   the screen: 1/87 of its width, or 1/49 of its height if that is smaller.
+   So a layout that fits a 1080p TV fits a laptop and a 4K TV identically,
+   and nothing needs a breakpoint. At 1920x1080 one em is 22px.
+--------------------------------------------------------------------------- */
+
+.nq-tv {
+  --u: min(1vw, 1.7778vh);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: calc(var(--nq-bar) + 1.2em) 3em 1.5em;
+  font-size: calc(var(--u) * 1.146);
+}
+
+.nq-tv .nq-btn {
+  min-height: 0;
+  padding: 0.42em 1.2em 0.46em;
+  box-shadow: 0.2em 0.2em 0 rgb(255 255 255 / 0.16);
+  font-size: 2.2em;
+}
+
+.nq-tv .nq-btn:active {
+  transform: skewX(var(--nq-skew)) translate(0.12em, 0.12em);
+  box-shadow: 0.06em 0.06em 0 rgb(255 255 255 / 0.16);
+}
+
+.nq-tv .nq-btn:disabled {
+  box-shadow: none;
+}
+
+.nq-tv .nq-btn-ghost,
+.nq-tv .nq-btn-ghost:active {
+  padding: 0.42em 1em 0.46em;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.32);
+  font-size: 1.15em;
+}
+
+.nq-tv .nq-btn-ghost:hover {
+  box-shadow: inset 0 0 0 2px var(--nq-white);
+}
+
+.nq-tv .nq-icon-btn {
+  width: 2.1em;
+  height: 2.1em;
+  box-shadow: 0.14em 0.14em 0 rgb(0 0 0 / 0.5);
+  font-size: 1em;
+}
+
+.nq-tv .nq-panel {
+  --cut: 1.2em;
+}
+
+/* Sound. In the bottom corner, on whatever screen is showing. */
+.nq-tv-tools {
+  position: absolute;
+  right: 3em;
+  bottom: 2.1em;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+
+.nq-tv-tools .nq-btn {
+  font-size: 1.3em;
+}
+
+/* The lobby: how to get in on the left, who is in on the right. */
+.nq-lobby {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 21em minmax(0, 1fr);
+  gap: 2.6em;
+  min-height: 0;
+}
+
+.nq-join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  padding: 1.2em 1.3em 1.6em;
+  text-align: center;
+}
+
+.nq-join-title {
+  font-size: 2.9em;
+}
+
+.nq-join-qr {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: 0.8em;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+/* Reading text, so: upright and plain. */
+.nq-join-how {
+  margin-top: 0.8em;
+  color: var(--nq-dim);
+  font-size: 1.05em;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* The address gets a line to itself, so it breaks nowhere it need not. */
+.nq-join-how strong {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* A long address (a dev tunnel, say) shrinks to stay on its line. */
+.nq-join-how .nq-join-long {
+  font-size: 0.8em;
+  line-height: 1.7;
+}
+
+.nq-join-code {
+  margin-top: 0.25em;
+  font-size: 4.3em;
+}
+
+.nq-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.nq-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  min-height: 5em;
+  padding-bottom: 0.7em;
+}
+
+.nq-stage-title {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 3.6em;
+}
+
+.nq-stage-title .nq-digits {
+  font-size: 0.72em;
+}
+
+/* Ten seats, five to a row. */
+.nq-seats {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.9em;
+  min-height: 0;
+}
+
+/* The PC's controls for a seat. Hidden until the mouse is over it, because
+   the same screen is on the TV and nobody else needs to see them. */
+.nq-seat-tools {
+  position: absolute;
+  top: 0.6em;
+  left: 0.9em;
+  z-index: 2;
+  display: flex;
+  gap: 0.5em;
+  opacity: 0;
+  translate: -0.4em 0;
+  transition:
+    opacity 120ms ease,
+    translate 160ms var(--nq-snap);
+}
+
+.nq-seat:hover .nq-seat-tools,
+.nq-seat:focus-within .nq-seat-tools,
+.nq-hostcard:hover .nq-seat-tools,
+.nq-hostcard:focus-within .nq-seat-tools {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Whoever is running the night: beside the contestants, not among them. */
+.nq-hostcard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 4.3em;
+  padding: 0 1.4em 0 0.9em;
+  border-left: 0.4em solid var(--team);
+  background-color: color-mix(in srgb, var(--team) 26%, var(--nq-panel));
+}
+
+.nq-hostcard .nq-mascot {
+  flex: none;
+  align-self: flex-end;
+  width: 4.6em;
+}
+
+.nq-hostcard .nq-seat-tools {
+  top: auto;
+  bottom: -1.5em;
+  left: 1em;
+}
+
+.nq-hostcard-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--nq-champagne);
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nq-hostcard-name {
+  color: #fff;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.nq-tv-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  min-height: 4.4em;
+  margin-top: 1.1em;
+  /* The volume lives in this corner. */
+  padding-right: 15em;
+}
+
+.nq-tv-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--nq-dim);
+  font-size: 1em;
+}
+
+/* A screen that is one big statement: the start, the game selector. */
+.nq-tv-centre {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8em;
+  text-align: center;
+}
+
+.nq-tv-centre .nq-lede {
+  max-width: 30em;
+  font-size: 1.45em;
+}
+
+.nq-tv-hero {
+  position: relative;
+  font-size: 10em;
+}
+
+/* The year being rung in, hollow, behind the title. */
+.nq-year {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  translate: -50% -52%;
+  color: transparent;
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.6em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 0.012em rgb(255 255 255 / 0.13);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The whole cast on the start screen, shoulder to shoulder. */
+.nq-lineup {
+  display: flex;
+  gap: 0.5em;
+  font-size: 0.6em;
+}
+
+.nq-lineup > .nq-seat {
+  width: 8.6em;
+  height: 9.6em;
+}
+
+/* ---------------------------------------------------------------------------
+   The show opens (QuizIntro)
+
+   Cut like the opening of a sports broadcast. The announcer's words fly in
+   and land hard; every contestant gets the whole screen for a moment; the
+   studio doors slam shut with the year across them while a drum rolls; then
+   they fly apart on a flash and the host drops onto the stage at the lectern,
+   with the contestants going wild along the front, the APPLAUS signs lit and
+   hype lines flying across.
+
+   The scene has three acts, set as a class on `.nq-intro`: `is-open`,
+   `is-roll` and `is-reveal`. What fills the screen within an act is a beat,
+   and each beat is a fresh element, so its animation plays from the start.
+   Everything that moves sits in `.nq-intro-cam`, which the component jolts
+   whenever something heavy lands. The broadcast bar stays on top throughout.
+
+   Things fly with `translate`, `scale` and `rotate`, never `transform`, so a
+   slab keeps its lean while it moves.
+--------------------------------------------------------------------------- */
+
+.nq-intro {
+  --u: min(1vw, 1.7778vh);
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  font-size: calc(var(--u) * 1.146);
+  background-color: #05070f;
+  animation: nq-fade-in 250ms ease both;
+}
+
+.nq-intro-cam {
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes nq-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Until the doors shut, the dark behind the words is streaked with speed
+   lines, so even an empty stage is going somewhere. */
+.is-open .nq-intro-cam::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0 7em,
+    rgb(255 255 255 / 0.04) 7em 7.3em,
+    transparent 7.3em 19em,
+    rgb(247 43 111 / 0.1) 19em 19.4em
+  );
+  animation: nq-streak 600ms linear infinite;
+}
+
+@keyframes nq-streak {
+  to {
+    translate: -19.7em 0;
+  }
+}
+
+/* Something flying in and landing hard: it comes from far off and too big,
+   hits its mark a little over half way through (the component times the jolt
+   to that), is squeezed by the landing and springs back. Where it comes from
+   is set with `is-from-*`, on it or on its parent; `--wait` holds it back. */
+.nq-fly {
+  display: inline-block;
+  animation: nq-fly 440ms cubic-bezier(0.3, 0, 0.2, 1) var(--wait, 0ms) both;
+}
+
+p.nq-fly {
+  display: block;
+}
+
+.is-from-left {
+  --fx: -70vw;
+  --fr: -7deg;
+}
+
+.is-from-right {
+  --fx: 70vw;
+  --fr: 7deg;
+}
+
+.is-from-top {
+  --fy: -70vh;
+  --fr: -4deg;
+}
+
+.is-from-bottom {
+  --fy: 70vh;
+  --fr: 4deg;
+}
+
+@keyframes nq-fly {
+  0% {
+    opacity: 0;
+    translate: var(--fx, 0) var(--fy, 0);
+    scale: 2.6;
+    rotate: var(--fr, 0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  52% {
+    translate: 0 0;
+    scale: 0.9;
+    rotate: 0deg;
+  }
+  72% {
+    scale: 1.06;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+/* Spotlights: cones of light hinged above the stage. This is light, so it
+   is allowed to fade. They search while the announcer speaks, race while
+   the drum rolls, and come to rest on the host. */
+.nq-beam {
+  position: absolute;
+  top: -5em;
+  left: var(--x, 50%);
+  z-index: 6;
+  width: 22em;
+  height: 72em;
+  margin-left: -11em;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 82%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  transform: rotate(var(--rest, 0deg));
+  transition: transform 800ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.nq-beam:nth-of-type(1) {
+  --x: 10%;
+  --rest: -30deg;
+  --from: -36deg;
+  --to: 20deg;
+}
+
+.nq-beam:nth-of-type(2) {
+  --x: 37%;
+  --rest: -9deg;
+  --from: -26deg;
+  --to: 24deg;
+  background: linear-gradient(180deg, rgb(122 92 255 / 0.6), transparent 82%);
+}
+
+.nq-beam:nth-of-type(3) {
+  --x: 63%;
+  --rest: 9deg;
+  --from: 26deg;
+  --to: -24deg;
+  background: linear-gradient(180deg, rgb(255 61 129 / 0.55), transparent 82%);
+}
+
+.nq-beam:nth-of-type(4) {
+  --x: 90%;
+  --rest: 30deg;
+  --from: 36deg;
+  --to: -20deg;
+}
+
+.is-open .nq-beam,
+.is-roll .nq-beam {
+  animation: nq-search 1.6s ease-in-out infinite alternate;
+}
+
+.is-roll .nq-beam {
+  animation-duration: 0.5s;
+}
+
+.is-open .nq-beam:nth-of-type(even),
+.is-roll .nq-beam:nth-of-type(even) {
+  animation-delay: -0.8s;
+}
+
+.is-reveal .nq-beam {
+  z-index: 3;
+  opacity: 0.7;
+}
+
+@keyframes nq-search {
+  from {
+    transform: rotate(var(--from));
+  }
+  to {
+    transform: rotate(var(--to));
+  }
+}
+
+/* The studio doors: two leaning slabs, half the year on each. They wait in
+   the wings, slam shut for the drum roll and fly apart for the host. */
+.nq-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  width: 61%;
+  background-color: var(--nq-panel);
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.035) 0 0.6em,
+    transparent 0.6em 2.4em
+  );
+  color: transparent;
+  font-family: var(--font-nq-display);
+  font-weight: 900;
+  font-size: 30em;
+  line-height: 1;
+  -webkit-text-stroke: 0.012em rgb(255 255 255 / 0.2);
+  transition: transform 800ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.nq-door-l {
+  left: -11%;
+  justify-content: flex-end;
+  padding-right: 0.06em;
+  border-right: 0.016em solid var(--nq-pink);
+  transform: translateX(-106%) skewX(-8deg);
+}
+
+.nq-door-r {
+  right: -11%;
+  justify-content: flex-start;
+  padding-left: 0.06em;
+  border-left: 0.016em solid var(--nq-pink);
+  transform: translateX(106%) skewX(-8deg);
+}
+
+/* Shut: fast, and faster the closer they get, so they meet with a bang. */
+.is-roll .nq-door {
+  transform: skewX(-8deg);
+  transition: transform 360ms cubic-bezier(0.6, 0, 1, 0.5);
+}
+
+/* A camera flash, held low, while the drum rolls. Slow and faint on purpose:
+   two a second at most, never a full white frame. */
+.nq-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background-color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-roll.nq-intro::before {
+  animation: nq-strobe 1s steps(1) 400ms infinite;
+}
+
+@keyframes nq-strobe {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.12;
+  }
+  9% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0.08;
+  }
+  57% {
+    opacity: 0;
+  }
+}
+
+/* What the announcer says. A few words, so it may shout. */
+.nq-intro-says {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4em;
+  text-align: center;
+}
+
+.nq-intro-says .nq-title {
+  font-size: 13em;
+  text-shadow: 0.035em 0.045em 0 #000;
+}
+
+/* The quiz's name, and under it the year, as big as the screen takes. */
+.nq-intro-title .nq-title {
+  font-size: 12em;
+}
+
+.nq-intro-title .nq-intro-year {
+  margin-top: 0.02em;
+  color: var(--nq-champagne);
+  font-size: 19em;
+  line-height: 0.86;
+}
+
+/* "And tonight's host is": a word at a time, then the whole line shakes
+   with the drum. */
+.nq-intro-roll .nq-title {
+  font-size: 9.5em;
+  animation: nq-tremble 110ms linear 2500ms infinite;
+}
+
+.nq-intro-roll .nq-fly {
+  margin: 0 0.12em;
+}
+
+@keyframes nq-tremble {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0.03em, -0.03em);
+  }
+  75% {
+    transform: translate(-0.03em, 0.03em);
+  }
+}
+
+/* The roll call. One contestant: a slab of their colour and their character
+   storming in on one side, their number and their name on the other. Each
+   card is cut straight to the next, with nothing in between. */
+.nq-intro-card {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+}
+
+.nq-card-slab {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -8%;
+  width: 50%;
+  background-color: var(--team);
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.16) 0 0.9em,
+    transparent 0.9em 3.6em
+  );
+  transform: skewX(-10deg);
+  animation: nq-card-slab 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.is-right .nq-card-slab {
+  right: -8%;
+  left: auto;
+}
+
+@keyframes nq-card-slab {
+  from {
+    translate: calc(var(--dir) * 110%) 0;
+  }
+}
+
+.nq-intro-card.is-left {
+  --dir: -1;
+}
+
+.nq-intro-card.is-right {
+  --dir: 1;
+}
+
+/* Their number, enormous and hollow, behind the name. */
+.nq-card-no {
+  position: absolute;
+  top: calc(var(--nq-bar) + 0.02em);
+  right: 0.12em;
+  color: transparent;
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 30em;
+  line-height: 0.9;
+  -webkit-text-stroke: 0.014em rgb(255 255 255 / 0.16);
+  animation: nq-fade-in 300ms ease both;
+}
+
+.is-right .nq-card-no {
+  right: auto;
+  left: 0.12em;
+}
+
+.nq-intro-card .nq-mascot {
+  position: absolute;
+  bottom: -3em;
+  left: 3%;
+  width: 39em;
+  transform-origin: 50% 100%;
+  animation: nq-card-hero 460ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+.is-right.nq-intro-card .nq-mascot {
+  right: 3%;
+  left: auto;
+}
+
+@keyframes nq-card-hero {
+  0% {
+    translate: calc(var(--dir) * 60em) 0;
+    scale: 1.5;
+    rotate: calc(var(--dir) * 10deg);
+  }
+  50% {
+    translate: 0 0;
+    scale: 1.06 0.92;
+    rotate: 0deg;
+  }
+  72% {
+    scale: 0.97 1.05;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+.nq-card-text {
+  position: absolute;
+  top: 50%;
+  right: 4em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 40em;
+  translate: 0 -30%;
+}
+
+.is-right .nq-card-text {
+  right: auto;
+  left: 4em;
+  align-items: flex-start;
+}
+
+.nq-card-kicker {
+  --fx: calc(var(--dir) * -50vw);
+  color: var(--team);
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: nq-fly 380ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+/* The name, dark on a slab of the contestant's own colour. */
+.nq-card-name {
+  --fx: calc(var(--dir) * -70vw);
+  --fr: calc(var(--dir) * -6deg);
+  margin-top: 0.08em;
+  white-space: nowrap;
+  animation: nq-fly 440ms cubic-bezier(0.3, 0, 0.2, 1) 40ms both;
+}
+
+.nq-card-name span {
+  display: inline-block;
+  padding: 0.02em 0.24em 0.06em;
+  background-color: var(--team);
+  color: #060915;
+  font-style: normal;
+  transform: skewX(var(--nq-skew));
+}
+
+/* The reveal. Built from the back forwards: the host's light, the rays,
+   then name, host and lectern. */
+.nq-intro-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(
+    46em 34em at 50% 62%,
+    color-mix(in srgb, var(--team) 46%, transparent),
+    transparent 72%
+  );
+}
+
+.nq-rays {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 150em;
+  height: 150em;
+  margin: -75em 0 0 -75em;
+  background-image: repeating-conic-gradient(rgb(255 255 255 / 0.06) 0 8deg, transparent 8deg 16deg);
+  animation: nq-spin 24s linear infinite;
+}
+
+@keyframes nq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The one flash that is allowed to be white: the doors opening. Once. */
+.nq-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background-color: #fff;
+  pointer-events: none;
+  animation: nq-flash 700ms ease-out both;
+}
+
+@keyframes nq-flash {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.nq-intro-kicker {
+  position: relative;
+  margin-top: calc(var(--nq-bar) + 1.1em);
+  color: var(--nq-white);
+  font-size: 1.7em;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+}
+
+/* The host's name: the slab is drawn across first, then the letters drop
+   onto it one by one. */
+.nq-intro-name {
+  position: relative;
+  margin-top: 0.12em;
+  font-size: 8.4em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.nq-intro-name > .nq-mark:not(.nq-fly) {
+  animation: nq-slab-draw 260ms cubic-bezier(0.2, 0.9, 0.3, 1) 420ms both;
+}
+
+@keyframes nq-slab-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-5em);
+  }
+}
+
+.nq-letter {
+  display: inline-block;
+  white-space: pre;
+  animation: nq-letter 360ms cubic-bezier(0.3, 0, 0.2, 1) calc(650ms + var(--i) * 55ms) both;
+}
+
+@keyframes nq-letter {
+  0% {
+    opacity: 0;
+    translate: 0 -1.6em;
+    scale: 2.6;
+    rotate: -14deg;
+  }
+  55% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 0.88;
+    rotate: 0deg;
+  }
+  78% {
+    scale: 1.08;
+  }
+}
+
+/* Nobody to present, so the quiz's own name gets the whole stage. */
+.is-titlecard .nq-intro-kicker {
+  margin-top: 8em;
+  font-size: 2.2em;
+}
+
+.is-titlecard .nq-intro-name {
+  font-size: 13em;
+}
+
+/* And the signs and the hype lines keep below it. */
+.is-titlecard .nq-applause {
+  top: 68%;
+}
+
+.is-titlecard .nq-hype,
+.is-titlecard .nq-hype.is-1,
+.is-titlecard .nq-hype.is-2 {
+  top: 60%;
+}
+
+@keyframes nq-slam {
+  0% {
+    opacity: 0;
+    scale: 3;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+.nq-podium-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 7.4em;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5em;
+  translate: -50% 0;
+}
+
+.nq-podium-spot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The host comes down from the rafters, far too big, and lands behind the
+   lectern hard enough to be squashed by it. */
+.nq-podium-spot .nq-mascot {
+  width: 22em;
+  margin-bottom: -4.2em;
+  transform-origin: 50% 100%;
+  animation: nq-hero 640ms cubic-bezier(0.5, 0, 0.3, 1) calc(120ms + var(--i) * 120ms) both;
+}
+
+@keyframes nq-hero {
+  0% {
+    opacity: 0;
+    translate: 0 -60em;
+    scale: 2.6;
+    rotate: -16deg;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    translate: 0 0;
+    scale: 1.1 0.84;
+    rotate: 0deg;
+  }
+  80% {
+    scale: 0.95 1.07;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+/* The lectern, in front of the host and lit in their colour. */
+.nq-podium {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  width: 16em;
+  height: 7.6em;
+  border-top: 0.45em solid var(--team);
+  background-color: #0b1024;
+  color: var(--team);
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%);
+  animation: nq-podium 420ms cubic-bezier(0.2, 1.2, 0.35, 1) both;
+}
+
+@keyframes nq-podium {
+  from {
+    translate: 0 16em;
+  }
+}
+
+.nq-podium svg {
+  font-size: 2.6em;
+}
+
+.nq-podium span {
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.2em;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The contestants, along the front of the stage. They jump up one after
+   the other, like a wave going round the stands. */
+.nq-audience {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.2em;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+  padding-inline: 2em;
+}
+
+.nq-audience .nq-mascot {
+  flex: 0 1 9.4em;
+  min-width: 0;
+  width: 9.4em;
+  animation: nq-crowd 520ms cubic-bezier(0.2, 1.5, 0.4, 1) calc(350ms + var(--i) * 70ms) both;
+}
+
+.nq-audience .nq-mascot:nth-child(even) {
+  margin-top: 1.2em;
+}
+
+@keyframes nq-crowd {
+  from {
+    translate: 0 12em;
+  }
+}
+
+/* The studio's APPLAUS signs, either side of the host. They blink. */
+.nq-applause {
+  position: absolute;
+  top: 47%;
+  z-index: 4;
+  padding: 0.1em 0.5em 0.14em;
+  background-color: #14040b;
+  color: var(--nq-pink);
+  box-shadow:
+    inset 0 0 0 0.06em var(--nq-pink),
+    0 0 1.2em rgb(255 61 129 / 0.55);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 3.2em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation:
+    nq-fly 440ms cubic-bezier(0.3, 0, 0.2, 1) 1500ms both,
+    nq-sign 0.7s steps(2, jump-none) 1900ms infinite;
+}
+
+.nq-applause-l {
+  --fx: -40vw;
+  left: 9%;
+  transform: rotate(-6deg);
+}
+
+.nq-applause-r {
+  --fx: 40vw;
+  right: 9%;
+  transform: rotate(6deg);
+}
+
+@keyframes nq-sign {
+  to {
+    color: rgb(255 61 129 / 0.3);
+    box-shadow:
+      inset 0 0 0 0.06em rgb(255 61 129 / 0.3),
+      0 0 0 transparent;
+  }
+}
+
+/* A hype line: a slab that tears across the stage, hangs there for a second
+   and is gone the other way. */
+.nq-hype {
+  position: absolute;
+  top: 40%;
+  right: 0;
+  left: 0;
+  z-index: 8;
+  font-size: 9em;
+  text-align: center;
+  white-space: nowrap;
+  rotate: -5deg;
+  animation: nq-hype 1400ms linear both;
+}
+
+.nq-hype span {
+  display: inline-block;
+  padding: 0.02em 0.3em 0.06em;
+  background-color: var(--nq-pink);
+  box-shadow: 0.07em 0.08em 0 rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-style: normal;
+  transform: skewX(var(--nq-skew));
+}
+
+.nq-hype.is-1 {
+  top: 42%;
+  font-size: 13em;
+  rotate: 4deg;
+  animation-direction: reverse;
+}
+
+.nq-hype.is-1 span {
+  background-color: var(--nq-cyan);
+  color: #060915;
+}
+
+.nq-hype.is-2 {
+  top: 41%;
+  rotate: -3deg;
+}
+
+.nq-hype.is-2 span {
+  background-color: var(--nq-violet);
+}
+
+@keyframes nq-hype {
+  0% {
+    translate: -115vw 0;
+    scale: 1.3;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  14% {
+    translate: -1.5vw 0;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  84% {
+    translate: 1.5vw 0;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+  }
+  100% {
+    translate: 115vw 0;
+    scale: 1.3;
+  }
+}
+
+/* The last card. Pink is pulled across everything and the words land on
+   it; from here the screen cuts to the game selector. */
+.nq-intro-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background-color: var(--nq-pink);
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.1) 0 0.9em,
+    transparent 0.9em 3.6em
+  );
+  text-align: center;
+  animation: nq-finale 300ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes nq-finale {
+  from {
+    clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%);
+  }
+}
+
+.nq-intro-finale .nq-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14em;
+  text-shadow: 0.035em 0.045em 0 rgb(0 0 0 / 0.45);
+}
+
+.nq-intro-skip {
+  position: absolute;
+  right: 1.6em;
+  top: calc(var(--nq-bar) + 1em);
+  z-index: 11;
+  opacity: 0.55;
+}
+
+.nq-intro-skip:hover {
+  opacity: 1;
+}
+
+/* For someone who asked for less motion, things appear where they belong
+   instead of flying there, and nothing blinks or spins. */
+@media (prefers-reduced-motion: reduce) {
+  .nq-nudge,
+  .nq-rays,
+  .nq-beam,
+  .nq-applause,
+  .is-open .nq-intro-cam::before,
+  .is-roll.nq-intro::before {
+    animation: none !important;
+  }
+
+  .nq-fly,
+  .nq-letter,
+  .nq-hype,
+  .nq-card-slab,
+  .nq-card-kicker,
+  .nq-card-name,
+  .nq-intro-card .nq-mascot,
+  .nq-podium,
+  .nq-podium-spot .nq-mascot,
+  .nq-audience .nq-mascot,
+  .nq-intro-name > .nq-mark,
+  .nq-intro-roll .nq-title,
+  .nq-intro-finale {
+    animation: nq-fade-in 200ms ease both !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Games
+
+   The game selector's cards, and what the games share: a head line with the
+   round and the clock, a question, a song named in plain reading type, and
+   the board of who scored what. The board is used on the phones too, so it
+   is sized in `em` like the contestant card.
+--------------------------------------------------------------------------- */
+
+.nq-games {
+  display: flex;
+  gap: 1.6em;
+}
+
+/* The selector leaves the foot of the screen to the people in the room. */
+.nq-select {
+  gap: 1.5em;
+  padding-bottom: 6em;
+}
+
+.nq-stand {
+  position: absolute;
+  right: 17em;
+  bottom: 0;
+  left: 3em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+.nq-stand li {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  min-width: 5.8em;
+}
+
+.nq-stand .nq-mascot {
+  width: 5.6em;
+  max-width: 100%;
+}
+
+/* The name, on a plate across the shoulders. */
+.nq-stand span {
+  position: relative;
+  max-width: 100%;
+  margin-top: -1.5em;
+  margin-bottom: 0.5em;
+  padding: 0.05em 0.6em 0.1em;
+  overflow: hidden;
+  border-top: 0.16em solid var(--team);
+  background-color: #060915;
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nq-gamecard {
+  --card: var(--nq-pink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5em;
+  width: 20em;
+  min-height: 17em;
+  padding: 1.1em 1.4em 1.5em;
+  border-top: 0.5em solid var(--card);
+  background-color: var(--nq-panel);
+  color: var(--nq-white);
+  text-align: left;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.2em), calc(100% - 1.2em) 100%, 0 100%);
+}
+
+.nq-gamecard:nth-child(2) {
+  --card: var(--nq-cyan);
+}
+
+.nq-gamecard:nth-child(3) {
+  --card: var(--nq-violet);
+}
+
+/* The TV's own start button, for a night with no host on a phone. */
+.nq-gamecard-start {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.7em;
+  margin-top: auto;
+  padding-top: 0.6em;
+}
+
+.nq-tv .nq-gamecard-start .nq-btn {
+  margin-left: auto;
+  font-size: 1.5em;
+}
+
+.nq-gamecard-no {
+  color: transparent;
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 3.2em;
+  line-height: 1;
+  -webkit-text-stroke: 0.035em var(--card);
+}
+
+.nq-gamecard-name {
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.7em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nq-gamecard-about {
+  color: var(--nq-dim);
+  font-size: 1.15em;
+  line-height: 1.35;
+}
+
+.nq-game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* A whole screen of the TV, and a step of a game: what the page
+   transition moves. */
+.nq-screen,
+.nq-game-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.nq-game-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.6em;
+}
+
+.nq-game-round {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 2.8em;
+}
+
+.nq-game-round .nq-digits {
+  font-size: 0.8em;
+}
+
+.nq-game-clock {
+  font-size: 4em;
+  line-height: 1;
+}
+
+.nq-game-clock .nq-digits {
+  min-width: 1.9em;
+  text-align: center;
+}
+
+/* The last ten seconds. */
+.nq-game-clock.is-late .nq-digits {
+  color: var(--nq-pink);
+}
+
+.nq-game-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3em;
+  min-height: 0;
+  text-align: center;
+}
+
+.nq-question {
+  font-size: 6.6em;
+}
+
+/* "Before or after" has a song to show as well, so the rest gives way. */
+.nq-game-main.is-compare {
+  gap: 1em;
+}
+
+.nq-game-main.is-compare .nq-question {
+  font-size: 5.2em;
+}
+
+.nq-game-main.is-compare .nq-eq {
+  height: 3em;
+}
+
+/* The toast: one word, as big as the screen takes, and a glass. */
+.nq-toast .nq-question {
+  font-size: 11em;
+  animation: nq-slam 480ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.nq-toast-glass {
+  font-size: 8em;
+  line-height: 1;
+  animation: nq-clink 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes nq-clink {
+  from {
+    rotate: -9deg;
+  }
+
+  to {
+    rotate: 9deg;
+  }
+}
+
+/* Who hands out sips after a song. */
+.nq-sips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.7em;
+}
+
+.nq-sips li {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--nq-panel-2);
+  color: #fff;
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.nq-sips b {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0.3em 0.7em;
+  background-color: var(--nq-champagne);
+  color: #0a0e1f;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nq-sips span {
+  padding: 0.3em 0.8em;
+}
+
+/* The same, on the phone of the one who hands them out, and its opposite
+   for the one who has to drink. */
+.nq-sips-mine.is-drink {
+  border-left-color: var(--nq-pink);
+  background-color: var(--nq-panel-2);
+}
+
+/* The one who hands them out. */
+.nq-sips-mine {
+  padding: 1rem 1.25rem;
+  border-left: 0.4rem solid #fff;
+  background-color: var(--nq-pink);
+  color: #fff;
+  text-align: center;
+}
+
+/* Reading text between a question and its answer. */
+.nq-game-lede {
+  color: var(--nq-dim);
+  font-size: 1.5em;
+  font-weight: 500;
+}
+
+/* The music is playing: bars that bounce. */
+.nq-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45em;
+  height: 5em;
+}
+
+.nq-eq i {
+  width: 0.9em;
+  height: 100%;
+  background-color: var(--nq-cyan);
+  transform-origin: 50% 100%;
+  animation: nq-eq var(--d, 0.5s) ease-in-out infinite alternate;
+}
+
+.nq-eq i:nth-child(3n + 1) {
+  background-color: var(--nq-pink);
+}
+
+.nq-eq i:nth-child(3n + 2) {
+  background-color: var(--nq-violet);
+}
+
+@keyframes nq-eq {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* A song, named. Rule 4: this is read, so it stands up. */
+.nq-song-title {
+  color: #fff;
+  font-size: 3em;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.nq-song-artist {
+  color: var(--nq-dim);
+  font-size: 2em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nq-songcard {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  padding: 0.9em 1.8em 0.9em 1.2em;
+  border-left: 0.4em solid var(--nq-cyan);
+  background-color: var(--nq-panel);
+  text-align: left;
+}
+
+.nq-songcard .nq-digits {
+  font-size: 3.6em;
+  line-height: 1.15;
+}
+
+.nq-songcard .nq-song-title {
+  font-size: 2.1em;
+}
+
+.nq-songcard .nq-song-artist {
+  font-size: 1.5em;
+}
+
+/* Who has answered: everyone is there, the ones who have are lit. */
+.nq-answered {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7em;
+  max-width: 76em;
+}
+
+.nq-answered li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.1em 1em 0.1em 0.3em;
+  border-left: 0.3em solid rgb(255 255 255 / 0.18);
+  background-color: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.45);
+  font-size: 1.25em;
+  font-weight: 700;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.nq-answered li .nq-mascot {
+  width: 2.3em;
+  opacity: 0.4;
+  transition: opacity 200ms ease;
+}
+
+.nq-answered li.is-in {
+  border-left-color: var(--team);
+  background-color: color-mix(in srgb, var(--team) 34%, var(--nq-panel));
+  color: #fff;
+}
+
+.nq-answered li.is-in .nq-mascot {
+  opacity: 1;
+}
+
+/* The answer on the left, the board on the right. */
+.nq-reveal {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 45em;
+  align-items: center;
+  gap: 2.5em;
+  min-height: 0;
+}
+
+.nq-reveal-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7em;
+  text-align: center;
+}
+
+/* With three lines of drinks to fit under the song, the year gives way. */
+.nq-reveal-answer.is-busy .nq-reveal-year {
+  font-size: 10em;
+}
+
+.nq-reveal-year {
+  margin-bottom: 0.06em;
+  font-size: 12em;
+  animation: nq-slam 480ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.nq-winner {
+  width: 15em;
+  height: 17em;
+  margin-top: 0.6em;
+}
+
+.nq-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.nq-board li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) 4.6em 3em 4em 4.2em 3.6em;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0 0.9em 0 0.4em;
+  border-left: 0.3em solid var(--team);
+  background-color: color-mix(in srgb, var(--team) 24%, var(--nq-panel));
+  font-size: 1.25em;
+  line-height: 1.2;
+}
+
+.nq-board li.nq-board-rank {
+  grid-template-columns: 1.4em 2em minmax(0, 1fr) 4.6em;
+}
+
+.nq-board-place {
+  color: var(--nq-dim);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.4em;
+  text-align: center;
+}
+
+.nq-board-name {
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nq-board-guess {
+  color: var(--nq-dim);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nq-board-time {
+  color: rgb(245 247 255 / 0.5);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nq-board-time.is-slowest {
+  color: var(--nq-pink);
+  font-weight: 700;
+}
+
+/* What the round costs the player in drinks, or lets them hand out. */
+.nq-board-drinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1em;
+}
+
+.nq-board-drinks i {
+  padding: 0.04em 0.4em 0.08em;
+  background-color: var(--nq-pink);
+  color: #fff;
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nq-board-drinks i.is-give {
+  background-color: var(--nq-champagne);
+  color: #0a0e1f;
+}
+
+.nq-board-points {
+  color: var(--nq-cyan);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.35em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.nq-board-total {
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.nq-board li.is-zero .nq-board-points {
+  color: rgb(255 255 255 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-eq i {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The song game (QuizSongTv, QuizSongPhone)
+--------------------------------------------------------------------------- */
+
+/* How the clip is being played: backwards, too slow, too fast. A slab that
+   lands on the screen, with what it is worth beside it. */
+.nq-twist {
+  --twist: var(--nq-pink);
+  --twist-ink: #fff;
+  display: inline-flex;
+  align-items: stretch;
+  align-self: center;
+  font-family: var(--font-nq-display);
+  font-style: normal;
+  font-weight: 900;
+  font-size: 2.8em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: skewX(var(--nq-skew));
+  animation: nq-slam 480ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.nq-twist b {
+  padding: 0.14em 0.45em 0.18em;
+  background-color: var(--twist);
+  color: var(--twist-ink);
+}
+
+.nq-twist span {
+  display: flex;
+  align-items: center;
+  padding: 0 0.6em;
+  background-color: var(--nq-white);
+  color: var(--nq-ink);
+  font-size: 0.62em;
+  letter-spacing: 0.04em;
+}
+
+.nq-twist.is-slow {
+  --twist: var(--nq-violet);
+}
+
+.nq-twist.is-fast {
+  --twist: var(--nq-cyan);
+  --twist-ink: var(--nq-ink);
+}
+
+/* Beside the answer it is a note, not an announcement. */
+.nq-twist.is-small {
+  font-size: 1.5em;
+  animation: none;
+}
+
+.nq-twist.is-phone {
+  font-size: 1.625rem;
+}
+
+/* With the slab above them, the bars give way. */
+.nq-game-main:has(> .nq-twist) {
+  gap: 1em;
+}
+
+.nq-game-main:has(> .nq-twist) .nq-eq {
+  height: 3.2em;
+}
+
+/* The bars play along: hanging upside down, crawling, or racing. */
+.nq-eq.is-reverse {
+  align-items: flex-start;
+}
+
+.nq-eq.is-reverse i {
+  transform-origin: 50% 0;
+}
+
+.nq-eq.is-slow i {
+  animation-duration: calc(var(--d, 0.5s) * 2.4);
+}
+
+.nq-eq.is-fast i {
+  animation-duration: calc(var(--d, 0.5s) * 0.45);
+}
+
+/* Four songs to pick from, on the TV: read there, tapped on the phone. */
+.nq-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 34em));
+  gap: 0.7em 1em;
+  text-align: left;
+}
+
+.nq-choices li {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-left: 0.4em solid var(--nq-cyan);
+  background-color: var(--nq-panel);
+}
+
+.nq-choices b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6em;
+  background-color: #000;
+  color: var(--nq-cyan);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.8em;
+  line-height: 1;
+}
+
+.nq-choices span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.55em 1.2em 0.6em;
+}
+
+.nq-choices strong,
+.nq-choices em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nq-choices strong {
+  color: #fff;
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.nq-choices em {
+  color: var(--nq-dim);
+  font-size: 1.35em;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* The same four on a phone: a row to tap, as wide as the thumb likes. */
+.nq-choice {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0;
+  border: 0;
+  border-left: 0.35rem solid var(--nq-cyan);
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.nq-choice b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  background-color: rgb(0 0 0 / 0.4);
+  color: var(--nq-cyan);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.nq-choice span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+}
+
+.nq-choice strong {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.nq-choice em {
+  color: var(--nq-dim);
+  font-size: 0.9375rem;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.nq-choice:active {
+  background-color: #2a3563;
+}
+
+.nq-choice.is-picked {
+  border-left-color: var(--nq-pink);
+  background-color: var(--nq-white);
+  color: var(--nq-ink);
+}
+
+.nq-choice.is-picked b {
+  background-color: var(--nq-pink);
+  color: #fff;
+}
+
+.nq-choice.is-picked em {
+  color: rgb(10 14 31 / 0.72);
+}
+
+.nq-choice:focus-visible {
+  outline: 3px solid var(--nq-cyan);
+  outline-offset: 2px;
+}
+
+/* The answer on the left is a title now, and the board has what was typed
+   to show, so it takes more of the screen. */
+.nq-reveal.is-song {
+  grid-template-columns: minmax(0, 1fr) 50em;
+}
+
+/* Room at the sides for the lean of the title's slab. */
+.nq-reveal.is-song .nq-reveal-answer {
+  padding-inline: 1.5em;
+}
+
+.nq-reveal-song {
+  max-width: 100%;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+  animation: nq-slam 480ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.nq-reveal.is-song .nq-board li {
+  grid-template-columns: 2em minmax(0, 0.8fr) minmax(0, 1.2fr) 3em 4em 4.2em 3.6em;
+}
+
+/* What someone typed, a line for the artist and a line for the title, each
+   marked right or wrong. Never by colour alone. */
+.nq-board-typed {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.nq-board-typed span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nq-board-typed .is-ok,
+.nq-typed.is-ok {
+  color: #fff;
+}
+
+.nq-board-typed .is-ok::before,
+.nq-typed.is-ok::before {
+  content: '✓ ';
+  color: var(--nq-cyan);
+  font-weight: 900;
+}
+
+.nq-board-typed .is-off,
+.nq-typed.is-off {
+  color: rgb(245 247 255 / 0.55);
+}
+
+.nq-board-typed .is-off::before,
+.nq-typed.is-off::before {
+  content: '✗ ';
+  color: var(--nq-pink);
+  font-weight: 900;
+}
+
+.nq-board-typed .is-none {
+  color: rgb(245 247 255 / 0.45);
+}
+
+/* The same, on the phone of the one who typed it. */
+.nq-typed {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* The answers the room turned down, for the host to accept or leave. */
+.nq-doubts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nq-doubts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+  border-left: 0.35rem solid var(--team);
+  background-color: var(--nq-panel);
+}
+
+.nq-doubt {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0;
+  border: 0;
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nq-doubt span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.4rem 0 0.45rem 0.8rem;
+}
+
+.nq-doubt em {
+  color: var(--nq-dim);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nq-doubt strong {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.nq-doubt b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0 0.9rem;
+  background-color: var(--nq-cyan);
+  color: var(--nq-ink);
+  font-family: var(--font-nq-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+.nq-doubt:focus-visible {
+  outline: 3px solid var(--nq-white);
+  outline-offset: 2px;
+}
+
+/* One of two: which game, which way to answer. Two leaning slabs, and the
+   chosen one is lit. */
+.nq-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0 0.35rem;
+}
+
+.nq-seg label {
+  position: relative;
+  display: block;
+}
+
+.nq-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nq-seg span {
+  display: grid;
+  place-items: center;
+  min-height: 3.25rem;
+  padding: 0.3rem 0.5rem;
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+  font-family: var(--font-nq-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: skewX(var(--nq-skew));
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.nq-seg input:checked + span {
+  background-color: var(--nq-cyan);
+  color: var(--nq-ink);
+  box-shadow: none;
+}
+
+.nq-seg input:focus-visible + span {
+  outline: 3px solid var(--nq-white);
+  outline-offset: 2px;
+}
+
+/* Two ways to start the song game from the TV, side by side. */
+.nq-tv .nq-gamecard-start .nq-btn + .nq-btn {
+  margin-left: 0;
+}
+
+.nq-tv .nq-gamecard-start:has(.nq-btn + .nq-btn) .nq-btn {
+  flex: 1;
+  margin-left: 0;
+  padding-inline: 0.6em;
+  font-size: 1.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-twist,
+  .nq-reveal-song {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The hits game (on the song game's screens)
+--------------------------------------------------------------------------- */
+
+/* The four songs of a month, side by side, each with its cover. The one
+   that is playing steps forward and the others stand back. */
+.nq-game-main:has(> .nq-hitcards) {
+  gap: 0.6em;
+}
+
+.nq-game-main:has(> .nq-hitcards) .nq-question {
+  font-size: 3.7em;
+}
+
+.nq-game-main:has(> .nq-hitcards) .nq-answered {
+  font-size: 0.82em;
+}
+
+.nq-hitcards {
+  display: grid;
+  grid-template-columns: repeat(4, 11em);
+  gap: 1.3em;
+  margin-top: 0.3em;
+  text-align: left;
+}
+
+.nq-hitcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 0.35em solid var(--nq-cyan);
+  background-color: var(--nq-panel);
+  transition:
+    transform 320ms var(--nq-snap),
+    opacity 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.nq-hitcards.is-rolling .nq-hitcard:not(.is-playing) {
+  opacity: 0.45;
+}
+
+.nq-hitcard.is-playing {
+  z-index: 1;
+  border-top-color: var(--nq-pink);
+  box-shadow:
+    0 0 0 0.22em var(--nq-pink),
+    0 1.2em 2.6em rgb(247 43 111 / 0.4);
+  transform: translateY(-0.5em) scale(1.05);
+}
+
+/* How much of its turn the song has had. */
+.nq-hitcard.is-playing::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0.3em;
+  background-color: var(--nq-pink);
+  transform-origin: left;
+  animation: nq-hit-run var(--clip, 7s) linear both;
+}
+
+@keyframes nq-hit-run {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.nq-hitcard-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background-color: #000;
+}
+
+.nq-hitcard-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nq-hitcard-art b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  background-color: #000;
+  color: var(--nq-cyan);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.2em;
+  line-height: 1;
+}
+
+.nq-hitcard.is-playing .nq-hitcard-art b {
+  background-color: var(--nq-pink);
+  color: #fff;
+}
+
+.nq-hitcard-art i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.2em 0.7em;
+  background-color: var(--nq-pink);
+  color: #fff;
+  font-size: 0.95em;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nq-hitcard-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 4.5em;
+  padding: 0.4em 0.7em 0.55em;
+}
+
+.nq-hitcard-text strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.18;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.nq-hitcard-text em {
+  overflow: hidden;
+  color: var(--nq-dim);
+  font-size: 1.05em;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The cover on a phone's row. */
+.nq-choice img {
+  flex: none;
+  align-self: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-left: 0.6rem;
+  object-fit: cover;
+}
+
+/* The answer shares its column with the three it beat, so it is set smaller. */
+.nq-reveal.is-hits .nq-reveal-answer {
+  gap: 0.5em;
+}
+
+.nq-reveal.is-hits .nq-song-title {
+  font-size: 2.1em;
+}
+
+.nq-reveal.is-hits .nq-song-artist {
+  font-size: 1.5em;
+}
+
+.nq-reveal.is-hits .nq-sips {
+  margin-top: 0.3em;
+}
+
+.nq-reveal.is-hits .nq-sips li {
+  font-size: 1.25em;
+}
+
+/* How the three that were not the answer did that month. */
+.nq-hitfacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  width: 100%;
+  max-width: 26em;
+  margin-top: 0.4em;
+  text-align: left;
+}
+
+.nq-hitfacts li {
+  display: grid;
+  grid-template-columns: 1.9em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7em;
+  padding-right: 0.8em;
+  background-color: var(--nq-panel);
+  font-size: 1.2em;
+  line-height: 1.7;
+}
+
+.nq-hitfacts b {
+  background-color: #000;
+  color: var(--nq-cyan);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  text-align: center;
+}
+
+.nq-hitfacts span {
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nq-hitfacts em {
+  color: var(--nq-dim);
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   The year in review
+--------------------------------------------------------------------------- */
+
+.nq-gamecard:nth-child(4) {
+  --card: var(--nq-champagne);
+}
+
+/* Four games side by side: each card gives a little. */
+.nq-games:has(> :nth-child(4)) .nq-gamecard {
+  width: 18.5em;
+}
+
+.nq-games:has(> :nth-child(4)) .nq-gamecard-name {
+  font-size: 2.4em;
+}
+
+/* What the question is about, and the year. */
+.nq-recap-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--nq-cyan);
+  font-size: 1.5em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nq-recap-topic span {
+  padding: 0.05em 0.5em;
+  background-color: #000;
+  color: var(--nq-champagne);
+  font-family: var(--font-nq-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.nq-recap-topic.is-phone {
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+/* The question is read, not shouted: plain letters, as big as they go. */
+.nq-recap-question {
+  max-width: 28em;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.nq-recap-question.is-phone {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.nq-recap {
+  gap: 0.9em;
+}
+
+/* Ten contestants are two rows of seats: smaller here, the question needs the room. */
+.nq-recap .nq-answered {
+  font-size: 0.82em;
+}
+
+/* An answer is a sentence, not a title: it may run over two lines. */
+.nq-choices.is-text strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.75em;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.nq-choices.is-text li {
+  min-height: 5em;
+}
+
+.nq-reveal.is-recap .nq-reveal-answer {
+  gap: 0.6em;
+}
+
+/* The question again, small, over its answer. */
+.nq-recap-asked {
+  max-width: 24em;
+  color: var(--nq-dim);
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.nq-recap-note {
+  max-width: 24em;
+  color: #fff;
+  font-size: 1.45em;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.nq-reveal.is-recap .nq-sips li {
+  font-size: 1.25em;
+}
+
+/* ---------------------------------------------------------------------------
+   Choosing a character, on the phone
+--------------------------------------------------------------------------- */
+
+.nq-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.nq-pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0.3rem 0.2rem 0;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 0.25rem solid var(--team);
+  background-color: var(--nq-panel-2);
+  color: var(--nq-white);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 120ms ease,
+    scale 90ms ease;
+}
+
+.nq-pick .nq-mascot {
+  width: 86%;
+}
+
+.nq-pick:active {
+  scale: 0.95;
+}
+
+/* The name of whoever has it (or "Dig"), across the foot of the tile. */
+.nq-pick span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.1rem 0.25rem;
+  overflow: hidden;
+  background-color: #060915;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nq-pick.is-mine {
+  background-color: var(--nq-white);
+  box-shadow: 0 0 0 3px var(--nq-pink);
+}
+
+.nq-pick.is-mine span {
+  background-color: var(--nq-pink);
+}
+
+/* Someone else's: still recognisable, plainly not on offer. */
+.nq-pick.is-taken {
+  cursor: not-allowed;
+  border-bottom-color: rgb(255 255 255 / 0.2);
+}
+
+.nq-pick.is-taken .nq-mascot {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.nq-pick:focus-visible {
+  outline: 3px solid var(--nq-cyan);
+  outline-offset: 2px;
+}

@@ -8,12 +8,15 @@
   },
   "scripts": {
     "dev": "nuxt dev",
+    "dev:worker": "wrangler dev --port 8787 --assets ./public",
     "build": "nuxt build",
     "pregenerate": "node -e \"import('node:fs').then(fs=>{for(const p of ['.wrangler/deploy','.output/server'])fs.rmSync(p,{recursive:true,force:true})})\"",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "preview:worker": "wrangler dev --port 8787",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
+    "quiz:songs": "node scripts/quiz-songs.mjs",
+    "typecheck": "nuxt typecheck && tsc -p worker",
     "deploy": "nuxt generate && wrangler deploy",
     "deploy:check": "wrangler deploy --dry-run"
   },
@@ -29,10 +32,12 @@
     "nuxt": "^4.5.1",
     "nuxt-og-image": "^6.7.6",
     "tailwindcss": "^4.3.3",
+    "uqr": "^0.1.3",
     "vue": "^3.5.40",
     "vue-router": "^4.6.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
     "typescript": "^5.9.3",
     "vue-tsc": "^3.2.0",
     "wrangler": "^4.118.0"

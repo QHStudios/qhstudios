@@ -37,7 +37,9 @@ export default defineNuxtConfig({
     defaults: { width: 1200, height: 630 },
   },
 
-  css: ['~/assets/css/main.css'],
+  // quiz.css is the New Year's quiz and nothing else: its own palette, its
+  // own faces, every class prefixed `nq-`. The site never uses it.
+  css: ['~/assets/css/main.css', '~/assets/css/quiz.css'],
 
   vite: {
     plugins: [tailwindcss()],
@@ -62,6 +64,16 @@ export default defineNuxtConfig({
       { name: 'Geist', provider: 'google', weights: [400, 500, 600, 700] },
       // Small technical metadata only: years, versions, code.
       { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
+      // The quiz only. Barlow Condensed, heavy and italic, is the headline
+      // face (titles, numbers, buttons); Barlow, upright, is for everything
+      // that has to be read: names, questions, instructions.
+      {
+        name: 'Barlow Condensed',
+        provider: 'google',
+        weights: [700, 800, 900],
+        styles: ['italic'],
+      },
+      { name: 'Barlow', provider: 'google', weights: [500, 600, 700], styles: ['normal'] },
     ],
   },
 
@@ -95,13 +107,23 @@ export default defineNuxtConfig({
      * `"main": "index.mjs"`, a server entry point that a prerendered site
      * never produces, so the deploy fails looking for it.
      *
-     * This site is fully static. Say so, and let nothing infer otherwise.
+     * Everything Nuxt builds is static. Say so, and let nothing infer
+     * otherwise. The one Worker the site has (the quiz API, in `worker/`) is
+     * hand-written and bundled by wrangler; Nuxt has no part in it.
      */
     preset: 'static',
 
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sitemap.xml', ...personSlugs().map((slug) => `/${slug}`)],
+      // The quiz pages are listed because nothing links to them: they are
+      // reached from a QR code, so the crawler would never find them.
+      routes: [
+        '/',
+        '/sitemap.xml',
+        '/quiz',
+        '/quiz/host',
+        ...personSlugs().map((slug) => `/${slug}`),
+      ],
       failOnError: false,
     },
   },
@@ -109,6 +131,11 @@ export default defineNuxtConfig({
   routeRules: {
     // Long-lived immutable assets; HTML revalidates.
     '/_nuxt/**': { headers: { 'cache-control': 'public,max-age=31536000,immutable' } },
+
+    // A party game, not part of the studio's public face: kept out of search
+    // results and out of the sitemap.
+    '/quiz': { robots: false },
+    '/quiz/**': { robots: false },
   },
 
   app: {
@@ -145,6 +172,37 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0c0d10', media: '(prefers-color-scheme: dark)' },
         { name: 'theme-color', content: '#f5f5f2', media: '(prefers-color-scheme: light)' },
       ],
+    },
+  },
+
+  runtimeConfig: {
+    public: {
+      // Where the quiz's QR code sends phones. Empty means "wherever the host
+      // screen was opened", which is always right in production.
+      quizJoinOrigin: '',
+    },
+  },
+
+  /**
+   * Development only. With the host screen open on localhost, the QR code
+   * would point phones at localhost too. Set QUIZ_JOIN_ORIGIN in .env to an
+   * address they can reach, such as a forwarded dev tunnel, and the QR code
+   * uses that. It is read here and not as NUXT_PUBLIC_*, so a .env left lying
+   * around can never put a tunnel address into a production build.
+   */
+  $development: {
+    runtimeConfig: {
+      public: {
+        quizJoinOrigin: process.env.QUIZ_JOIN_ORIGIN ?? '',
+      },
+    },
+
+    // The dev server refuses requests for hostnames it does not know, which
+    // includes a phone arriving through a forwarded port.
+    vite: {
+      server: {
+        allowedHosts: ['.devtunnels.ms'],
+      },
     },
   },
 

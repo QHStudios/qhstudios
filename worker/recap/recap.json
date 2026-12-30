@@ -1,0 +1,652 @@
+[
+  {
+    "id": "r01",
+    "topic": "Danmark",
+    "question": "Den 27. juni blev der sat ny dansk varmerekord. Hvor varmt blev det?",
+    "options": [
+      "37,0 grader",
+      "36,4 grader",
+      "35,1 grader",
+      "38,5 grader"
+    ],
+    "note": "Målt både i Ødum ved Aarhus og i Beldringe ved Odense. Den gamle rekord på 36,4 grader var fra Holstebro i 1975.",
+    "source": "https://via.ritzau.dk/pressemeddelelse/15017689/varme-og-uvejr-ny-dansk-varmerekord-sat-i-bade-odum-og-beldringe?lang=da"
+  },
+  {
+    "id": "r02",
+    "topic": "Danmark",
+    "question": "Den 20. maj rystede et jordskælv på 3,9 Sjælland. Hvor lå epicentret?",
+    "options": [
+      "I Køge Bugt",
+      "Under Roskilde Fjord",
+      "I Øresund ud for Helsingør",
+      "I Kattegat nord for Sjællands Odde"
+    ],
+    "note": "Det kraftigste jordskælv i eller ved Danmark siden 2012. Det kunne mærkes på Fyn og i Sydsverige.",
+    "source": "https://frederiksborgamtsavis.sn.dk/article/6573411"
+  },
+  {
+    "id": "r03",
+    "topic": "Danmark",
+    "question": "Fem maskerede røvere smadrede montrerne i en butik i Lyngby Storcenter en søndag morgen i november. Hvad gik de efter?",
+    "options": [
+      "Pokémon-kort",
+      "Smykker",
+      "Designertasker",
+      "LEGO-samlesæt"
+    ],
+    "note": "Politiet anholdt senere fem personer i sagen, som fik navnet Pokémon-røveriet.",
+    "source": "https://via.ritzau.dk/pressemeddelelse/15314067/fem-personer-anholdt-i-forbindelse-med-pokemon-roveri?lang=da"
+  },
+  {
+    "id": "r04",
+    "topic": "Danmark",
+    "question": "Hvor mange dage tog det at danne regering efter folketingsvalget i marts?",
+    "options": [
+      "69 dage",
+      "42 dage",
+      "23 dage",
+      "101 dage"
+    ],
+    "note": "Ny rekord. Den gamle var 42 dage fra 2022. Der skulle tre kongerunder til.",
+    "source": "https://lex.dk/Regeringen_Mette_Frederiksen_III"
+  },
+  {
+    "id": "r05",
+    "topic": "Danmark",
+    "question": "Hvad var årets mest trendende søgning på Google i Danmark?",
+    "options": [
+      "Kandidattest",
+      "Solformørkelse",
+      "GTA 6",
+      "Benzinpriser"
+    ],
+    "note": "Solformørkelse blev nummer 2, GTA 6 nummer 6 og benzinpriser nummer 10.",
+    "source": "https://www.thelocal.dk/20261209/what-were-denmarks-top-trending-google-searches-in-2026"
+  },
+  {
+    "id": "r06",
+    "topic": "Danmark",
+    "question": "I oktober kom det frem, at MobilePay skifter navn. Hvad skal appen hedde?",
+    "options": [
+      "Vipps",
+      "Swish",
+      "Blink",
+      "NordicPay"
+    ],
+    "note": "Logoet blev med det samme til en smiley. Navnet skifter 12. januar.",
+    "source": "https://via.ritzau.dk/pressemeddelelse/15208954/mobilepay-bliver-til-vipps"
+  },
+  {
+    "id": "r07",
+    "topic": "Danmark",
+    "question": "Hvor meget af solen var dækket i Danmark under solformørkelsen 12. august?",
+    "options": [
+      "83 til 85 procent",
+      "20 til 25 procent",
+      "50 til 55 procent",
+      "100 procent"
+    ],
+    "note": "Den var total i dele af Grønland, Island og Spanien. Herhjemme skal vi vente til 2048 på noget lignende.",
+    "source": "https://videnskab.dk/rummet/se-billederne-saadan-saa-solformoerkelsen-over-ud-fra-danmark-og-udlandet/"
+  },
+  {
+    "id": "r08",
+    "topic": "Danmark",
+    "question": "Røde kasketter blev i januar et symbol på modstanden mod Trumps planer for Grønland. Hvad stod der på dem?",
+    "options": [
+      "Make America Go Away",
+      "Make Greenland Great Again",
+      "Not For Sale, Donald",
+      "Keep Greenland Cold"
+    ],
+    "note": "Lavet af ejeren af en københavnsk vintagebutik og udsolgt på en weekend. Den første udgave sagde: Nu det NUUK!",
+    "source": "https://fortune.com/2026/01/19/greenland-trump-maga-make-america-go-away-hat/"
+  },
+  {
+    "id": "r09",
+    "topic": "Danmark",
+    "question": "Mette Frederiksen lovede danskerne en fødevarecheck på grund af de høje madpriser. Hvor gjorde hun det?",
+    "options": [
+      "I sin nytårstale",
+      "På Folkemødet på Bornholm",
+      "I et opslag på Instagram",
+      "I Aftenshowet"
+    ],
+    "note": "Den skattefri check gik til omkring 2,2 millioner mennesker og blev udbetalt i maj og juni.",
+    "source": "https://lex.dk/f%C3%B8devarecheck"
+  },
+  {
+    "id": "r10",
+    "topic": "Danmark",
+    "question": "I august åbnede hele Hovedstadens Letbane. Hvilke to endestationer kører den imellem?",
+    "options": [
+      "Ishøj og Lundtofte",
+      "Glostrup og Buddinge",
+      "Herlev og Lyngby",
+      "Brøndby Strand og Klampenborg"
+    ],
+    "note": "28 kilometer og 29 stationer. Hele turen tager omkring 55 minutter.",
+    "source": "https://via.ritzau.dk/pressemeddelelse/15106489/region-hovedstaden-fejrer-letbaneabning-ved-herlev-hospital?lang=da"
+  },
+  {
+    "id": "r11",
+    "topic": "Danmark",
+    "question": "Hvad blev kåret som årets ord 2026 af DR og Dansk Sprognævn?",
+    "options": [
+      "Menneskeskabt",
+      "Staldblind",
+      "Problemulv",
+      "Svinevalg"
+    ],
+    "note": "Fordi det fortæller, at noget ikke er lavet med AI. Staldblind blev nummer to.",
+    "source": "https://www.dr.dk/presse/presse-koncern/saa-er-aarets-ord-2026-fundet"
+  },
+  {
+    "id": "r12",
+    "topic": "Danmark",
+    "question": "Prinsesse Isabella blev student i juni og begyndte i august på sin værnepligt. Hvor?",
+    "options": [
+      "Gardehusarregimentet i Slagelse",
+      "Den Kongelige Livgarde i Høvelte",
+      "Jydske Dragonregiment i Holstebro",
+      "Søværnets Grundskole i Frederikshavn"
+    ],
+    "note": "Hun blev student fra Øregaard Gymnasium 23. juni. Værnepligten varer 11 måneder.",
+    "source": "https://lex.dk/Isabella_-_prinsesse_til_Danmark"
+  },
+  {
+    "id": "r13",
+    "topic": "Danmark",
+    "question": "Den nye regering har lovet at give os store bededag tilbage. Fra hvilket år?",
+    "options": [
+      "2030",
+      "2027",
+      "2028",
+      "2035"
+    ],
+    "note": "Lovforslaget er lovet til foråret 2027. I en måling i juni troede seks ud af ti vælgere ikke på det.",
+    "source": "https://frederiksborgamtsavis.sn.dk/article/6655793/koebenhavn-kommune/politik/lovforslag-om-genindfoersel-af-store-bededag-i-2030-kommer-i-foraaret"
+  },
+  {
+    "id": "r14",
+    "topic": "Danmark",
+    "question": "Den 1. december blev afgiften på benzin og diesel sat ned. Med hvor meget pr. liter?",
+    "options": [
+      "2 kroner",
+      "50 øre",
+      "1 krone",
+      "5 kroner"
+    ],
+    "note": "FDM tjekkede tankstationerne natten over, og alle havde sat prisen ned. Rabatten gælder til og med 2027.",
+    "source": "https://fdm.dk/nyheder/nyt-om-trafik-og-biler/nu-er-afgiftsrabatten-paa-braendstof-traadt-i-kraft"
+  },
+  {
+    "id": "r15",
+    "topic": "Danmark",
+    "question": "I juli blev egeprocessionsspinderen fundet i København for første gang. Hvad bliver den også kaldt?",
+    "options": [
+      "Larven fra helvede",
+      "Dræberlarven",
+      "Brændelarven",
+      "Larven fra Amager"
+    ],
+    "note": "Rederne sad i tre egetræer i udkanten af Amager Fælled.",
+    "source": "https://via.ritzau.dk/pressemeddelelse/15039551/egeprocessionsspinderen-fundet-i-kobenhavn?publisherId=1356011"
+  },
+  {
+    "id": "r16",
+    "topic": "Danmark",
+    "question": "Hvad skete der med det blå rejsekort i 2026?",
+    "options": [
+      "Det blev lukket efter knap 20 år",
+      "Det blev gratis i myldretiden",
+      "Det kom til at gælde i hele Norden",
+      "Det blev lavet om til et betalingskort"
+    ],
+    "note": "Nu er det Rejsekort-appen eller det nye Basiskort.",
+    "source": "https://ing.dk/artikel/om-30-dage-lukker-det-fysiske-rejsekort-stadig-ingen-loesning-til-ikke-digitale-borgere"
+  },
+  {
+    "id": "r17",
+    "topic": "Sport",
+    "question": "Hvem slog Danmark i finalen, da herrelandsholdet vandt EM-guld i håndbold på hjemmebane i Herning?",
+    "options": [
+      "Tyskland",
+      "Frankrig",
+      "Kroatien",
+      "Island"
+    ],
+    "note": "34-27 i Boxen 1. februar. Danmarks tredje EM-guld og det første i 14 år.",
+    "source": "https://lex.dk/EM_i_h%C3%A5ndbold_for_m%C3%A6nd_2026"
+  },
+  {
+    "id": "r18",
+    "topic": "Sport",
+    "question": "Danmark kom ikke med til VM i fodbold. Hvem slog os ud efter straffespark i playoff-finalen?",
+    "options": [
+      "Tjekkiet",
+      "Nordmakedonien",
+      "Wales",
+      "Irland"
+    ],
+    "note": "2-2 efter forlænget spilletid i Prag, og 3-1 til tjekkerne i straffesparkskonkurrencen.",
+    "source": "https://www.uefa.com/european-qualifiers/news/02a3-2047bcf476d8-369543fe9786-1000%E2%80%93czechia-2-2-denmark-3-1-pens-2026-world-cup-play-off-final/"
+  },
+  {
+    "id": "r19",
+    "topic": "Sport",
+    "question": "AGF blev dansk mester i fodbold i maj. Hvor længe var det siden sidst?",
+    "options": [
+      "40 år",
+      "20 år",
+      "30 år",
+      "50 år"
+    ],
+    "note": "Det seneste mesterskab var fra 1986. Guldet blev sikret ude mod Brøndby i næstsidste runde.",
+    "source": "https://lex.dk/AGF"
+  },
+  {
+    "id": "r20",
+    "topic": "Sport",
+    "question": "Viktor Hald Thorup vandt i februar Danmarks første vinter-OL-medalje i 28 år. I hvilken sport?",
+    "options": [
+      "Hurtigløb på skøjter",
+      "Curling",
+      "Skiskydning",
+      "Skeleton"
+    ],
+    "note": "Sølv i massestart. Det var kun Danmarks anden vinter-OL-medalje nogensinde. Den første var curlingsølv i Nagano i 1998.",
+    "source": "https://en.wikipedia.org/wiki/Denmark_at_the_2026_Winter_Olympics"
+  },
+  {
+    "id": "r21",
+    "topic": "Sport",
+    "question": "Nikolaj Ehlers og Frederik Andersen vandt Stanley Cup i juni. Med hvilket hold?",
+    "options": [
+      "Carolina Hurricanes",
+      "Winnipeg Jets",
+      "Florida Panthers",
+      "Edmonton Oilers"
+    ],
+    "note": "De slog Vegas Golden Knights 4-2 i kampe. Før dem havde kun Lars Eller vundet pokalen som dansker.",
+    "source": "https://en.wikipedia.org/wiki/2026_Stanley_Cup_Final"
+  },
+  {
+    "id": "r22",
+    "topic": "Sport",
+    "question": "Frederik Andersen havde Stanley Cup-pokalen med hjem til Danmark i juli. Hvor tog han den med hen?",
+    "options": [
+      "Legoland",
+      "Tivoli",
+      "Djurs Sommerland",
+      "Den Lille Havfrue"
+    ],
+    "note": "Nikolaj Ehlers kørte rundt i Aalborg med pokalen på passagersædet i en gul Lamborghini. Med sele på.",
+    "source": "https://oilersnation.com/news/frederik-andersen-stanley-cup-legoland-denmark-oilers"
+  },
+  {
+    "id": "r23",
+    "topic": "Sport",
+    "question": "Hvilket stort etapeløb vandt Jonas Vingegaard i maj som den første dansker nogensinde?",
+    "options": [
+      "Giro d'Italia",
+      "Tour de France",
+      "Vuelta a España",
+      "Schweiz Rundt"
+    ],
+    "note": "Med fem etapesejre og over fem minutters forspring. Dermed har han vundet alle tre grand tours.",
+    "source": "https://lex.dk/Giro_d'Italia_2026"
+  },
+  {
+    "id": "r24",
+    "topic": "Sport",
+    "question": "Hvilken trøje vandt Mads Pedersen i Tour de France som den første dansker nogensinde?",
+    "options": [
+      "Den grønne pointtrøje",
+      "Den gule førertrøje",
+      "Den prikkede bjergtrøje",
+      "Den hvide ungdomstrøje"
+    ],
+    "note": "Tadej Pogačar vandt løbet samlet for femte gang.",
+    "source": "https://en.wikipedia.org/wiki/2026_Tour_de_France"
+  },
+  {
+    "id": "r25",
+    "topic": "Sport",
+    "question": "Hvad indrømmede den norske skiskytte Sturla Holm Lægreid på direkte tv, lige efter at han havde vundet OL-bronze?",
+    "options": [
+      "At han havde været sin kæreste utro",
+      "At han ville stoppe karrieren",
+      "At han ville fri til sin kæreste",
+      "At han havde sovet over sig på løbsdagen"
+    ],
+    "note": "Bagefter fortrød han, at han tog det op lige dér.",
+    "source": "https://www.euronews.com/2026/02/12/messy-milan-what-is-the-viral-olympics-girlfriend-cheating-scandal"
+  },
+  {
+    "id": "r26",
+    "topic": "Sport",
+    "question": "Hvilken ubuden gæst løb over målstregen under et langrendsløb ved vinter-OL?",
+    "options": [
+      "En hund",
+      "En ræv",
+      "En kat",
+      "Et rådyr"
+    ],
+    "note": "Ulvehunden Nazgul var stukket af fra et bed and breakfast i nærheden. En af løberne troede, hun hallucinerede.",
+    "source": "https://www.aol.com/20-wildest-most-bizarre-moments-180416466.html"
+  },
+  {
+    "id": "r27",
+    "topic": "Sport",
+    "question": "Op til vinter-OL skrev tyske Bild, at nogle atleter fik indsprøjtninger i penis for at få en større dragt. Hvilken sport handlede det om?",
+    "options": [
+      "Skihop",
+      "Kælk",
+      "Curling",
+      "Alpint skiløb"
+    ],
+    "note": "En større dragt virker som et sejl. Påstanden blev aldrig bevist, og ingen blev nævnt ved navn.",
+    "source": "https://www.irishtimes.com/sport/2026/02/05/penis-injection-claims-in-winter-olympics-ski-jumping-investigated-by-wada/"
+  },
+  {
+    "id": "r28",
+    "topic": "Sport",
+    "question": "Hvem vandt VM i fodbold i sommer?",
+    "options": [
+      "Spanien",
+      "Argentina",
+      "Frankrig",
+      "England"
+    ],
+    "note": "1-0 over Argentina efter forlænget spilletid. Det var den første VM-finale med pauseshow.",
+    "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final"
+  },
+  {
+    "id": "r29",
+    "topic": "Sport",
+    "question": "I april løb kenyaneren Sabastian Sawe som den første et officielt maraton på under to timer. I hvilken by?",
+    "options": [
+      "London",
+      "Berlin",
+      "Chicago",
+      "Tokyo"
+    ],
+    "note": "Tiden var 1:59:30. Også nummer to kom under to timer.",
+    "source": "https://worldathletics.org/news/report/sawe-two-hour-assefa-world-record-london-marathon"
+  },
+  {
+    "id": "r30",
+    "topic": "Verden",
+    "question": "I april fløj fire astronauter rundt om Månen som de første mennesker i over 50 år. Hvad hed missionen?",
+    "options": [
+      "Artemis II",
+      "Apollo 18",
+      "Orion 1",
+      "Luna 26"
+    ],
+    "note": "De kom længere væk fra Jorden end noget menneske før dem: 406.771 kilometer.",
+    "source": "https://www.deseret.com/u-s-world/2026/04/10/nasa-artemis-ii-orion-space-capsule-splashdown-lunar-flyby-moon-mission-apollo-program-mars-moon-base"
+  },
+  {
+    "id": "r31",
+    "topic": "Verden",
+    "question": "Abeungen Punch fra en zoo i Japan gik viralt, fordi han slæbte rundt på et tøjdyr fra IKEA. Hvilket dyr var tøjdyret?",
+    "options": [
+      "En orangutang",
+      "En haj",
+      "En bjørn",
+      "En panda"
+    ],
+    "note": "Hans mor havde afvist ham. IKEA i Japan forærede bagefter zoo'en en stak tøjdyr.",
+    "source": "https://www.euronews.com/2026/02/20/how-an-abandoned-plush-loving-macaque-became-the-most-beloved-monkey-on-the-internet"
+  },
+  {
+    "id": "r32",
+    "topic": "Verden",
+    "question": "McDonald's topchef blev til et meme, da han skulle smage burgeren Big Arch på video. Hvad gjorde han?",
+    "options": [
+      "Tog en bittelille bid og kaldte den stor",
+      "Tabte burgeren på gulvet",
+      "Kom til at kalde den en Whopper",
+      "Spyttede bidden ud i en serviet"
+    ],
+    "note": "Burger King skrev i en kommentar: Vi kunne heller ikke spise den op.",
+    "source": "https://www.nbcnews.com/pop-culture/pop-culture-news/mcdonalds-burger-king-beef-ceos-viral-video-rcna261689"
+  },
+  {
+    "id": "r33",
+    "topic": "Verden",
+    "question": "Midt i en handelskrig med Canada omdøbte Trump i august en sø til Lake America. Hvilken?",
+    "options": [
+      "Lake Ontario",
+      "Lake Superior",
+      "Lake Erie",
+      "Lake Michigan"
+    ],
+    "note": "Canadas premierminister svarede, at den hedder Lake Ontario: dengang, nu og altid.",
+    "source": "https://www.aljazeera.com/news/2026/8/27/us-president-trump-signs-order-renaming-lake-ontario-to-lake"
+  },
+  {
+    "id": "r34",
+    "topic": "Verden",
+    "question": "Apple præsenterede i september sin første foldbare iPhone. Hvad hedder den?",
+    "options": [
+      "iPhone Duo",
+      "iPhone Fold",
+      "iPhone Flip",
+      "iPhone Flex"
+    ],
+    "note": "Den koster fra 1.999 dollars i USA.",
+    "source": "https://thenextweb.com/news/apple-iphone-duo-foldable-1999-price"
+  },
+  {
+    "id": "r35",
+    "topic": "Verden",
+    "question": "En lastbil forsvandt i marts sporløst på vej fra Italien til Polen. Hvad var den læsset med?",
+    "options": [
+      "Over 400.000 KitKat",
+      "200.000 Kinder Bueno",
+      "10 ton Toblerone",
+      "300.000 glas Nutella"
+    ],
+    "note": "KitKat roste selv tyvenes udsøgte smag.",
+    "source": "https://abc7ny.com/post/nestl-says-413793-kitkat-candy-bars-stolen-en-route-italy-poland/18802601/"
+  },
+  {
+    "id": "r36",
+    "topic": "Verden",
+    "question": "Klatreren Alex Honnold klatrede i januar op ad en skyskraber helt uden reb, direkte på Netflix. Hvilken?",
+    "options": [
+      "Taipei 101 i Taiwan",
+      "Burj Khalifa i Dubai",
+      "Empire State Building i New York",
+      "The Shard i London"
+    ],
+    "note": "508 meter og 101 etager. På toppen sagde han: Det blæser.",
+    "source": "https://www.cbsnews.com/news/alex-honnold-free-solo-climbs-taipei-101-skyscraper"
+  },
+  {
+    "id": "r37",
+    "topic": "Verden",
+    "question": "Toldere i Lima fandt i november over 3.000 levende fugleedderkopper i tre kufferter. Hvad var de gemt i?",
+    "options": [
+      "Brugte sokker",
+      "Kaffedåser",
+      "Udhulede bøger",
+      "Chipsrør"
+    ],
+    "note": "Tolderne opdagede det, fordi sokkerne bevægede sig.",
+    "source": "https://orf.at/stories/3447369/"
+  },
+  {
+    "id": "r38",
+    "topic": "Verden",
+    "question": "Logan Paul solgte i februar verdens dyreste samlekort, et Pikachu-kort. Hvad gik det for?",
+    "options": [
+      "Cirka 16,5 millioner dollars",
+      "Cirka 2,5 millioner dollars",
+      "Cirka 7 millioner dollars",
+      "Cirka 42 millioner dollars"
+    ],
+    "note": "Han købte det selv i 2021 for godt 5 millioner dollars.",
+    "source": "https://www.guinnessworldrecords.com/news/2026/2/logan-pauls-rare-pokemon-card-becomes-most-expensive-ever-sold-in-record-setting-auction.html"
+  },
+  {
+    "id": "r39",
+    "topic": "Verden",
+    "question": "En mand gik ud af en urbutik i Tokyo med et ur til omkring 290.000 dollars på armen. Hvad skete der få dage senere?",
+    "options": [
+      "Uret kom retur med en håndskrevet undskyldning",
+      "Han prøvede at sælge det til samme butik",
+      "Han viste det frem på Instagram",
+      "Uret viste sig at være en kopi"
+    ],
+    "note": "Det kom i en pakke. Politiet ledte stadig efter manden.",
+    "source": "https://www.chinadailyhk.com/hk/article/642166"
+  },
+  {
+    "id": "r40",
+    "topic": "Verden",
+    "question": "En menneskelignende robot vandt i april et halvmaraton i Beijing. Hvor hurtig var den?",
+    "options": [
+      "50 minutter, hurtigere end verdensrekorden",
+      "1 time og 12 minutter",
+      "1 time og 45 minutter",
+      "Knap 3 timer"
+    ],
+    "note": "50 minutter og 26 sekunder. En anden robot faldt pladask ved startstregen.",
+    "source": "https://www.pbs.org/newshour/world/humanoid-robot-wins-beijing-half-marathon-defeating-the-human-world-record"
+  },
+  {
+    "id": "r41",
+    "topic": "Underholdning",
+    "question": "Hvilken måned udkom det længe ventede GTA 6 endelig?",
+    "options": [
+      "November",
+      "Maj",
+      "September",
+      "December"
+    ],
+    "note": "Det skulle egentlig være udkommet i maj. Ifølge Rockstar selv solgte det for 3,79 milliarder dollars den første dag.",
+    "source": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/20/sales-of-grand-theft-auto-vi-skyrocket-as-the-series-makes-its-return-after-13-year-absence"
+  },
+  {
+    "id": "r42",
+    "topic": "Underholdning",
+    "question": "Hvem blev i november præsenteret som den næste James Bond?",
+    "options": [
+      "Robert Pattinson",
+      "Aaron Taylor-Johnson",
+      "Henry Cavill",
+      "Callum Turner"
+    ],
+    "note": "Filmen skal instrueres af Denis Villeneuve.",
+    "source": "https://www.wect.com/2026/11/16/robert-pattinson-is-named-7th-james-bond-taking-over-role-daniel-craig/"
+  },
+  {
+    "id": "r43",
+    "topic": "Underholdning",
+    "question": "Streameren Rasmus Søndergaard sendte live i 15 døgn under Sønderthon 2.0 og samlede ind til Knæk Cancer. Hvor sendte han fra?",
+    "options": [
+      "Gavnø Slot",
+      "Egeskov Slot",
+      "Dragsholm Slot",
+      "Valdemars Slot"
+    ],
+    "note": "Der kom omkring 2,3 millioner kroner ind.",
+    "source": "https://danskecreators.dk/nyheder/soenderthon-fra-foerste-udgave-til-2-0"
+  },
+  {
+    "id": "r44",
+    "topic": "Underholdning",
+    "question": "16-årige Hugo A vandt X Factor. Hvem var hans dommer?",
+    "options": [
+      "Benjamin Hav",
+      "Thomas Blachman",
+      "Drew Sycamore",
+      "Simon Kvamm"
+    ],
+    "note": "Benjamin Hav vandt i sin første sæson som dommer. Finalen blev afgjort med 53 procent mod 47.",
+    "source": "https://frederiksborgamtsavis.sn.dk/article/6547350/indland/benjamin-havs-solist-hugo-a-vinder-x-factor-finalen"
+  },
+  {
+    "id": "r45",
+    "topic": "Underholdning",
+    "question": "Hvilket land vandt Eurovision Song Contest i Wien med sangen Bangaranga?",
+    "options": [
+      "Bulgarien",
+      "Israel",
+      "Rumænien",
+      "Australien"
+    ],
+    "note": "Landets første sejr nogensinde. Storbritannien blev sidst med 1 point.",
+    "source": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2026"
+  },
+  {
+    "id": "r46",
+    "topic": "Underholdning",
+    "question": "Hvilken placering fik Danmarks Søren Torpegaard Lund i Eurovision-finalen med Før vi går hjem?",
+    "options": [
+      "Nummer 7",
+      "Nummer 3",
+      "Nummer 12",
+      "Nummer 19"
+    ],
+    "note": "243 point. Han var den første på scenen i finalen.",
+    "source": "https://en.wikipedia.org/wiki/Denmark_in_the_Eurovision_Song_Contest_2026"
+  },
+  {
+    "id": "r47",
+    "topic": "Underholdning",
+    "question": "I årets Paradise Hotel-finale smed Simon kuglen tidligere end nogen før ham. Ved hvilket beløb?",
+    "options": [
+      "100.000 kroner",
+      "250.000 kroner",
+      "400.000 kroner",
+      "500.000 kroner"
+    ],
+    "note": "Det laveste beløb i programmets historie. Makkeren Jasmin fik ingenting.",
+    "source": "https://www.seoghoer.dk/reality/paradise-hotel/her-er-vinderne-af-paradise-hotel-saeson-22-2026"
+  },
+  {
+    "id": "r48",
+    "topic": "Underholdning",
+    "question": "Hvem meddelte i sommer, at årets sæson af Den store bagedyst blev hans sidste som vært?",
+    "options": [
+      "Timm Vladimir",
+      "Peter Ingemann",
+      "Jacob Riising",
+      "Christian Degn"
+    ],
+    "note": "Han har været vært på programmet siden 2014.",
+    "source": "https://sjaellandske.sn.dk/article/6597728/koebenhavn-kommune/indland/timm-vladimir-stopper-som-vaert-paa-den-store-bagedyst"
+  },
+  {
+    "id": "r49",
+    "topic": "Underholdning",
+    "question": "Roskilde Festival fik i år en helt ny og større Orange Scene. Hvem spillede som den første på den?",
+    "options": [
+      "Pil",
+      "Annika",
+      "Tobias Rahim",
+      "Zara Larsson"
+    ],
+    "note": "Det er fjerde generation af scenen, og der er plads til omkring 60.000 foran den.",
+    "source": "https://dagbladet.sn.dk/article/6527782/roskilde-kommune/roskilde-festival/pil-skal-aabne-orange-scene-jeg-fatter-det-ikke-helt"
+  },
+  {
+    "id": "r50",
+    "topic": "Underholdning",
+    "question": "Den danske film Kvinde ukendt af May el-Toukhy vandt i september hovedprisen på en af verdens store filmfestivaler. Hvilken?",
+    "options": [
+      "Guldløven i Venedig",
+      "Guldpalmen i Cannes",
+      "Guldbjørnen i Berlin",
+      "Publikumsprisen i Toronto"
+    ],
+    "note": "Første danske instruktør med en Guldløve siden Carl Th. Dreyer i 1955.",
+    "source": "https://www.altinget.dk/artikel/dansk-film-vinder-guldloeven-i-venedig"
+  }
+]
