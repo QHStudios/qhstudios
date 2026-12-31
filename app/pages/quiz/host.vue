@@ -300,10 +300,8 @@ function onIntroCue(act: 'open' | 'roll' | 'reveal' | 'finale') {
   if (act === 'open') {
     // Kill the music so the intro has the room to itself.
     audio.setMusicLevel('off')
-    // A small room has a shorter roll call: the same stretch comes out of the music.
-    const cut = quizIntroCut(players.value.length)
-    const doors = QUIZ_INTRO_DOORS_AT
-    introTrack = audio.playIntro(cut > 0 ? { from: doors - cut, to: doors } : undefined)
+    // The roll call is as long as the room is big, and the music is made to fit.
+    introTrack = audio.playIntro(quizIntroParts(players.value.length))
     if (!introTrack) audio.whoosh()
   } else if (act === 'roll') {
     // From the doors starting to shut until they open again: two bars and a bit.

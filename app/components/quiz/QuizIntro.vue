@@ -26,11 +26,12 @@ import type { QuizPlayer } from '#shared/quiz'
  * the quiz's name instead.
  *
  * The timing is musical, so that a soundtrack can be cut to it: everything
- * that lands, lands on a beat of 120 to the minute (`BEAT`). With eight or
- * more contestants the scene is always the same length, and that is the cue
- * sheet in the README. With fewer, nobody is held on screen for longer than
- * `CARD_BEATS`, so the roll call is shorter and everything after it comes
- * that much sooner (still on the beat).
+ * that lands, lands on a beat of 120 to the minute (`BEAT`). Every
+ * contestant has the screen for `CARD_BEATS`, a whole bar, so the roll call
+ * is as long as the room is big. The cue sheet in the README is the scene
+ * with four contestants, which is what the soundtrack was written to; with
+ * more or fewer, everything after the roll call comes that much later or
+ * sooner (still on the beat), and the page makes the music fit.
  */
 const props = defineProps<{
   hosts: QuizPlayer[]
@@ -61,17 +62,19 @@ const LAND = 230
 const DOORS_SHUT = 360
 const HOST_LANDS = BEAT
 const HYPE_LANDS = 190
-/** The longest a contestant has the screen in the roll call, in beats. */
-const CARD_BEATS = 2
+/** How long each contestant has the screen in the roll call, in beats. */
+const CARD_BEATS = (QUIZ_INTRO_CARD_SECONDS * 1000) / BEAT
 /** What flies across the stage once the host is on it. */
 const HYPE = ['Giv en hånd!', 'Skål!', 'Så er der quiz!']
 
 /**
  * When things land, counted in beats from the start.
  * Bars 1 and 2: the announcer, on the backbeats. Bar 3: the year, on the one.
- * Bar 4: "tonight's contestants". Bars 5 to 8: the roll call. Bar 9: the
- * doors, then a word on each beat. Bar 10: the drum on its own. Bar 11: the
- * host. Then a hype line every three beats, and the last card in bar 14.
+ * Bar 4: "tonight's contestants". From bar 5: the roll call, a bar each.
+ * Everything from `doors` on is given as it is with four contestants (bar 9:
+ * the doors, then a word on each beat; bar 10: the drum on its own; bar 11:
+ * the host; then a hype line every three beats, and the last card in bar
+ * 14), and moves with the length of the roll call.
  */
 const AT = {
   says: [1, 3, 5],
@@ -173,18 +176,17 @@ onMounted(() => {
   show(AT.says[2]!, { kind: 'say', text: 'Velkommen til', from: 'top' })
   show(AT.title[0]!, { kind: 'title' }, LAND, AT.title.slice(1))
 
-  // 2. The roll call: up to four bars, shared out between whoever is
-  // playing, and nobody on screen for longer than `CARD_BEATS`. What a small
-  // room does not use is cut, and the rest of the scene moves up by it.
+  // 2. The roll call: a bar for everyone who is playing, each landing on the
+  // one. The doors shut when the last of them has had theirs, so the rest of
+  // the scene is `late` beats later than in `AT` (earlier, in a small room).
+  // The page makes the soundtrack as long: see `quizIntroParts`.
   const text = props.audience.length === 1 ? 'Aftenens deltager' : 'Aftenens deltagere'
   show(AT.contestants, { kind: 'say', text, from: 'bottom' })
-  const each = Math.min(CARD_BEATS, (AT.doors - AT.rollCall) / Math.max(props.audience.length, 1))
-  // The page cuts the same stretch out of the soundtrack: see `quizIntroCut`.
-  const cut = quizIntroCut(props.audience.length) / (BEAT / 1000)
-  const doors = AT.doors - cut
+  const doors = AT.rollCall + props.audience.length * CARD_BEATS
+  const late = doors - AT.doors
   props.audience.forEach((player, i) => {
     const side = i % 2 ? 'right' : 'left'
-    const lands = AT.rollCall + i * each
+    const lands = AT.rollCall + i * CARD_BEATS
     at(lands * BEAT - LAND, () => emit('card', player, side))
     show(lands, { kind: 'card', player, number: String(i + 1).padStart(2, '0'), side })
   })
@@ -194,7 +196,7 @@ onMounted(() => {
   show(doors, { kind: 'roll' }, DOORS_SHUT, [1, 2, 3, 4].slice(0, rollWords.value.length).map((n) => doors + n))
 
   // 4. The host: the doors open on the one, the host lands on the two.
-  const opens = (AT.reveal - cut) * BEAT
+  const opens = (AT.reveal + late) * BEAT
   at(opens, () => emit('cue', 'reveal'))
   at(opens, () => {
     beat.value = { kind: 'reveal' }
@@ -203,19 +205,19 @@ onMounted(() => {
   at(opens + (hasHost.value ? HOST_LANDS : 150 + LAND), hit)
   if (hasHost.value) at(opens + 650 + letters.value.length * 55 + 150, hit)
   AT.hype.forEach((beats, n) => {
-    const lands = beats - cut
+    const lands = beats + late
     at(lands * BEAT - HYPE_LANDS, () => (hype.value = { text: HYPE[n]!, n }))
     at(lands * BEAT, hit)
   })
 
   // The last card: pink across everything half a beat early, then the words.
-  at((AT.finale[0]! - cut) * BEAT - BEAT, () => {
+  at((AT.finale[0]! + late) * BEAT - BEAT, () => {
     hype.value = null
     finale.value = true
     emit('cue', 'finale')
   })
-  for (const lands of AT.finale) at((lands - cut) * BEAT, hit)
-  at((AT.done - cut) * BEAT, () => emit('done'))
+  for (const lands of AT.finale) at((lands + late) * BEAT, hit)
+  at((AT.done + late) * BEAT, () => emit('done'))
 })
 
 onBeforeUnmount(() => timers.forEach(clearTimeout))

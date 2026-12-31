@@ -31,17 +31,6 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/83/4d/c8834dfd-1a8d-6f1d-113a-1256c4c90540/26UMGIM01573.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Man I Need",
-        "artist": "Olivia Dean",
-        "ones": 0,
-        "best": 2,
-        "weeks": 4,
-        "points": 149,
-        "id": "1817609509",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/bb/5b/42bb5b21-2550-6205-bf3c-334b0e7d6199/mzaf_17462928687872215879.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/600x600bb.jpg"
-      },
-      {
         "title": "If U Kno U Kno",
         "artist": "Kedde feat. Karoline Mousing",
         "ones": 0,
@@ -51,6 +40,17 @@
         "id": "1859380490",
         "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/36/66/473666a3-f63d-8ba4-3e17-76afd23c42e7/mzaf_17698690306731004922.plus.aac.p.m4a",
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/32/b2/ee32b229-d2e5-34a3-200d-852f9ffaf2da/25UM2IM03075.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "The Fate of Ophelia",
+        "artist": "Taylor Swift",
+        "ones": 0,
+        "best": 5,
+        "weeks": 4,
+        "points": 134,
+        "id": "1838810951",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/ca/29/58ca29ec-4854-b775-438c-a0020ac521ac/mzaf_9238080333727224352.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/58/8f/a9/588fa9a2-7cc5-f02c-9ce6-c986e0dc1c15/25UM1IM19577.rgb.jpg/600x600bb.jpg"
       }
     ]
   },
@@ -75,15 +75,15 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/cf/8b/33cf8b92-7f11-98e5-0abf-54526b624961/26UMGIM10129.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Vil du noget?",
-        "artist": "Guldimund & Saveus",
-        "ones": 1,
-        "best": 1,
+        "title": "Man I Need",
+        "artist": "Olivia Dean",
+        "ones": 0,
+        "best": 2,
         "weeks": 4,
-        "points": 156,
-        "id": "1841393787",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/57/3e/2b573ef2-bc1f-ae9c-cbb5-d1e805748ae0/mzaf_10857674973889708489.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5f/e4/ff/5fe4ffdf-c4dc-27f4-4f7e-fceef3e39dcf/25UM1IM48748.rgb.jpg/600x600bb.jpg"
+        "points": 151,
+        "id": "1817609509",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/bb/5b/42bb5b21-2550-6205-bf3c-334b0e7d6199/mzaf_17462928687872215879.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/600x600bb.jpg"
       },
       {
         "title": "Raindance",
@@ -186,28 +186,6 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/c7/3d/fbc73db3-efbb-fc75-8618-37549860609b/196874242346.jpg/600x600bb.jpg"
       },
       {
-        "title": "Livsforladt",
-        "artist": "Annika",
-        "ones": 1,
-        "best": 1,
-        "weeks": 4,
-        "points": 154,
-        "id": "1882089158",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/a8/fe/c9a8fe8b-caf2-682b-03a6-aa94be9461fb/mzaf_14110497134301588668.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/60/5e/7a/605e7a32-811a-a180-36ea-0e7b85cf746e/26UMGIM24731.rgb.jpg/600x600bb.jpg"
-      },
-      {
-        "title": "Ham med guitaren",
-        "artist": "Christopher",
-        "ones": 0,
-        "best": 2,
-        "weeks": 4,
-        "points": 152,
-        "id": "1880371313",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/45/81/3f458122-a502-efde-00d1-52030c05cced/mzaf_1923012003582982450.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/03/1e/a2031edd-e8dd-1f60-86b7-7481e6004af8/26UMGIM23258.rgb.jpg/600x600bb.jpg"
-      },
-      {
         "title": "Bliv hvor du er",
         "artist": "Rosa & Artigeardit",
         "ones": 0,
@@ -217,6 +195,28 @@
         "id": "1888267744",
         "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/c3/e1/64c3e181-3252-9842-667d-5987312d6059/mzaf_604819638562593513.plus.aac.p.m4a",
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/a1/83/61a183e8-c8da-e914-9dae-47d9fac80c89/cover.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Dét der udenfor",
+        "artist": "The Minds of 99",
+        "ones": 0,
+        "best": 4,
+        "weeks": 4,
+        "points": 118,
+        "id": "6827137354",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/f2/fa/6ff2fa80-5964-fa32-9056-8ddde3259aa7/mzaf_1919845592755365638.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/09/e0/7109e0f3-c511-ed52-0461-6e43d5838a0e/cover.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "ILOVEITILOVEITILOVEIT",
+        "artist": "Bella Kay",
+        "ones": 0,
+        "best": 7,
+        "weeks": 4,
+        "points": 118,
+        "id": "1867034427",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/c3/93/9bc39392-454a-f234-7000-e9dfb38dbf95/mzaf_6022680238098980088.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/12/71/ab12714b-1572-c7b0-27ff-2dfa3c860e6f/075679590756.jpg/600x600bb.jpg"
       }
     ]
   },
@@ -252,26 +252,26 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/74/61/a8/7461a83e-5ab1-31ab-6f7e-8c974b88b52c/26UMGIM50999.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Den danske sommer",
-        "artist": "Tobias Rahim feat. Birthe Kjær",
-        "ones": 0,
-        "best": 2,
-        "weeks": 4,
-        "points": 135,
-        "id": "1887212712",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/14/d0/b514d08d-5b28-61e9-7d5a-f89ad458195d/mzaf_5338189928883456586.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/c7/3d/fbc73db3-efbb-fc75-8618-37549860609b/196874242346.jpg/600x600bb.jpg"
-      },
-      {
-        "title": "Ham med guitaren",
-        "artist": "Christopher",
+        "title": "Stil permanent",
+        "artist": "Kesi",
         "ones": 0,
         "best": 3,
+        "weeks": 3,
+        "points": 100,
+        "id": "6763320027",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e2/33/c6/e233c6de-0398-f215-0d19-16f9b1cf5615/mzaf_15123989090883874801.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/a2/4e/a2a24e4a-2602-e2a3-e51e-0304b55be10c/26UMGIM48379.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Låst inde",
+        "artist": "Lamin",
+        "ones": 0,
+        "best": 6,
         "weeks": 4,
-        "points": 145,
-        "id": "1880371313",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/45/81/3f458122-a502-efde-00d1-52030c05cced/mzaf_1923012003582982450.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/03/1e/a2031edd-e8dd-1f60-86b7-7481e6004af8/26UMGIM23258.rgb.jpg/600x600bb.jpg"
+        "points": 99,
+        "id": "1891807378",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/08/04/7c/08047c06-a308-349f-7d0e-f669dcce26a6/mzaf_11290085667210649541.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/1d/00/951d0035-e503-6e26-43a7-d0c1ad514dea/26UMGIM42145.rgb.jpg/600x600bb.jpg"
       }
     ]
   },
@@ -297,37 +297,37 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/5b/d4/425bd4e2-f70c-0a0d-da44-ebdd0a1b5ee4/26UMGIM63069.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Hold mit tempo",
-        "artist": "Lamin",
-        "ones": 2,
-        "best": 1,
-        "weeks": 2,
-        "points": 80,
-        "id": "6777930820",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/fd/c2/05fdc2b5-8168-76f9-0a83-7d328555b095/mzaf_12041491980320172536.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/a8/6d/a0a86d43-fcad-78fa-f72c-066c8a7141a5/26UMGIM70971.rgb.jpg/600x600bb.jpg"
-      },
-      {
-        "title": "Drukner",
-        "artist": "Kesi feat. Annika",
+        "title": "Ham med guitaren",
+        "artist": "Christopher",
         "ones": 0,
         "best": 2,
         "weeks": 5,
-        "points": 189,
-        "id": "6763320035",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/35/3d/d7353d76-ca07-70fb-d340-e59328768377/mzaf_5069348670722319334.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/a2/4e/a2a24e4a-2602-e2a3-e51e-0304b55be10c/26UMGIM48379.rgb.jpg/600x600bb.jpg"
+        "points": 188,
+        "id": "1880371313",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/45/81/3f458122-a502-efde-00d1-52030c05cced/mzaf_1923012003582982450.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/03/1e/a2031edd-e8dd-1f60-86b7-7481e6004af8/26UMGIM23258.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Bliv hvor du er",
-        "artist": "Rosa & Artigeardit",
+        "title": "Ivrig",
+        "artist": "Artigeardit",
         "ones": 0,
-        "best": 6,
+        "best": 5,
         "weeks": 5,
-        "points": 166,
-        "id": "1888267744",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/c3/e1/64c3e181-3252-9842-667d-5987312d6059/mzaf_604819638562593513.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/a1/83/61a183e8-c8da-e914-9dae-47d9fac80c89/cover.jpg/600x600bb.jpg"
+        "points": 115,
+        "id": "6770456180",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/a7/87/96a7875b-b0b2-eb2e-cc66-548d4ab5ef9d/mzaf_9620851571940158983.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/b0/b8/3cb0b867-fb3a-8cf7-ac50-4197d7484231/26UMGIM63292.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Portugal",
+        "artist": "Benjamin Hav",
+        "ones": 0,
+        "best": 14,
+        "weeks": 5,
+        "points": 124,
+        "id": "6768696620",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/e9/30/e1e930a2-cc7d-b306-f336-09c7543d5915/mzaf_7862633124224252385.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/40/8e/c8408e8d-82f5-1e22-c1fe-ccc22c7e754d/196874377444.jpg/600x600bb.jpg"
       }
     ]
   },
@@ -352,28 +352,6 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/a8/6d/a0a86d43-fcad-78fa-f72c-066c8a7141a5/26UMGIM70971.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Ringer om natten",
-        "artist": "Christopher",
-        "ones": 0,
-        "best": 3,
-        "weeks": 4,
-        "points": 152,
-        "id": "6771018266",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/80/43/e780436e-cf54-404d-4f5e-3a6f99e43938/mzaf_14981415476138645113.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/5b/d4/425bd4e2-f70c-0a0d-da44-ebdd0a1b5ee4/26UMGIM63069.rgb.jpg/600x600bb.jpg"
-      },
-      {
-        "title": "Den danske sommer",
-        "artist": "Tobias Rahim feat. Birthe Kjær",
-        "ones": 0,
-        "best": 6,
-        "weeks": 4,
-        "points": 129,
-        "id": "1887212712",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/14/d0/b514d08d-5b28-61e9-7d5a-f89ad458195d/mzaf_5338189928883456586.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/c7/3d/fbc73db3-efbb-fc75-8618-37549860609b/196874242346.jpg/600x600bb.jpg"
-      },
-      {
         "title": "Dai Dai",
         "artist": "Shakira & Burna Boy",
         "ones": 0,
@@ -383,6 +361,28 @@
         "id": "6768469976",
         "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/7a/bc/567abc01-853d-946a-a47d-e75cb69b5b13/mzaf_345300859410957179.plus.aac.p.m4a",
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/61/49/8d/61498ded-f0dc-227d-cd1d-2051b5d9f195/196874328590.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Jeg ka' ik' mærke noget",
+        "artist": "Christopher feat. Thomas Helmig",
+        "ones": 0,
+        "best": 4,
+        "weeks": 2,
+        "points": 71,
+        "id": "6786653940",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/d5/0f/9bd50f6e-0ac1-f896-6b5a-6f8e6582b200/mzaf_13525613550165694739.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/01/ca/93/01ca93b4-cb54-f574-a244-75becd2ef5f3/26UMGIM85584.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Cohiba",
+        "artist": "Lamin",
+        "ones": 0,
+        "best": 9,
+        "weeks": 4,
+        "points": 111,
+        "id": "6777930803",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/6a/f8/586af8b3-77cc-cbd3-5b5c-a3a9fb41f3f9/mzaf_6492928524516153428.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/a8/6d/a0a86d43-fcad-78fa-f72c-066c8a7141a5/26UMGIM70971.rgb.jpg/600x600bb.jpg"
       }
     ]
   },
@@ -419,17 +419,6 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/19/1b/0a191b25-ef28-f96c-063d-f1f58346dd69/26UMGIM70940.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Hold mit tempo",
-        "artist": "Lamin",
-        "ones": 0,
-        "best": 2,
-        "weeks": 5,
-        "points": 193,
-        "id": "6777930820",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/fd/c2/05fdc2b5-8168-76f9-0a83-7d328555b095/mzaf_12041491980320172536.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/a8/6d/a0a86d43-fcad-78fa-f72c-066c8a7141a5/26UMGIM70971.rgb.jpg/600x600bb.jpg"
-      },
-      {
         "title": "PPC",
         "artist": "D1MA feat. Gilli",
         "ones": 0,
@@ -439,6 +428,17 @@
         "id": "6795522226",
         "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/be/ae/56beae70-bf3f-a681-a786-fe44935441b3/mzaf_6892402026646202610.plus.aac.p.m4a",
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/57/ca/be/57cabe4f-7c90-f342-418f-53d7c0eb78f6/26UMGIM98743.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Gør noget",
+        "artist": "Mille",
+        "ones": 0,
+        "best": 10,
+        "weeks": 5,
+        "points": 126,
+        "id": "6784309020",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/70/05/5b7005ea-7815-66f4-b974-b25542a0d0c2/mzaf_744266892119024990.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/cf/c2/cccfc2eb-f28d-1669-d334-2a8c922a92c6/1200214437886.jpg/600x600bb.jpg"
       }
     ]
   },
@@ -463,17 +463,6 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/f4/63/0ef463b2-aded-c525-8096-40efcab2c020/196874647530.jpg/600x600bb.jpg"
       },
       {
-        "title": "Elsker dig så meget jeg ku' gå i stykker",
-        "artist": "Christopher",
-        "ones": 1,
-        "best": 1,
-        "weeks": 4,
-        "points": 155,
-        "id": "6804130345",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/b1/17/82b11731-cde1-84ce-56ae-8631922e9c27/mzaf_15340570157464754775.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/cd/21/f5cd2125-73c6-ee33-a7d5-54cbb4d528f6/26UM1IM08878.rgb.jpg/600x600bb.jpg"
-      },
-      {
         "title": "Herinde",
         "artist": "Gilli feat. Hans Philip",
         "ones": 1,
@@ -482,6 +471,17 @@
         "points": 77,
         "id": "6813496788",
         "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/65/0c/8a650c08-32cf-c33a-1e12-043f1f750093/mzaf_7263691949856600703.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/41/f5/58/41f5582c-ddb8-0ab5-160e-9cbd4178cfef/26UM1IM11127.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Falder fra månen",
+        "artist": "Gilli feat. D1MA",
+        "ones": 0,
+        "best": 2,
+        "weeks": 2,
+        "points": 77,
+        "id": "6813496776",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/ce/ce/82cecead-272b-ca92-aa09-f7eadade9154/mzaf_10885879591970751585.plus.aac.p.m4a",
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/41/f5/58/41f5582c-ddb8-0ab5-160e-9cbd4178cfef/26UM1IM11127.rgb.jpg/600x600bb.jpg"
       },
       {
@@ -518,17 +518,6 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/cd/21/f5cd2125-73c6-ee33-a7d5-54cbb4d528f6/26UM1IM08878.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Shen Mao",
-        "artist": "Kundo",
-        "ones": 0,
-        "best": 2,
-        "weeks": 4,
-        "points": 146,
-        "id": "6795585112",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/a8/08/61a808b9-86f5-c055-a375-4d3383036fcf/mzaf_3886735558326067653.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0e/f4/63/0ef463b2-aded-c525-8096-40efcab2c020/196874647530.jpg/600x600bb.jpg"
-      },
-      {
         "title": "Sygt jeg stadig savner dig",
         "artist": "Karoline Mousing",
         "ones": 0,
@@ -540,15 +529,26 @@
         "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/77/26/9f7726c3-7826-c2bf-a381-29c18169b161/26UM1IM20210.rgb.jpg/600x600bb.jpg"
       },
       {
-        "title": "Hold mit tempo",
-        "artist": "Lamin",
+        "title": "Larger Than Life",
+        "artist": "Christopher feat. Benjamin Hav",
         "ones": 0,
-        "best": 7,
+        "best": 3,
+        "weeks": 3,
+        "points": 96,
+        "id": "6813268576",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/d4/e4/ffd4e426-bc77-55ec-a98c-c20d0f011344/mzaf_10655919344745566822.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/9a/73/149a73d3-780f-a092-6844-93e0717f7492/26UM1IM18667.rgb.jpg/600x600bb.jpg"
+      },
+      {
+        "title": "Great Expectation",
+        "artist": "Sienna Spiro",
+        "ones": 0,
+        "best": 8,
         "weeks": 4,
-        "points": 121,
-        "id": "6777930820",
-        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/fd/c2/05fdc2b5-8168-76f9-0a83-7d328555b095/mzaf_12041491980320172536.plus.aac.p.m4a",
-        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/a8/6d/a0a86d43-fcad-78fa-f72c-066c8a7141a5/26UMGIM70971.rgb.jpg/600x600bb.jpg"
+        "points": 101,
+        "id": "6769552411",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/c1/d9/40c1d9be-697c-b5ee-e8ae-73fef69df41b/mzaf_7009964384917073301.plus.aac.p.m4a",
+        "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/e5/61/f4e561f5-3e73-68c7-7ca4-295ac5a063ed/26UMGIM51351.rgb.jpg/600x600bb.jpg"
       }
     ]
   },

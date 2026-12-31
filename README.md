@@ -235,8 +235,13 @@ another year:
   at number one in that month than any of the other three. `ones` is those
   weeks and `best` the song's highest place that month.
 - The other three are songs from that month's chart, picked by hand to be
-  tempting: usually the number one of the month before or after, and songs
-  that sat just under the top.
+  tempting: one that was number one for a week or two if there is one that
+  is not another month's answer, and songs that sat just under the top.
+- No song is in two months, so the game plays 47 different songs. The one
+  exception is the answer to both August and September. That rules out the
+  number one of the month before or after, which is the obvious wrong
+  choice, on purpose: with those in, the same few songs came round again
+  and again.
 - Three months needed a choice. In July two songs had two weeks each, and
   only one of them is among the four. In November "Last Christmas" already
   had as many weeks at number one as the month's real hit, so it is left out
@@ -299,12 +304,15 @@ the quiz layout.
   and each contestant's card; the host page answers with the sound and the
   confetti.
   Everything that lands, lands on a beat at 120 BPM, and the soundtrack
-  (`public/quiz/audio/intro.mp3`) is cut to it. With eight or more
-  contestants the scene is always 28.5 seconds, as below. No contestant is on
-  screen for more than a second, so with fewer than eight the roll call is a
-  second shorter for each one missing, everything after it comes that much
-  sooner, and the same seconds are cut out of the soundtrack just before the
-  doors (`quizIntroCut`, `playIntro`):
+  (`public/quiz/audio/intro.mp3`) is cut to it. Every contestant has the
+  screen for two seconds, one bar (`QUIZ_INTRO_CARD_SECONDS`), so the roll
+  call is as long as the room is big. The soundtrack has four bars for it,
+  and the table below is the scene with four contestants, 28.5 seconds. Each
+  contestant more or fewer moves everything after the roll call two seconds
+  later or sooner: ten make it 40.5 seconds. The music is made to fit
+  (`quizIntroParts`, `playIntro`): a small room leaves the end of those four
+  bars out, a big one goes round them again, which is not heard because they
+  are the same two-bar groove twice:
 
   | Time | Bar.beat | What lands |
   | --- | --- | --- |
@@ -312,7 +320,7 @@ the quiz layout.
   | 0:02.5 | 2.2 | "Velkommen til" |
   | 0:03.5, 0:03.75, 0:04.0 | 2.4, 2.4&, 3.1 | "Nytårs", "quiz", the year |
   | 0:06.0 | 4.1 | "Aftenens deltagere" |
-  | 0:08.0 to 0:16.0 | bars 5 to 8 | The roll call, shared evenly between the players (a second each at most) |
+  | 0:08.0 to 0:16.0 | bars 5 to 8 | The roll call, a bar for each contestant (here four) |
   | 0:16.0 | 9.1 | The doors slam shut, the drum roll starts |
   | 0:16.5 to 0:18.0 | 9.2 to 10.1 | "Og aftenens vært er", a word a beat |
   | 0:20.0, 0:20.5 | 11.1, 11.2 | The doors open; the host lands |
@@ -353,12 +361,18 @@ The music is `public/quiz/audio/gameshow_background.mp3`, looped: quiet under
 the lobby, the game selector and Året der gik, and off while a game plays
 songs. The intro has a soundtrack of its own, `public/quiz/audio/intro.mp3`
 (30 seconds, 120 BPM, made to the cue sheet above); a replacement has to
-keep its hits on the same beats. If the file is missing, the intro makes its
-own drum roll and fanfare and turns the lobby music up for the reveal.
-The effects (pop, drum roll, fanfare, the thud of something landing) are
-synthesised with Web Audio, so there are no files for them. The one
+keep its hits on the same beats, and its bars 5 to 8 have to bear being
+repeated or cut short at a bar line, since that is how it is fitted to the
+room. If the file is missing, the intro makes its own drum roll and fanfare
+and turns the lobby music up for the reveal.
+The effects (pop, drum roll, fanfare, the kick of something landing) are
+synthesised with Web Audio, so there are no files for them. The kick is a
+sine that falls to about 40 Hz through an overdrive, which is what makes it
+carry on small speakers; while it sounds, the intro's soundtrack steps back
+a little to make room for it (`slam`). The one
 exception is `public/quiz/audio/scratch.mp3`, the record scratch that cuts
-each new song in: the song fades in under the end of it.
+each new song in: the song fades in under the end of it. It is only heard in
+the games that play songs, not between the questions of Året der gik.
 
 The volume belongs to the room, not to the TV, so there is a slider in two
 places: in the corner of the host screen, and among the host's controls on

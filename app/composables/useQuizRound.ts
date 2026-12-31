@@ -21,7 +21,8 @@ export interface RoundAudio {
  * own until the answer: it gets the scratch and then a bit of each of the
  * four in turn (`reel` says which one is playing). In the song game a clip may be twisted while people guess
  * (backwards, too slow, too fast); when the answer is shown it starts again
- * the right way round, so everyone hears what it was.
+ * the right way round, so everyone hears what it was. The year in review
+ * plays no songs, so it has no scratch either: only its clock is kept here.
  */
 export function useQuizRound(
   game: () => QuizGame,
@@ -119,6 +120,8 @@ export function useQuizRound(
     audio.stopClip()
     reel.value = -1
     const now = game()
+    // No song to cut to in the year in review, so no record to scratch.
+    if (now.kind === 'recap') return
     const clip = now.clip ?? (now.kind === 'hits' ? now.choices[0]?.clip : null)
     if (clip) audio.preload(clip.url)
     await audio.scratch()

@@ -38,6 +38,18 @@ const INTRO_SRC = '/quiz/audio/intro.mp3'
 const INTRO_LEVEL = 0.9
 /** A cut in the soundtrack is made this long before the beat, to keep the beat's attack whole. */
 const INTRO_SPLICE_EARLY = 0.04
+/** How far a landing pushes the intro's soundtrack down for a moment, to make room for the kick. */
+const INTRO_DUCK = 0.55
+/**
+ * The overdrive on the kick of a landing: a soft clip, so a loud note comes
+ * out squared off and a quiet one untouched. The squaring adds overtones,
+ * which is what lets a note this low be heard on speakers too small to play
+ * it, and it holds the note at full weight for a while before it dies away.
+ */
+const KICK_DRIVE = 3
+const KICK_CURVE = Float32Array.from({ length: 2049 }, (_, i) => {
+  return Math.tanh(KICK_DRIVE * (i / 1024 - 1)) / Math.tanh(KICK_DRIVE)
+})
 /** How long the next song and the end of the scratch overlap, in seconds. */
 const SCRATCH_OVERLAP = 0.7
 const MUTE_KEY = 'qh-quiz-muted'
@@ -64,6 +76,8 @@ export function useQuizAudio() {
   /** The intro's soundtrack, once it has been fetched, and what is playing of it. */
   let introBuffer: AudioBuffer | null = null
   let intro: { sources: AudioBufferSourceNode[]; gain: GainNode } | null = null
+  /** The kick of the last landing, while it rings: the next one cuts it short. */
+  let ringing: GainNode | null = null
   const decoded = new Map<string, Promise<AudioBuffer>>()
 
   function audio(): AudioContext | null {
@@ -254,41 +268,50 @@ export function useQuizAudio() {
   }
 
   /**
-   * Play the intro's soundtrack from the top. `skip` leaves a stretch of it
-   * out (from one time to another, in seconds), for a room too small to
-   * fill the roll call: the scene is that much shorter, and so is the music.
-   * False if there is no soundtrack to play.
+   * Play the intro's soundtrack. `parts` are the stretches of it to play one
+   * after the other, in seconds (see `quizIntroParts`): the roll call is as
+   * long as the room is big, so a small room leaves some of the music out
+   * and a big one hears a few bars of it twice. With none, or with stretches
+   * the file is too short for, it plays straight through. False if there is
+   * no soundtrack to play.
    */
-  function playIntro(skip?: { from: number; to: number }): boolean {
+  function playIntro(parts: { from: number; to?: number }[] = []): boolean {
     const ctx = audio()
     if (!ctx || !master || !introBuffer) return false
     stopIntro(0.05)
 
+    const end = introBuffer.duration
+    const fits = parts.length > 0 && parts.every((part) => part.from < (part.to ?? end) && (part.to ?? end) <= end)
+    const plan = fits ? parts : [{ from: 0 }]
+
     const gain = ctx.createGain()
     gain.gain.value = INTRO_LEVEL
     gain.connect(master)
-    const now = ctx.currentTime
-    const part = (when: number, offset: number, length?: number) => {
+    let when = ctx.currentTime
+    const sources = plan.map((part, i) => {
+      // A part that follows a cut starts a moment before its beat, and a
+      // part that a cut follows stops as long before the next one's.
+      const cutIn = i > 0
+      const cutOut = i < plan.length - 1
+      const offset = cutIn ? Math.max(part.from - INTRO_SPLICE_EARLY, 0) : part.from
+      const length = (part.to ?? end) - (cutOut ? INTRO_SPLICE_EARLY : 0) - offset
+
       const source = ctx.createBufferSource()
       const edge = ctx.createGain()
       source.buffer = introBuffer
-      // A few milliseconds of fade at each end of a part, so a cut does not click.
-      edge.gain.setValueAtTime(offset > 0 ? 0.0001 : 1, when)
+      // A few milliseconds of fade at each cut, so it does not click.
+      edge.gain.setValueAtTime(cutIn ? 0.0001 : 1, when)
       edge.gain.linearRampToValueAtTime(1, when + 0.012)
-      if (length !== undefined) {
+      if (cutOut) {
         edge.gain.setValueAtTime(1, when + length - 0.012)
         edge.gain.linearRampToValueAtTime(0.0001, when + length)
       }
       source.connect(edge).connect(gain)
-      source.start(when, offset, length)
+      if (cutOut) source.start(when, offset, length)
+      else source.start(when, offset)
+      when += length
       return source
-    }
-
-    const cut = skip && skip.to > skip.from && skip.to < introBuffer.duration
-    const from = cut ? Math.max(skip.from - INTRO_SPLICE_EARLY, 0) : 0
-    const sources = cut
-      ? [part(now, 0, from), part(now + from, skip.to - INTRO_SPLICE_EARLY)]
-      : [part(now, 0)]
+    })
     intro = { sources, gain }
     return true
   }
@@ -330,6 +353,7 @@ export function useQuizAudio() {
     clip = null
     intro = null
     introBuffer = null
+    ringing = null
     music?.pause()
     music = null
     context?.close().catch(() => {})
@@ -454,33 +478,67 @@ export function useQuizAudio() {
     }
   }
 
-  /** Something heavy landing: a deep thud with a crack on top of it. */
+  /**
+   * Something heavy landing: a kick drum tuned very low, with a crack on top
+   * of it. The kick is one sine. It starts as a knock and falls to a sub
+   * note within a few hundredths of a second (the fall is the punch), then
+   * rings on down there (that is the weight), through an overdrive.
+   */
   function slam() {
     const ctx = audio()
     if (!ctx || !master) return
     const now = ctx.currentTime
 
-    const thud = ctx.createOscillator()
-    const thudGain = ctx.createGain()
-    thud.type = 'sine'
-    thud.frequency.setValueAtTime(170, now)
-    thud.frequency.exponentialRampToValueAtTime(38, now + 0.22)
-    thudGain.gain.setValueAtTime(0.95, now)
-    thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34)
-    thud.connect(thudGain).connect(master)
-    thud.start(now)
-    thud.stop(now + 0.36)
+    // One drum, so one note at a time: this hit stops what is left of the
+    // last. Two of them ringing at once would only be mud, and twice as loud.
+    if (ringing) {
+      ringing.gain.cancelScheduledValues(now)
+      ringing.gain.setTargetAtTime(0, now, 0.008)
+    }
 
-    const crack = noise(ctx, 0.16)
+    const body = ctx.createOscillator()
+    const bodyGain = ctx.createGain()
+    const drive = ctx.createWaveShaper()
+    const out = ctx.createGain()
+    body.type = 'sine'
+    body.frequency.setValueAtTime(190, now)
+    body.frequency.exponentialRampToValueAtTime(58, now + 0.07)
+    body.frequency.exponentialRampToValueAtTime(41, now + 0.5)
+    bodyGain.gain.setValueAtTime(0.0001, now)
+    bodyGain.gain.linearRampToValueAtTime(1, now + 0.004)
+    bodyGain.gain.setValueAtTime(1, now + 0.05)
+    bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.75)
+    drive.curve = KICK_CURVE
+    drive.oversample = '4x'
+    out.gain.value = 0.85
+    body.connect(bodyGain).connect(drive).connect(out).connect(master)
+    body.start(now)
+    body.stop(now + 0.8)
+    ringing = out
+    body.onended = () => {
+      out.disconnect()
+      if (ringing === out) ringing = null
+    }
+
+    const crack = noise(ctx, 0.12)
     const filter = ctx.createBiquadFilter()
     const crackGain = ctx.createGain()
     filter.type = 'lowpass'
     filter.frequency.setValueAtTime(5200, now)
-    filter.frequency.exponentialRampToValueAtTime(500, now + 0.13)
-    crackGain.gain.setValueAtTime(0.42, now)
-    crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15)
+    filter.frequency.exponentialRampToValueAtTime(500, now + 0.09)
+    crackGain.gain.setValueAtTime(0.32, now)
+    crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11)
     crack.connect(filter).connect(crackGain).connect(master)
     crack.start(now)
+
+    // Under the intro's soundtrack the kick would be fighting the music's
+    // own bass, so the music steps back for the length of the punch.
+    if (intro) {
+      const level = intro.gain.gain
+      level.cancelScheduledValues(now)
+      level.setTargetAtTime(INTRO_LEVEL * INTRO_DUCK, now, 0.006)
+      level.setTargetAtTime(INTRO_LEVEL, now + 0.1, 0.09)
+    }
   }
 
   /** A quick rising sweep, for something sliding onto the stage. */

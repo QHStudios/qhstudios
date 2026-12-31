@@ -124,14 +124,39 @@ export function quizHitFact(fact: { ones: number; best: number }): string {
 }
 
 /**
- * The intro's roll call is four bars at 120 beats to the minute (seconds 8
- * to 16 of the scene) and nobody has the screen for more than a second of
- * it. This is how many seconds a room of `contestants` leaves unused, in
- * whole beats: the scene (`QuizIntro`) and its soundtrack are both cut by it.
+ * How long each contestant has the screen in the intro's roll call, in
+ * seconds: one bar at 120 beats to the minute. Keep it to whole beats (half
+ * seconds), so the doors still shut on a beat.
  */
-export const QUIZ_INTRO_DOORS_AT = 16
-export function quizIntroCut(contestants: number): number {
-  const beats = 16
-  const each = Math.min(2, beats / Math.max(contestants, 1))
-  return Math.floor(beats - each * contestants) / 2
+export const QUIZ_INTRO_CARD_SECONDS = 2
+
+/** The stretch of the intro's soundtrack that was written for the roll call, in seconds. */
+const INTRO_ROLL_FROM = 8
+const INTRO_ROLL_TO = 16
+
+/** How long the roll call is for a room of `contestants`, in seconds. */
+export function quizIntroRoll(contestants: number): number {
+  return Math.max(contestants, 0) * QUIZ_INTRO_CARD_SECONDS
+}
+
+/**
+ * The intro's soundtrack has four bars for the roll call (seconds 8 to 16),
+ * and the roll call is as long as the room is big. These are the stretches of
+ * the soundtrack to play one after the other so that the music is as long as
+ * the scene (`QuizIntro`): a small room leaves the end of those four bars
+ * out, a big one goes round them again. They are the same two-bar groove
+ * twice, so going round is not heard. A stretch with no `to` plays to the end.
+ */
+export function quizIntroParts(contestants: number): { from: number; to?: number }[] {
+  const bars = INTRO_ROLL_TO - INTRO_ROLL_FROM
+  let left = quizIntroRoll(contestants)
+  const parts: { from: number; to?: number }[] = [{ from: 0, to: INTRO_ROLL_FROM + Math.min(left, bars) }]
+  for (left -= bars; left > 0; left -= bars) {
+    parts.push({ from: INTRO_ROLL_FROM, to: INTRO_ROLL_FROM + Math.min(left, bars) })
+  }
+  // Straight on where nothing is left out: no cut to make.
+  const last = parts[parts.length - 1]!
+  if (last.to === INTRO_ROLL_TO) delete last.to
+  else parts.push({ from: INTRO_ROLL_TO })
+  return parts
 }
