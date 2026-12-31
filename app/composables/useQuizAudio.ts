@@ -40,6 +40,8 @@ const INTRO_LEVEL = 0.9
 const INTRO_SPLICE_EARLY = 0.04
 /** How far a landing pushes the intro's soundtrack down for a moment, to make room for the kick. */
 const INTRO_DUCK = 0.55
+/** The confetti pop, against the other effects: about 18 dB down, a tick under the music. */
+const POP_LEVEL = 0.12
 /**
  * The overdrive on the kick of a landing: a soft clip, so a loud note comes
  * out squared off and a quiet one untouched. The squaring adds overtones,
@@ -373,11 +375,19 @@ export function useQuizAudio() {
     return source
   }
 
-  /** A party popper: a short thump and a puff of paper. */
+  /**
+   * A party popper: a short thump and a puff of paper. Kept very quiet: with
+   * ten phones in the room it goes off all night, and it is the confetti that
+   * is the event, not its noise.
+   */
   function pop() {
     const ctx = audio()
     if (!ctx || !master) return
     const now = ctx.currentTime
+
+    const out = ctx.createGain()
+    out.gain.value = POP_LEVEL
+    out.connect(master)
 
     const thump = ctx.createOscillator()
     const thumpGain = ctx.createGain()
@@ -386,7 +396,7 @@ export function useQuizAudio() {
     thump.frequency.exponentialRampToValueAtTime(90, now + 0.12)
     thumpGain.gain.setValueAtTime(0.5, now)
     thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16)
-    thump.connect(thumpGain).connect(master)
+    thump.connect(thumpGain).connect(out)
     thump.start(now)
     thump.stop(now + 0.18)
 
@@ -397,7 +407,7 @@ export function useQuizAudio() {
     filter.frequency.value = 2400
     puffGain.gain.setValueAtTime(0.22, now)
     puffGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22)
-    puff.connect(filter).connect(puffGain).connect(master)
+    puff.connect(filter).connect(puffGain).connect(out)
     puff.start(now)
   }
 
